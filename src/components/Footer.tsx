@@ -17,6 +17,7 @@ import { PROFILE } from "@/data/portfolio";
 import { VariableWaveText } from "./VariableWaveText";
 import { useContactModal } from "./ContactModal";
 import { NowStatusWidget } from "./NowStatusWidget";
+import { GooglyEyes } from "./GooglyEyes";
 
 /**
  * Monolithic Footer combining all 4 favorites:
@@ -176,8 +177,11 @@ export function Footer() {
 
         </div>
 
-        {/* Edge-to-Edge Title-Case Variable-Weight Piano-Wave Wordmark (exact Ashish match) */}
-        <div className="mt-10 w-full border-t border-white/10 px-2 pt-6 pb-4 sm:px-5">
+        {/* Edge-to-Edge Title-Case Variable-Weight Piano-Wave Wordmark + Expressive Googly Eyes */}
+        <div className="mt-10 w-full border-t border-white/10 px-2 pt-8 pb-4 sm:px-5">
+          <div className="mx-auto mb-5 flex max-w-[1440px] justify-center px-3 sm:mb-6">
+            <GooglyEyes size="lg" />
+          </div>
           <VariableWaveText
             text="Ankush"
             fitWidth

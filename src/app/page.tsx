@@ -9,6 +9,7 @@ import { WorkSection } from "@/components/WorkSection";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { LabsSection } from "@/components/LabsSection";
 import { StickerSandbox } from "@/components/StickerSandbox";
+import { DoodleCanvas } from "@/components/DoodleCanvas";
 import { JourneySection } from "@/components/JourneySection";
 import { EducationFaqSection } from "@/components/EducationFaqSection";
 import { Footer } from "@/components/Footer";
@@ -101,6 +102,9 @@ export default function HomePage() {
 
       {/* 07.5 / Interactive Draggable Sticker & Chip Sandbox */}
       <StickerSandbox />
+
+      {/* 07.6 / Neon Doodle & Sticker Graffiti Wall */}
+      <DoodleCanvas />
 
       {/* 08 / Education Ledger & FAQ Accordion */}
       <EducationFaqSection />

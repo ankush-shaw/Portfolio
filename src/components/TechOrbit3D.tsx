@@ -255,10 +255,6 @@ export function TechOrbit3D() {
         </motion.div>
       </AnimatePresence>
 
-      <p className="mt-2 max-w-[290px] text-center text-[11px] leading-snug text-ink/80">
-        {activeNode.detail}
-      </p>
-
       <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-ink/60">
         Drag to orbit · Click node
       </p>
