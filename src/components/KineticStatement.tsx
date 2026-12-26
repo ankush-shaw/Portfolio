@@ -342,14 +342,14 @@ function MeasureLayer({
 }: {
   anchorRefs: Record<BeatId, RefObject<HTMLSpanElement | null>>;
 }) {
-  const lineCls = "flex flex-wrap items-center justify-center gap-x-[0.24em] sm:gap-x-[0.28em]";
+  const lineCls = "flex flex-nowrap items-center justify-center whitespace-nowrap gap-x-[0.2em] sm:flex-wrap sm:gap-x-[0.28em]";
   return (
     <div
       aria-hidden="true"
       className="invisible pointer-events-none absolute inset-0 flex items-center justify-center"
     >
-      <div className="mx-auto w-full max-w-[1220px] px-5 text-center sm:px-8">
-        <p className="font-display text-[clamp(1.75rem,6.9vw,5.4rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em] sm:leading-[1.06]">
+      <div className="mx-auto w-full max-w-[1220px] px-3 text-center sm:px-8">
+        <p className="font-display text-[clamp(1.22rem,5.55vw,5.4rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em] sm:leading-[1.06]">
           <span className={lineCls}>
             <span ref={anchorRefs.iBuild} className="inline-block">I BUILD</span>
             <span ref={anchorRefs.star1} className="inline-block"><StarburstGlyph /></span>
@@ -463,16 +463,16 @@ export function KineticStatement() {
   // Tightly-locked smooth spring paired with a tall 1000vh runway:
   // physically slower per scroll notch while ALWAYS staying synced to your scrollbar!
   const progress = useSpring(rawProgress, {
-    stiffness: 150,
+    stiffness: 185,
     damping: 30,
-    mass: 0.45,
+    mass: 0.35,
     restDelta: 0.0004,
   });
 
-  // Guaranteed viewport-covering portal diameters (px) — rendered sharp from high-res base!
+  // Guaranteed viewport-covering portal diameters (px) — tuned for crisp DPR-3 mobile GPUs!
   const cornerDist = (x: number, y: number) =>
     Math.hypot(Math.max(x, stageSize.w - x), Math.max(y, stageSize.h - y));
-  const portalRenderSize = isMobile ? 960 : 1800;
+  const portalRenderSize = isMobile ? 720 : 1800;
   // Inner notch radius in viewBox 0..100: starburst ≈ 32, concave sparkle ≈ 18, crosshair outer ≈ 48
   const star1Diameter = Math.ceil((cornerDist(slots.star1.cx, slots.star1.cy) / 0.31) * 1.15);
   const sparkleDiameter = Math.ceil((cornerDist(slots.sparkle.cx, slots.sparkle.cy) / 0.175) * 1.14);
@@ -539,8 +539,8 @@ export function KineticStatement() {
   const finalWordsOp = useTransform(progress, [0.885, 0.935], [0, 1]);
   const finalWordsY = useTransform(progress, [0.885, 0.935], [14, 0]);
 
-  const lineCls = "flex flex-wrap items-center justify-center gap-x-[0.24em] sm:gap-x-[0.28em]";
-  const baseText = "font-display text-[clamp(1.75rem,6.9vw,5.4rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em] sm:leading-[1.06]";
+  const lineCls = "flex flex-nowrap items-center justify-center whitespace-nowrap gap-x-[0.2em] sm:flex-wrap sm:gap-x-[0.28em]";
+  const baseText = "font-display text-[clamp(1.22rem,5.55vw,5.4rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em] sm:leading-[1.06]";
 
   if (reducedMotion) {
     return (
@@ -568,7 +568,7 @@ export function KineticStatement() {
     <section
       ref={wrapperRef}
       aria-label="Engineering manifesto"
-      className="relative h-[560vh] bg-ink sm:h-[1000vh]"
+      className="relative h-[680vh] bg-ink sm:h-[1000vh]"
     >
       <div
         ref={stageRef}
@@ -596,7 +596,7 @@ export function KineticStatement() {
             </BeatSticker>
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-paper`}>
               <span className={lineCls}>
                 <motion.span
@@ -667,7 +667,7 @@ export function KineticStatement() {
             </BeatSticker>
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-ink`}>
               <span className={lineCls}>
                 <motion.span style={{ opacity: priorDimL2 }} className="inline-block">I BUILD</motion.span>
@@ -738,7 +738,7 @@ export function KineticStatement() {
             </BeatSticker>
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-paper`}>
               <motion.span style={{ opacity: line12DimL3 }} className={lineCls}>
                 <span>I BUILD</span>
@@ -786,7 +786,7 @@ export function KineticStatement() {
           style={{ opacity: showL4 }}
           className="absolute inset-0 z-[7] flex items-center justify-center bg-acc"
         >
-          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-ink`}>
               <motion.span style={{ opacity: priorDimL4 }} className={lineCls}>
                 <span>I BUILD</span>
@@ -821,7 +821,7 @@ export function KineticStatement() {
           style={{ clipPath: irisClip }}
           className="absolute inset-0 z-[9] flex items-center justify-center bg-ink"
         >
-          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-paper`}>
               <span className={lineCls}>
                 <motion.span style={{ opacity: finalWordsOp, y: finalWordsY }} className="inline-block">
