@@ -1,67 +1,221 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 
+interface WaveConfig {
+  width: number;
+  height: number;
+  fontSize: number;
+  amplitude: number;
+  wavelength: number;
+  speed: number; // px / sec
+  strokeWidth: number;
+}
+
+function getWaveConfig(width: number): WaveConfig {
+  if (width < 640) {
+    return {
+      width,
+      height: 108,
+      fontSize: 26,
+      amplitude: 18,
+      wavelength: 420,
+      speed: 56,
+      strokeWidth: 52,
+    };
+  }
+  if (width < 1024) {
+    return {
+      width,
+      height: 132,
+      fontSize: 34,
+      amplitude: 24,
+      wavelength: 560,
+      speed: 68,
+      strokeWidth: 66,
+    };
+  }
+  return {
+    width,
+    height: 156,
+    fontSize: 42,
+    amplitude: 30,
+    wavelength: 660,
+    speed: 78,
+    strokeWidth: 78,
+  };
+}
+
+function buildSinePath(width: number, height: number, amplitude: number, wavelength: number) {
+  const pad = 260;
+  const midY = height / 2;
+  const step = 10;
+  const parts: string[] = [];
+  for (let x = -pad; x <= width + pad; x += step) {
+    const y = midY + Math.sin((x / wavelength) * Math.PI * 2) * amplitude;
+    parts.push(`${parts.length === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return parts.join(" ");
+}
+
 /**
- * Curved sinusoidal SVG text-path wave marquee inspired by jab.dev
+ * Oversized curved sinusoidal SVG text-path wave marquee inside the Hero panel
+ * (inspired by joseadrianbuctuanon.dev / jab.dev).
+ * - Measured 1:1 via ResizeObserver so bold display glyphs never stretch/distort
+ * - Seamless pixel-exact infinite loop using 3 identical copies + cached ruler
+ * - Subtle scroll-velocity momentum boost with exponential damping
  */
 export function WaveMarquee() {
-  const offsetRef = useRef<SVGTextPathElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const textPathRef = useRef<SVGTextPathElement>(null);
+  const measureRef = useRef<SVGTextElement>(null);
+  const [width, setWidth] = useState(1100);
 
+  const cfg = useMemo(() => getWaveConfig(width), [width]);
+  const pathD = useMemo(
+    () => buildSinePath(cfg.width, cfg.height, cfg.amplitude, cfg.wavelength),
+    [cfg.width, cfg.height, cfg.amplitude, cfg.wavelength]
+  );
+
+  // Track exact container width for distortion-free typography
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const next = Math.max(300, Math.round(el.getBoundingClientRect().width));
+      setWidth((prev) => (prev === next ? prev : next));
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Seamless rAF glide + gentle scroll-velocity momentum boost (cached cycle width)
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
     let offset = 0;
     let rafId = 0;
-    const step = () => {
-      offset = (offset - 0.045) % 50;
-      if (offsetRef.current) {
-        offsetRef.current.setAttribute("startOffset", `${offset}%`);
+    let lastTime = performance.now();
+    let lastScrollY = window.scrollY;
+    let scrollBoost = 0;
+    let cycleLen = 0;
+
+    const measureCycle = () => {
+      if (measureRef.current) {
+        cycleLen = measureRef.current.getComputedTextLength();
       }
+    };
+
+    measureCycle();
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measureCycle();
+    });
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const dy = y - lastScrollY;
+      lastScrollY = y;
+      scrollBoost = Math.max(-200, Math.min(240, scrollBoost + dy * 1.4));
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const step = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      scrollBoost *= Math.exp(-dt * 4.5);
+
+      if (cycleLen === 0) measureCycle();
+
+      if (cycleLen > 0) {
+        offset -= (cfg.speed + scrollBoost) * dt;
+        while (offset <= -cycleLen) offset += cycleLen;
+        while (offset > 0) offset -= cycleLen;
+        textPathRef.current?.setAttribute("startOffset", `${offset.toFixed(2)}`);
+      }
+
       rafId = requestAnimationFrame(step);
     };
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
 
-  const repeated = `${PROFILE.waveItems} ✦ ${PROFILE.waveItems} ✦ ${PROFILE.waveItems} ✦ ${PROFILE.waveItems} ✦ `;
+    rafId = requestAnimationFrame(step);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [cfg.speed, cfg.fontSize, width]);
+
+  const items = PROFILE.tickerItems;
+  const renderSequence = (keyPrefix: string) =>
+    items.map((tool, i) => (
+      <Fragment key={`${keyPrefix}-${i}`}>
+        <tspan fill="rgba(255,250,245,0.96)">{tool}</tspan>
+        <tspan fill="rgba(29,9,2,0.5)">{"\u00A0\u00A0✦\u00A0\u00A0"}</tspan>
+      </Fragment>
+    ));
 
   return (
     <div
+      ref={wrapRef}
       aria-hidden="true"
       className="pointer-events-none relative w-full overflow-hidden"
     >
       <svg
-        viewBox="0 0 1200 92"
-        preserveAspectRatio="none"
-        className="h-14 w-full sm:h-20"
+        width={cfg.width}
+        height={cfg.height}
+        viewBox={`0 0 ${cfg.width} ${cfg.height}`}
+        className="block w-full select-none"
       >
         <defs>
-          <path
-            id="heroWavePath"
-            d="M -120 60 Q 150 20, 420 56 T 960 44 T 1360 58"
-            fill="none"
-          />
+          <path id="heroWavePath" d={pathD} fill="none" />
         </defs>
-        {/* Translucent ribbon backing */}
+
+        {/* Translucent warm ribbon backing behind the oversized wave */}
         <use
           href="#heroWavePath"
-          stroke="rgba(255,250,245,0.14)"
-          strokeWidth="30"
+          stroke="rgba(255,250,245,0.16)"
+          strokeWidth={cfg.strokeWidth}
           strokeLinecap="round"
         />
+
+        {/* Hidden single-cycle ruler for pixel-exact infinite wrap */}
         <text
-          fill="rgba(255,250,245,0.92)"
-          fontSize="14"
-          fontFamily="var(--font-spline-mono), monospace"
-          fontWeight="500"
-          letterSpacing="3.4"
+          ref={measureRef}
+          x="-99999"
+          y="-99999"
+          visibility="hidden"
+          fontSize={cfg.fontSize}
+          fontFamily="var(--font-bricolage), 'Bricolage Grotesque', system-ui, sans-serif"
+          fontWeight="700"
+          letterSpacing="-0.015em"
+        >
+          {renderSequence("measure")}
+        </text>
+
+        {/* Three identical copies gliding along the deep sinusoidal wave */}
+        <text
+          fontSize={cfg.fontSize}
+          fontFamily="var(--font-bricolage), 'Bricolage Grotesque', system-ui, sans-serif"
+          fontWeight="700"
+          letterSpacing="-0.015em"
           dominantBaseline="central"
         >
-          <textPath ref={offsetRef} href="#heroWavePath" startOffset="0%">
-            {repeated}
+          <textPath
+            ref={textPathRef}
+            href="#heroWavePath"
+            startOffset="0"
+          >
+            {renderSequence("c1")}
+            {renderSequence("c2")}
+            {renderSequence("c3")}
           </textPath>
         </text>
       </svg>

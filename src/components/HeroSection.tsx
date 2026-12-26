@@ -18,7 +18,7 @@ import { useContactModal } from "./ContactModal";
  * - #2 Variable-Weight Piano Wave on Headline (FULL-STACK / developer / & ARCHITECT)
  * - #3 Interactive 3D Tech Orbit (authentic Ankush stack)
  * - Right Warm-White Inset Card (inline nav, intro, Résumé PDF, live clock & availability)
- * - Curved Sinusoidal SVG Wave Marquee along lower edge
+ * - Oversized Curved Sinusoidal SVG Wave Marquee along lower edge
  */
 export function HeroSection() {
   const heroOrangeRef = useRef<HTMLDivElement>(null);
@@ -104,7 +104,7 @@ export function HeroSection() {
           </motion.div>
 
           {/* Main Asymmetric Content: Wave Headline + 3D Tech Orbit */}
-          <div className="relative z-10 grid flex-1 items-center gap-8 px-6 py-8 sm:px-10 lg:grid-cols-12">
+          <div className="relative z-10 grid flex-1 items-center gap-8 px-6 py-6 sm:px-10 lg:grid-cols-12">
             {/* Left: #2 Headline Variable-Weight Piano Wave */}
             <div className="lg:col-span-7">
               <motion.h1
@@ -202,8 +202,8 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Bottom Curved Sinusoidal Wave Ribbon (jab.dev) */}
-          <div className="relative z-10 -mb-2 pt-2">
+          {/* Bottom Oversized Curved Sinusoidal Wave Ribbon (jab.dev) */}
+          <div className="relative z-10 -mb-2 pt-1">
             <WaveMarquee />
           </div>
         </div>
