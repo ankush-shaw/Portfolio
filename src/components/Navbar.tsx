@@ -85,7 +85,7 @@ export function Navbar() {
         <div
           className={`pointer-events-auto mx-auto flex h-[58px] items-center justify-between rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[62px] ${
             pillActive
-              ? "max-w-[1060px] border border-white/18 bg-ink/52 pl-2.5 pr-3 shadow-[0_18px_46px_-18px_rgba(0,0,0,0.42)] backdrop-blur-2xl"
+              ? "max-w-[1060px] border border-white/15 bg-ink/78 pl-2.5 pr-3 shadow-[0_18px_46px_-18px_rgba(0,0,0,0.48)] backdrop-blur-2xl"
               : "max-w-[1640px] border border-transparent bg-transparent px-1 sm:px-3"
           }`}
         >
@@ -114,7 +114,7 @@ export function Navbar() {
               </span>
               <span
                 className={`font-normal transition-colors duration-300 ${
-                  darkInkBar ? "text-ink/55" : "text-paper/55"
+                  darkInkBar ? "text-ink/65" : "text-paper/75"
                 }`}
               >
                 .dev

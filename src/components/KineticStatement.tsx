@@ -424,7 +424,7 @@ function MobileKineticManifesto() {
       aria-label="Engineering manifesto"
       className="relative h-[280vh] bg-ink"
     >
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-ink">
+      <div className="sticky top-0 flex h-[100lvh] items-center justify-center overflow-hidden bg-ink">
         {/* STAGE 1 (z-1): Dark var(--ink) — I BUILD ✳ WHAT I LEARN, + 3D Retro PC */}
         <div className="absolute inset-0 z-[1] flex items-center justify-center bg-ink px-5">
           <motion.div
@@ -481,7 +481,7 @@ function MobileKineticManifesto() {
             aria-hidden="true"
             animate={{ y: [0, -10, 0], rotate: [-12, -3, -12] }}
             transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute bottom-16 left-5 w-[60px]"
+            className="pointer-events-none absolute bottom-24 left-5 w-[60px]"
           >
             <StickerLightning3D invert />
           </motion.div>
@@ -490,7 +490,7 @@ function MobileKineticManifesto() {
             aria-hidden="true"
             animate={{ y: [0, -8, 0], rotate: [12, 2, 12] }}
             transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute bottom-14 right-6 w-[62px]"
+            className="pointer-events-none absolute bottom-24 right-6 w-[62px]"
           >
             <StickerCursor3D invert />
           </motion.div>
@@ -504,7 +504,7 @@ function MobileKineticManifesto() {
               <motion.span
                 animate={{ scale: [1, 1.25, 1] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                className="inline-block text-acc-cream"
+                className="inline-block text-ink"
               >
                 <SparkleGlyph />
               </motion.span>
