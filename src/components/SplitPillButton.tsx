@@ -28,17 +28,17 @@ export function SplitPillButton({
   className,
 }: SplitPillButtonProps) {
   const pillStyle = {
-    dark: "bg-[#111013] text-[#F4F1EB] group-hover:bg-[#FF4D1F]",
-    accent: "bg-[#FF4D1F] text-[#FFFAF5] group-hover:bg-[#111013]",
-    light: "bg-[#F4F1EB] text-[#111013] group-hover:bg-[#FF4D1F] group-hover:text-[#FFFAF5]",
-    "white-orange": "bg-[#FFFAF5] text-[#1D0902] group-hover:bg-[#1D0902] group-hover:text-[#FFFAF5]",
+    dark: "bg-ink text-paper group-hover:bg-acc",
+    accent: "bg-acc text-acc-fg group-hover:bg-ink group-hover:text-paper",
+    light: "bg-paper text-ink group-hover:bg-acc group-hover:text-acc-fg",
+    "white-orange": "bg-ink text-paper group-hover:bg-acc-cream group-hover:text-ink",
   }[variant];
 
   const circleStyle = {
-    dark: "bg-[#111013] text-[#F4F1EB] group-hover:bg-[#FF4D1F]",
-    accent: "bg-[#FF4D1F] text-[#FFFAF5] group-hover:bg-[#111013]",
-    light: "bg-[#F4F1EB] text-[#111013] group-hover:bg-[#FF4D1F] group-hover:text-[#FFFAF5]",
-    "white-orange": "bg-[#FF4D1F] text-[#FFFAF5] group-hover:bg-[#1D0902] group-hover:text-[#FFFAF5]",
+    dark: "bg-ink text-paper group-hover:bg-acc",
+    accent: "bg-acc text-acc-fg group-hover:bg-ink group-hover:text-paper",
+    light: "bg-paper text-ink group-hover:bg-acc group-hover:text-acc-fg",
+    "white-orange": "bg-ink text-paper group-hover:bg-acc-cream group-hover:text-ink",
   }[variant];
 
   const pad = size === "sm" ? "px-4 py-2 text-[11px]" : "px-5 py-2.5 text-xs";

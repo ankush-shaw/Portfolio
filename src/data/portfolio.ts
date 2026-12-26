@@ -512,8 +512,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     detail:
       "Recognized for building the smart traffic-signal speed advisory dashboard concept designed to reduce avoidable stops at Indian intersections.",
     year: "2026",
-    bg: "#111013",
-    fg: "#F4F1EB",
+    bg: "var(--ink)",
+    fg: "var(--paper)",
     muted: "#9E978E",
   },
   {
@@ -526,7 +526,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Won two ideathons with practical software concepts, placed 2nd in a college debugging competition, and finished Top 8 at KnowDecay.",
     year: "2025–26",
     bg: "#403C38",
-    fg: "#F4F1EB",
+    fg: "var(--paper)",
     muted: "#C8C1B6",
   },
   {
@@ -539,7 +539,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Shortlisted during Builder Sprint alongside the Decentralized Quiz App and earned the Stellar Journey certificate (June 2026).",
     year: "2026",
     bg: "#C9C2B6",
-    fg: "#111013",
+    fg: "var(--ink)",
     muted: "#4F4941",
   },
   {
@@ -552,7 +552,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Completed cloud labs and technical challenges across Cohort 2 (2025) to earn the Ranger-level milestone.",
     year: "2025",
     bg: "#E4DDD0",
-    fg: "#111013",
+    fg: "var(--ink)",
     muted: "#5B554C",
   },
   {
@@ -564,9 +564,9 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     detail:
       "Completed structured learning focused on problem-solving, clear communication, adaptability, and practical workplace skills.",
     year: "2025–26",
-    bg: "#F4F1EB",
-    fg: "#111013",
-    muted: "#666057",
+    bg: "var(--paper)",
+    fg: "var(--ink)",
+    muted: "var(--mute)",
   },
 ];
 

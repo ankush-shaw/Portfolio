@@ -118,15 +118,15 @@ function StackedProjectCard({
         style={{ scale, transformOrigin: "center top" }}
         className={`relative overflow-hidden rounded-[26px] border will-change-transform ${
           dark
-            ? "border-white/10 bg-[#111013] text-[#F4F1EB] shadow-[0_28px_70px_-28px_rgba(17,16,19,0.58)]"
-            : "border-[#111013]/10 bg-white text-[#111013] shadow-[0_24px_60px_-28px_rgba(17,16,19,0.16)]"
+            ? "border-white/10 bg-ink text-paper shadow-[0_28px_70px_-28px_rgba(17,16,19,0.58)]"
+            : "border-ink/10 bg-white text-ink shadow-[0_24px_60px_-28px_rgba(17,16,19,0.16)]"
         }`}
       >
         {/* Subtle depth veil as next card rises over this card */}
         <motion.div
           aria-hidden="true"
           style={{ opacity: dimOpacity }}
-          className="pointer-events-none absolute inset-0 z-20 rounded-[26px] bg-[#111013]"
+          className="pointer-events-none absolute inset-0 z-20 rounded-[26px] bg-ink"
         />
 
         <div className="grid lg:h-[520px] lg:grid-cols-12">
@@ -134,10 +134,16 @@ function StackedProjectCard({
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-11">
             <div>
               <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
-                <span className={dark ? "text-[#9E978E]" : "text-[#666057]"}>
+                <span className={dark ? "text-[#9E978E]" : "text-mute"}>
                   {project.index} / {String(PROJECTS.length).padStart(2, "0")}
                 </span>
-                <span className="rounded-full bg-[#FF4D1F]/12 px-2.5 py-1 text-[10px] font-semibold text-[#FF4D1F]">
+                <span
+                  className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                    dark
+                      ? "bg-acc/16 text-acc"
+                      : "bg-acc/28 text-acc-text"
+                  }`}
+                >
                   {project.status}
                 </span>
               </div>
@@ -147,7 +153,7 @@ function StackedProjectCard({
               </h3>
               <p
                 className={`mt-2 font-mono text-[11px] uppercase tracking-[0.1em] ${
-                  dark ? "text-[#9E978E]" : "text-[#666057]"
+                  dark ? "text-[#9E978E]" : "text-mute"
                 }`}
               >
                 {project.subtitle}
@@ -167,8 +173,8 @@ function StackedProjectCard({
                     key={tag}
                     className={`rounded-full px-3 py-1 font-mono text-[10px] ${
                       dark
-                        ? "bg-white/10 text-[#F4F1EB]"
-                        : "bg-[#F4F1EB] text-[#111013]"
+                        ? "bg-white/10 text-paper"
+                        : "bg-paper text-ink"
                     }`}
                   >
                     {tag}
@@ -179,16 +185,20 @@ function StackedProjectCard({
 
             <div
               className={`mt-8 flex flex-wrap items-end justify-between gap-4 border-t pt-5 ${
-                dark ? "border-white/12" : "border-[#111013]/10"
+                dark ? "border-white/12" : "border-ink/10"
               }`}
             >
               <div>
-                <p className="font-display text-3xl font-bold leading-none text-[#FF4D1F]">
+                <p
+                  className={`font-display text-3xl font-bold leading-none ${
+                    dark ? "text-acc" : "text-acc-text"
+                  }`}
+                >
                   {project.highlightMetric.value}
                 </p>
                 <p
                   className={`mt-1 text-[11px] ${
-                    dark ? "text-[#9E978E]" : "text-[#666057]"
+                    dark ? "text-[#9E978E]" : "text-mute"
                   }`}
                 >
                   {project.highlightMetric.label}
@@ -288,21 +298,21 @@ export function WorkSection() {
   return (
     <section
       id="work"
-      className="draft-rails border-t border-[#111013]/12 bg-[#F4F1EB] py-24 sm:py-32"
+      className="draft-rails border-t border-ink/12 bg-paper py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#666057]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
               Selected Work{" "}
-              <sup className="ml-1 font-semibold text-[#FF4D1F]">
+              <sup className="ml-1 font-semibold text-acc-text">
                 ({PROJECTS.length})
               </sup>
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-[-0.04em] text-[#111013] sm:text-6xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-[-0.04em] text-ink sm:text-6xl">
               Real builds &amp;{" "}
-              <span className="font-serif italic font-light text-[#FF4D1F]">
+              <span className="font-serif italic font-light text-acc-text">
                 prototypes.
               </span>
             </h2>
@@ -320,23 +330,23 @@ export function WorkSection() {
                     onClick={() => setCategory(cat)}
                     className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${
                       active
-                        ? "text-[#FFFAF5]"
-                        : "border border-[#111013]/15 bg-white text-[#111013] hover:border-[#FF4D1F]"
+                        ? "text-acc-cream"
+                        : "border border-ink/15 bg-white text-ink hover:border-acc"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="workFilterPill"
                         transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#111013]"
+                        className="absolute inset-0 rounded-full bg-ink"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
                     <span
                       className={`relative z-10 flex h-5 min-w-5 items-center justify-center rounded-full px-1 font-mono text-[10px] font-semibold ${
                         active
-                          ? "bg-[#FF4D1F] text-[#FFFAF5]"
-                          : "bg-[#F4F1EB] text-[#111013]"
+                          ? "bg-acc text-acc-fg"
+                          : "bg-paper text-ink"
                       }`}
                     >
                       {countFor(cat)}
@@ -347,15 +357,15 @@ export function WorkSection() {
             </div>
 
             {/* Mode Switch */}
-            <div className="inline-flex rounded-full border border-[#111013]/15 bg-white p-1">
+            <div className="inline-flex rounded-full border border-ink/15 bg-white p-1">
               <button
                 type="button"
                 onClick={() => setMode("deck")}
                 aria-label="Stacked deck view"
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition cursor-pointer ${
                   mode === "deck"
-                    ? "bg-[#111013] text-[#F4F1EB]"
-                    : "text-[#666057] hover:text-[#111013]"
+                    ? "bg-ink text-paper"
+                    : "text-mute hover:text-ink"
                 }`}
               >
                 <Layers className="h-3 w-3" /> Deck
@@ -366,8 +376,8 @@ export function WorkSection() {
                 aria-label="Ruled index view"
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition cursor-pointer ${
                   mode === "index"
-                    ? "bg-[#111013] text-[#F4F1EB]"
-                    : "text-[#666057] hover:text-[#111013]"
+                    ? "bg-ink text-paper"
+                    : "text-mute hover:text-ink"
                 }`}
               >
                 <List className="h-3 w-3" /> Index
@@ -396,7 +406,7 @@ export function WorkSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="relative mt-12 divide-y divide-[#111013]/14 border-y border-[#111013]/14"
+              className="relative mt-12 divide-y divide-ink/14 border-y border-ink/14"
             >
               {filtered.map((project, idx) => {
                 const isHovered = hoveredIdx === idx;
@@ -409,20 +419,20 @@ export function WorkSection() {
                     className="group relative flex flex-wrap items-center justify-between gap-4 py-7 transition-colors"
                   >
                     <div className="flex items-baseline gap-5">
-                      <span className="font-mono text-xs text-[#FF4D1F]">
+                      <span className="font-mono text-xs text-acc">
                         {project.index}
                       </span>
                       <div>
-                        <h3 className="font-display text-2xl font-bold tracking-tight text-[#111013] transition-transform duration-300 group-hover:translate-x-2 group-hover:text-[#FF4D1F] sm:text-4xl">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-ink transition-transform duration-300 group-hover:translate-x-2 group-hover:text-acc sm:text-4xl">
                           {project.title}
                           {project.liveUrl && (
                             <span
                               title="Live demo"
-                              className="ml-2 inline-block h-2 w-2 rounded-full bg-[#FF4D1F] align-middle"
+                              className="ml-2 inline-block h-2 w-2 rounded-full bg-acc align-middle"
                             />
                           )}
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#666057]">
+                        <p className="mt-0.5 text-xs text-mute">
                           {project.subtitle}
                         </p>
                       </div>
@@ -435,7 +445,7 @@ export function WorkSection() {
                           animate={{ opacity: 1, scale: 1, rotate: -2 }}
                           exit={{ opacity: 0, scale: 0.9 }}
                           transition={{ duration: 0.2 }}
-                          className="pointer-events-none hidden overflow-hidden rounded-2xl border border-white/20 bg-[#111013] p-1.5 shadow-2xl lg:block"
+                          className="pointer-events-none hidden overflow-hidden rounded-2xl border border-white/20 bg-ink p-1.5 shadow-2xl lg:block"
                         >
                           <div className="relative h-24 w-40 overflow-hidden rounded-xl">
                             <Image
@@ -446,16 +456,16 @@ export function WorkSection() {
                               className="object-cover"
                             />
                           </div>
-                          <span className="mt-1.5 inline-block rounded-full bg-[#FF4D1F] px-2.5 py-0.5 font-mono text-[9px] font-semibold text-[#FFFAF5]">
+                          <span className="mt-1.5 inline-block rounded-full bg-acc px-2.5 py-0.5 font-mono text-[9px] font-semibold text-acc-fg">
                             {project.status}
                           </span>
                         </motion.div>
                       )}
                     </AnimatePresence>
 
-                    <div className="flex items-center gap-6 text-[#666057]">
+                    <div className="flex items-center gap-6 text-mute">
                       <ScrambleYear target={project.year} />
-                      <ArrowUpRight className="h-5 w-5 text-[#FF4D1F] transition-transform duration-300 group-hover:rotate-45" />
+                      <ArrowUpRight className="h-5 w-5 text-acc transition-transform duration-300 group-hover:rotate-45" />
                     </div>
                   </Link>
                 );
@@ -465,13 +475,13 @@ export function WorkSection() {
         </AnimatePresence>
 
         {/* Bottom archive link */}
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#111013]/12 pt-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#666057]">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-ink/12 pt-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
             ● Orange dot indicates a live demo URL
           </p>
           <Link
             href="/work"
-            className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#111013] underline underline-offset-4 transition hover:text-[#FF4D1F]"
+            className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink underline underline-offset-4 transition hover:text-acc"
           >
             See full archive →
           </Link>

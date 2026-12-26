@@ -49,7 +49,7 @@ export function MagneticGrid({ containerRef }: MagneticGridProps) {
       ctx.clearRect(0, 0, width, height);
 
       // Subtle architectural vertical & horizontal hairlines
-      ctx.strokeStyle = "rgba(255, 250, 245, 0.075)";
+      ctx.strokeStyle = "rgba(15, 18, 14, 0.08)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = gap / 2; x < width; x += gap) {
@@ -73,15 +73,15 @@ export function MagneticGrid({ containerRef }: MagneticGridProps) {
           mouse.sy,
           250
         );
-        grad.addColorStop(0, "rgba(255, 232, 200, 0.22)");
-        grad.addColorStop(0.45, "rgba(255, 165, 95, 0.08)");
-        grad.addColorStop(1, "rgba(255, 120, 50, 0)");
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.42)");
+        grad.addColorStop(0.45, "rgba(218, 255, 110, 0.16)");
+        grad.addColorStop(1, "rgba(184, 242, 29, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
 
       // Batched static '+' crosshairs outside cursor influence
-      ctx.strokeStyle = "rgba(255, 250, 245, 0.24)";
+      ctx.strokeStyle = "rgba(15, 18, 14, 0.2)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = gap / 2; x < width; x += gap) {
@@ -121,7 +121,7 @@ export function MagneticGrid({ containerRef }: MagneticGridProps) {
             const c = Math.cos(angle) * arm;
             const s = Math.sin(angle) * arm;
 
-            ctx.strokeStyle = `rgba(255, 250, 245, ${alpha.toFixed(2)})`;
+            ctx.strokeStyle = `rgba(15, 18, 14, ${alpha.toFixed(2)})`;
             ctx.lineWidth = 1 + eased * 0.8;
             ctx.beginPath();
             ctx.moveTo(cx - c, cy - s);

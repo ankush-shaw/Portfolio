@@ -7,7 +7,6 @@ import { RollingCounter } from "@/components/RollingCounter";
 import { TechMarquee } from "@/components/TechMarquee";
 import { WorkSection } from "@/components/WorkSection";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
-import { ProcessSection } from "@/components/ProcessSection";
 import { LabsSection } from "@/components/LabsSection";
 import { JourneySection } from "@/components/JourneySection";
 import { EducationFaqSection } from "@/components/EducationFaqSection";
@@ -17,7 +16,7 @@ import { PROFILE, PROJECTS } from "@/data/portfolio";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-[#F4F1EB] text-[#111013]">
+    <main className="relative min-h-screen overflow-x-clip bg-paper text-ink">
       <Navbar />
       <ElevationMeter />
 
@@ -30,7 +29,7 @@ export default function HomePage() {
       {/* 03 / About Manifesto (with Ashish-style Cursor Image Trail!) + Stats + Stack Ticker */}
       <section
         id="about"
-        className="draft-rails border-t border-[#111013]/12 bg-[#F4F1EB]"
+        className="draft-rails border-t border-ink/12 bg-paper"
       >
         <CursorImageTrail
           images={[...PROJECTS.map((p) => p.image), "/images/hero-studio.jpg"]}
@@ -39,10 +38,10 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D1F]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-acc">
                   About Ankush
                 </p>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#666057]">
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
                   Narula Inst. of Tech · CSE
                 </p>
               </div>
@@ -53,25 +52,25 @@ export default function HomePage() {
                     text={PROFILE.manifesto}
                     italicWords={["responsive", "decentralized", "hardware", "shipping"]}
                     inheritColor
-                    className="font-display text-3xl font-medium leading-[1.14] tracking-[-0.03em] text-[#F4F1EB] sm:text-5xl lg:text-[3.3rem]"
+                    className="font-display text-3xl font-medium leading-[1.14] tracking-[-0.03em] text-paper sm:text-5xl lg:text-[3.3rem]"
                   />
                 </div>
 
                 {/* Hairline Stats */}
-                <div className="relative z-10 mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[#111013]/12 pt-10 lg:grid-cols-4">
+                <div className="relative z-10 mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-ink/12 pt-10 lg:grid-cols-4">
                   {PROFILE.stats.map((stat) => (
                     <div key={stat.label}>
-                      <p className="font-display text-4xl font-bold tracking-tight text-[#111013] sm:text-5xl">
+                      <p className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
                         <RollingCounter
                           value={stat.value}
                           suffix={stat.suffix}
                           decimals={stat.decimals ?? 0}
                         />
                       </p>
-                      <p className="mt-2 text-xs font-semibold text-[#111013]">
+                      <p className="mt-2 text-xs font-semibold text-ink">
                         {stat.label}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#666057]">
+                      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
                         {stat.sub}
                       </p>
                     </div>
@@ -93,19 +92,16 @@ export default function HomePage() {
       {/* 05 / Capabilities (Sliding Highlight Bar + Sticky Dock) */}
       <CapabilitiesSection />
 
-      {/* 06 / Process Asymmetric 2x2 Bento */}
-      <ProcessSection />
-
-      {/* 07 / Journey & Achievements (Color-Morphing Blur Dissolve) */}
+      {/* 06 / Journey & Achievements (Color-Morphing Horizontal Deck / Mobile Swipe) */}
       <JourneySection />
 
-      {/* 08 / Labs & Explorations */}
+      {/* 07 / Labs & Explorations */}
       <LabsSection />
 
-      {/* 09 / Education Ledger & FAQ Accordion */}
+      {/* 08 / Education Ledger & FAQ Accordion */}
       <EducationFaqSection />
 
-      {/* 10 / Monolithic Footer w/ Variable-Weight Wave */}
+      {/* 09 / Monolithic Footer w/ Variable-Weight Wave */}
       <Footer />
     </main>
   );

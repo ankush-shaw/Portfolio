@@ -11,17 +11,17 @@ export function LabsSection() {
   return (
     <section
       id="labs"
-      className="border-t border-[#111013]/10 bg-[#ECE7DC] py-24 sm:py-28"
+      className="border-t border-ink/10 bg-paper-2 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#666057]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
               Labs &amp; Concepts
             </p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-[-0.04em] text-[#111013] sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-[-0.04em] text-ink sm:text-5xl">
               Explorations in{" "}
-              <span className="font-serif italic font-light text-[#FF4D1F]">
+              <span className="font-serif italic font-light text-acc">
                 progress.
               </span>
             </h2>
@@ -40,20 +40,20 @@ export function LabsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="group dot-matrix-light relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[22px] border border-[#111013]/12 bg-[#F7F4EE] p-6 transition hover:border-[#FF4D1F]"
+              className="group dot-matrix-light relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[22px] border border-ink/12 bg-[#F7F4EE] p-6 transition hover:border-acc"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111013]/12 bg-white px-3 py-1 font-mono text-[10px] font-medium text-[#111013]">
-                    <FlaskConical className="h-3 w-3 text-[#FF4D1F]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/12 bg-white px-3 py-1 font-mono text-[10px] font-medium text-ink">
+                    <FlaskConical className="h-3 w-3 text-acc" />
                     {lab.badge}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#666057]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
                     {lab.index}
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#111013]">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-ink">
                   {lab.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#524D45]">
@@ -61,7 +61,7 @@ export function LabsSection() {
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#111013]/10 pt-4">
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4">
                 <div className="flex flex-wrap gap-1.5">
                   {lab.stack.map((t) => (
                     <span
@@ -77,12 +77,12 @@ export function LabsSection() {
                     href={lab.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111013] transition hover:text-[#FF4D1F]"
+                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:text-acc"
                   >
                     GitHub <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#666057]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
                     {lab.status}
                   </span>
                 )}

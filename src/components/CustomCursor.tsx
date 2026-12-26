@@ -8,8 +8,8 @@ type CursorMode = "default" | "link" | "view-case" | "dot";
  * Fine-pointer custom cursor inspired by ashishtewari.in:
  * - Default: crisp small dark/vermilion ring dot
  * - Link/button: expands softly into translucent vermilion circle
- * - data-cursor="view-case": solid #ff4d1f circular badge reading "View case"
- * - data-cursor="dot": crisp solid #ff4d1f dot (for dark capability rows)
+ * - data-cursor="view-case": solid var(--acc) circular badge reading "View case"
+ * - data-cursor="dot": crisp solid var(--acc) dot (for dark capability rows)
  */
 export function CustomCursor() {
   const ref = useRef<HTMLDivElement>(null);
@@ -83,12 +83,12 @@ export function CustomCursor() {
 
   const sizeClass =
     mode === "view-case"
-      ? "h-20 w-20 bg-[#FF4D1F] text-[#FFFAF5] shadow-lg"
+      ? "h-20 w-20 bg-acc text-acc-fg shadow-lg"
       : mode === "link"
-      ? "h-10 w-10 bg-[#FF4D1F]/22 border border-[#FF4D1F]/70 backdrop-blur-[1px]"
+      ? "h-10 w-10 bg-acc/22 border border-acc/70 backdrop-blur-[1px]"
       : mode === "dot"
-      ? "h-3.5 w-3.5 bg-[#FF4D1F]"
-      : "h-2.5 w-2.5 bg-[#FF4D1F]";
+      ? "h-3.5 w-3.5 bg-acc"
+      : "h-2.5 w-2.5 bg-acc";
 
   return (
     <div

@@ -29,9 +29,9 @@ import {
  * - 3 crisp lines / 10 words:
  *     "I BUILD ✳ WHAT I LEARN, / SHIP CLEAN ✦ INTERFACES, / TURN ⊕ IDEAS TO IMPACT."
  * - 3 signature SVG-glyph portals:
- *     1. 12-pt Starburst ✳ explodes → Vermilion #FF4D1F
- *     2. 4-pt Concave Sparkle ✦ explodes → Obsidian #111013
- *     3. Center Dot Iris → 3 glowing #FF4D1F glyphs flash alone → Full sentence snaps in
+ *     1. 12-pt Starburst ✳ explodes → Vermilion var(--acc)
+ *     2. 4-pt Concave Sparkle ✦ explodes → Obsidian var(--ink)
+ *     3. Center Dot Iris → 3 glowing var(--acc) glyphs flash alone → Full sentence snaps in
  * - 4 chunky 3D stickers (Retro PC, Pixel Cursor, Lightning Bolt, ESP32 Chip)
  * - Per-letter masked baseline rises + smooth weighted useSpring over 540vh
  */
@@ -374,6 +374,229 @@ function MeasureLayer({
   );
 }
 
+/**
+ * Mobile Manifesto (< 640px) — simple, crisp, 60fps Star ✳ + Pizza/Pie-Wheel ⊕ portals!
+ * Short 280vh scroll runway (2–3 easy thumb swipes), high-res sharp vector shapes,
+ * floating 3D stickers, zero lag or blurry edges.
+ */
+function MobileKineticManifesto() {
+  const wrapperRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: rawProgress } = useScroll({
+    target: wrapperRef,
+    offset: ["start start", "end end"],
+  });
+
+  const progress = useSpring(rawProgress, {
+    stiffness: 200,
+    damping: 32,
+    mass: 0.35,
+    restDelta: 0.0005,
+  });
+
+  // High-res centered 760px vector box scaled cleanly from tiny -> screen-filling (zero blur!)
+  const starScale = useTransform(progress, [0.16, 0.28, 0.36], [0, 0.55, 2.4]);
+  const starRot = useTransform(progress, [0.16, 0.36], [0, 42]);
+  const starOp = useTransform(progress, [0.15, 0.19, 0.37, 0.39], [0, 1, 1, 0]);
+
+  const pizzaScale = useTransform(progress, [0.54, 0.66, 0.74], [0, 0.6, 2.1]);
+  const pizzaRot = useTransform(progress, [0.54, 0.74], [0, 130]);
+  const pizzaOp = useTransform(progress, [0.53, 0.57, 0.75, 0.77], [0, 1, 1, 0]);
+
+  // Clean stage visibility layers stacked strictly z-1 -> z-5
+  const showVermilion = useTransform(progress, [0.35, 0.36, 0.75, 0.76], [0, 1, 1, 0]);
+  const showFinale = useTransform(progress, [0.73, 0.745], [0, 1]);
+
+  // Subtle stage text fades
+  const s1TextY = useTransform(progress, [0, 0.2], [0, -18]);
+  const s2TextOp = useTransform(progress, [0.36, 0.44], [0, 1]);
+  const s2TextY = useTransform(progress, [0.36, 0.46], [24, 0]);
+  const s3GlyphScale = useTransform(progress, [0.74, 0.82, 0.88], [0.7, 1.18, 1]);
+  const s3WordsOp = useTransform(progress, [0.8, 0.88], [0, 1]);
+  const s3WordsY = useTransform(progress, [0.8, 0.88], [16, 0]);
+
+  const textCls =
+    "font-display text-[clamp(2.15rem,9.4vw,3.15rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em]";
+
+  return (
+    <section
+      ref={wrapperRef}
+      aria-label="Engineering manifesto"
+      className="relative h-[280vh] bg-ink"
+    >
+      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-ink">
+        {/* STAGE 1 (z-1): Dark var(--ink) — I BUILD ✳ WHAT I LEARN, + 3D Retro PC */}
+        <div className="absolute inset-0 z-[1] flex items-center justify-center bg-ink px-5">
+          <motion.div
+            aria-hidden="true"
+            animate={{ y: [0, -8, 0], rotate: [-6, 3, -6] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute right-5 top-20 w-[82px]"
+          >
+            <StickerRetroPC3D />
+          </motion.div>
+
+          <motion.div style={{ y: s1TextY }} className="relative z-10 text-center">
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#9E978E]">
+              Principle
+            </p>
+            <p className={`${textCls} text-paper`}>
+              I BUILD{" "}
+              <motion.span
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                className="inline-block text-acc"
+              >
+                <StarburstGlyph />
+              </motion.span>
+              <br />
+              <span className="text-acc">WHAT I LEARN,</span>
+            </p>
+          </motion.div>
+        </div>
+
+        {/* PORTAL #1 (z-2): Simple crisp expanding Star ✳ -> Vermilion var(--acc) */}
+        <motion.div
+          aria-hidden="true"
+          style={{
+            scale: starScale,
+            rotate: starRot,
+            opacity: starOp,
+            width: 760,
+            height: 760,
+          }}
+          className="pointer-events-none absolute z-[2] origin-center"
+        >
+          <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
+            <path d={STARBURST_PATH} fill="var(--acc)" />
+          </svg>
+        </motion.div>
+
+        {/* STAGE 2 (z-3): Vermilion var(--acc) — SHIP CLEAN ✦ UI, + Lightning & Cursor */}
+        <motion.div
+          style={{ opacity: showVermilion }}
+          className="absolute inset-0 z-[3] flex items-center justify-center bg-acc px-5"
+        >
+          <motion.div
+            aria-hidden="true"
+            animate={{ y: [0, -10, 0], rotate: [-12, -3, -12] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute bottom-16 left-5 w-[60px]"
+          >
+            <StickerLightning3D invert />
+          </motion.div>
+
+          <motion.div
+            aria-hidden="true"
+            animate={{ y: [0, -8, 0], rotate: [12, 2, 12] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+            className="pointer-events-none absolute bottom-14 right-6 w-[62px]"
+          >
+            <StickerCursor3D invert />
+          </motion.div>
+
+          <motion.div
+            style={{ opacity: s2TextOp, y: s2TextY }}
+            className="relative z-10 text-center"
+          >
+            <p className={`${textCls} text-ink`}>
+              SHIP CLEAN{" "}
+              <motion.span
+                animate={{ scale: [1, 1.25, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                className="inline-block text-acc-cream"
+              >
+                <SparkleGlyph />
+              </motion.span>
+              <br />
+              INTERFACES,
+            </p>
+            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
+              Keep scrolling ↓
+            </p>
+          </motion.div>
+        </motion.div>
+
+        {/* PORTAL #2 (z-4): Spinning 4-Slice Pizza / Pie Wheel ⊕ -> Obsidian var(--ink) */}
+        <motion.div
+          aria-hidden="true"
+          style={{
+            scale: pizzaScale,
+            rotate: pizzaRot,
+            opacity: pizzaOp,
+            width: 760,
+            height: 760,
+          }}
+          className="pointer-events-none absolute z-[4] origin-center"
+        >
+          <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
+            <path d={CROSSHAIR_PATH} fill="var(--ink)" />
+          </svg>
+        </motion.div>
+
+        {/* STAGE 3 (z-5): Dark Finale — 3 glowing glyphs -> Full crisp statement */}
+        <motion.div
+          style={{ opacity: showFinale }}
+          className="absolute inset-0 z-[5] flex items-center justify-center bg-ink px-5"
+        >
+          <div className="relative z-10 text-center">
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#9E978E]">
+              Principle
+            </p>
+            <div className={`${textCls} flex flex-col items-center gap-y-[0.08em] text-paper`}>
+              <div className="flex flex-wrap items-center justify-center gap-x-[0.26em]">
+                <motion.span style={{ opacity: s3WordsOp, y: s3WordsY }} className="inline-block">
+                  I BUILD
+                </motion.span>
+                <motion.span
+                  style={{ scale: s3GlyphScale }}
+                  className="inline-flex items-center text-acc"
+                >
+                  <StarburstGlyph />
+                </motion.span>
+                <motion.span
+                  style={{ opacity: s3WordsOp, y: s3WordsY }}
+                  className="inline-block text-acc"
+                >
+                  CLEAN
+                </motion.span>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-[0.26em]">
+                <motion.span style={{ opacity: s3WordsOp, y: s3WordsY }} className="inline-block">
+                  INTERFACES
+                </motion.span>
+                <motion.span
+                  style={{ scale: s3GlyphScale }}
+                  className="inline-flex items-center text-acc"
+                >
+                  <SparkleGlyph />
+                </motion.span>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-[0.26em]">
+                <motion.span style={{ opacity: s3WordsOp, y: s3WordsY }} className="inline-block">
+                  TURN
+                </motion.span>
+                <motion.span
+                  style={{ scale: s3GlyphScale }}
+                  className="inline-flex items-center text-acc"
+                >
+                  <CrosshairGlyph />
+                </motion.span>
+                <motion.span
+                  style={{ opacity: s3WordsOp, y: s3WordsY }}
+                  className="inline-block text-acc"
+                >
+                  IDEAS REAL.
+                </motion.span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export function KineticStatement() {
   const wrapperRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -553,49 +776,26 @@ export function KineticStatement() {
   const lineCls = "flex flex-wrap items-center justify-center gap-x-[0.24em] sm:gap-x-[0.28em]";
   const baseText = "font-display text-[clamp(2.1rem,5.9vw,5.4rem)] font-bold uppercase leading-[1.06] tracking-[-0.04em]";
 
-  if (reducedMotion || isSmallScreen) {
-    const animateIn = !reducedMotion;
+  if (isSmallScreen && !reducedMotion) {
+    return <MobileKineticManifesto />;
+  }
+
+  if (reducedMotion) {
     return (
-      <section
-        aria-label="Engineering manifesto"
-        className="flex min-h-[68svh] items-center justify-center bg-[#111013] px-5 py-24"
-      >
+      <section className="flex min-h-[68svh] items-center justify-center bg-ink px-5 py-24">
         <div className="mx-auto max-w-[1220px] text-center">
           <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#9E978E]">
             Principle
           </p>
-          <p className={`${baseText} text-[#F4F1EB]`}>
-            <motion.span
-              initial={animateIn ? { opacity: 0, y: 20 } : undefined}
-              whileInView={animateIn ? { opacity: 1, y: 0 } : undefined}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="block"
-            >
-              I BUILD{" "}
-              <span className="text-[#FF4D1F]"><StarburstGlyph /></span>{" "}
-              <span className="text-[#FF4D1F]">WHAT I LEARN,</span>
-            </motion.span>
-            <motion.span
-              initial={animateIn ? { opacity: 0, y: 20 } : undefined}
-              whileInView={animateIn ? { opacity: 1, y: 0 } : undefined}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-[0.06em] block"
-            >
-              <span className="text-[#FF4D1F]">SHIP</span> CLEAN{" "}
-              <span className="text-[#FF4D1F]"><SparkleGlyph /></span> INTERFACES,
-            </motion.span>
-            <motion.span
-              initial={animateIn ? { opacity: 0, y: 20 } : undefined}
-              whileInView={animateIn ? { opacity: 1, y: 0 } : undefined}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-[0.06em] block"
-            >
-              TURN <span className="text-[#FF4D1F]"><CrosshairGlyph /></span> IDEAS TO{" "}
-              <span className="text-[#FF4D1F]">IMPACT.</span>
-            </motion.span>
+          <p className={`${baseText} text-paper`}>
+            I BUILD <span className="text-acc"><StarburstGlyph /></span>{" "}
+            <span className="text-acc">WHAT I LEARN,</span>
+            <br />
+            <span className="text-acc">SHIP</span> CLEAN{" "}
+            <span className="text-acc"><SparkleGlyph /></span> INTERFACES,
+            <br />
+            TURN <span className="text-acc"><CrosshairGlyph /></span> IDEAS TO{" "}
+            <span className="text-acc">IMPACT.</span>
           </p>
         </div>
       </section>
@@ -606,11 +806,11 @@ export function KineticStatement() {
     <section
       ref={wrapperRef}
       aria-label="Engineering manifesto"
-      className="relative h-[1000vh] bg-[#111013]"
+      className="relative h-[1000vh] bg-ink"
     >
       <div
         ref={stageRef}
-        className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-[#111013]"
+        className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-ink"
       >
         <MeasureLayer anchorRefs={anchorRefs} />
 
@@ -618,8 +818,8 @@ export function KineticStatement() {
           I build what I learn, ship clean interfaces, turn ideas to impact.
         </h2>
 
-        {/* STAGE 1 (z-1): Dark #111013 — "I BUILD ✳" + 3D Retro PC */}
-        <div className="absolute inset-0 z-[1] flex items-center justify-center bg-[#111013]">
+        {/* STAGE 1 (z-1): Dark var(--ink) — "I BUILD ✳" + 3D Retro PC */}
+        <div className="absolute inset-0 z-[1] flex items-center justify-center bg-ink">
           <div className="pointer-events-none absolute inset-0 hidden sm:block">
             <BeatSticker
               progress={progress}
@@ -635,7 +835,7 @@ export function KineticStatement() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
-            <p className={`${baseText} text-[#F4F1EB]`}>
+            <p className={`${baseText} text-paper`}>
               <span className={lineCls}>
                 <motion.span
                   style={{ x: iBuild.x, y: iBuild.y, scale: iBuild.scale, rotate: iBuild.rotate, opacity: iBuild.opacity }}
@@ -645,7 +845,7 @@ export function KineticStatement() {
                 </motion.span>
                 <motion.span
                   style={{ scale: star1Scale, rotate: star1Rot, opacity: star1Op }}
-                  className="inline-block text-[#FF4D1F] will-change-transform"
+                  className="inline-block text-acc will-change-transform"
                 >
                   <StarburstGlyph />
                 </motion.span>
@@ -661,7 +861,7 @@ export function KineticStatement() {
           </div>
         </div>
 
-        {/* PORTAL #1 (z-2): Starburst ✳ explodes into Vermilion #FF4D1F */}
+        {/* PORTAL #1 (z-2): Starburst ✳ explodes into Vermilion var(--acc) */}
         <GlyphPortal
           progress={progress}
           range={[0.16, 0.21]}
@@ -669,15 +869,15 @@ export function KineticStatement() {
           finalDiameter={star1Diameter}
           renderSize={portalRenderSize}
           path={STARBURST_PATH}
-          fill="#FF4D1F"
+          fill="var(--acc)"
           rotateRange={[0, 26]}
           zClass="z-[2]"
         />
 
-        {/* STAGE 2 (z-3): Vermilion #FF4D1F — 3D Cursor & Lightning Bolt */}
+        {/* STAGE 2 (z-3): Vermilion var(--acc) — 3D Cursor & Lightning Bolt */}
         <motion.div
           style={{ opacity: showL2 }}
-          className="absolute inset-0 z-[3] flex items-center justify-center bg-[#FF4D1F]"
+          className="absolute inset-0 z-[3] flex items-center justify-center bg-acc"
         >
           <div className="pointer-events-none absolute inset-0 hidden sm:block">
             <BeatSticker
@@ -706,7 +906,7 @@ export function KineticStatement() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
-            <p className={`${baseText} text-[#111013]`}>
+            <p className={`${baseText} text-ink`}>
               <span className={lineCls}>
                 <motion.span style={{ opacity: priorDimL2 }} className="inline-block">I BUILD</motion.span>
                 <motion.span style={{ opacity: priorDimL2 }} className="inline-block"><StarburstGlyph /></motion.span>
@@ -744,7 +944,7 @@ export function KineticStatement() {
           </div>
         </motion.div>
 
-        {/* PORTAL #2 (z-4): Concave Sparkle ✦ explodes into Obsidian #111013 */}
+        {/* PORTAL #2 (z-4): Concave Sparkle ✦ explodes into Obsidian var(--ink) */}
         <GlyphPortal
           progress={progress}
           range={[0.425, 0.474]}
@@ -752,15 +952,15 @@ export function KineticStatement() {
           finalDiameter={sparkleDiameter}
           renderSize={portalRenderSize}
           path={SPARKLE_PATH}
-          fill="#111013"
+          fill="var(--ink)"
           rotateRange={[0, 12]}
           zClass="z-[4]"
         />
 
-        {/* STAGE 3 (z-5): Dark #111013 — TURN ⊕ (spinning portal trigger!) */}
+        {/* STAGE 3 (z-5): Dark var(--ink) — TURN ⊕ (spinning portal trigger!) */}
         <motion.div
           style={{ opacity: showL3 }}
-          className="absolute inset-0 z-[5] flex items-center justify-center bg-[#111013]"
+          className="absolute inset-0 z-[5] flex items-center justify-center bg-ink"
         >
           <div className="pointer-events-none absolute inset-0 hidden sm:block">
             <BeatSticker
@@ -777,16 +977,16 @@ export function KineticStatement() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
-            <p className={`${baseText} text-[#F4F1EB]`}>
+            <p className={`${baseText} text-paper`}>
               <motion.span style={{ opacity: line12DimL3 }} className={lineCls}>
                 <span>I BUILD</span>
-                <span className="text-[#FF4D1F]"><StarburstGlyph /></span>
-                <span className="text-[#FF4D1F]">WHAT I LEARN,</span>
+                <span className="text-acc"><StarburstGlyph /></span>
+                <span className="text-acc">WHAT I LEARN,</span>
               </motion.span>
               <motion.span style={{ opacity: line12DimL3 }} className={`${lineCls} mt-[0.06em]`}>
-                <span className="text-[#FF4D1F]">SHIP</span>
+                <span className="text-acc">SHIP</span>
                 <span>CLEAN</span>
-                <span className="text-[#FF4D1F]"><SparkleGlyph /></span>
+                <span className="text-acc"><SparkleGlyph /></span>
                 <span>INTERFACES,</span>
               </motion.span>
               <span className={`${lineCls} mt-[0.06em]`}>
@@ -795,7 +995,7 @@ export function KineticStatement() {
                 </motion.span>
                 <motion.span
                   style={{ scale: targetScale, rotate: targetRot }}
-                  className="inline-block text-[#FF4D1F] will-change-transform"
+                  className="inline-block text-acc will-change-transform"
                 >
                   <CrosshairGlyph />
                 </motion.span>
@@ -806,7 +1006,7 @@ export function KineticStatement() {
           </div>
         </motion.div>
 
-        {/* PORTAL #3 (z-6): Spinning 4-quadrant Crosshair ⊕ explodes Vermilion #FF4D1F! */}
+        {/* PORTAL #3 (z-6): Spinning 4-quadrant Crosshair ⊕ explodes Vermilion var(--acc)! */}
         <GlyphPortal
           progress={progress}
           range={[0.585, 0.635]}
@@ -814,18 +1014,18 @@ export function KineticStatement() {
           finalDiameter={targetDiameter}
           renderSize={portalRenderSize}
           path={CROSSHAIR_PATH}
-          fill="#FF4D1F"
+          fill="var(--acc)"
           rotateRange={[0, 120]}
           zClass="z-[6]"
         />
 
-        {/* STAGE 4 (z-7): Vermilion #FF4D1F — IDEAS TO + IMPACT. slam! */}
+        {/* STAGE 4 (z-7): Vermilion var(--acc) — IDEAS TO + IMPACT. slam! */}
         <motion.div
           style={{ opacity: showL4 }}
-          className="absolute inset-0 z-[7] flex items-center justify-center bg-[#FF4D1F]"
+          className="absolute inset-0 z-[7] flex items-center justify-center bg-acc"
         >
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
-            <p className={`${baseText} text-[#111013]`}>
+            <p className={`${baseText} text-ink`}>
               <motion.span style={{ opacity: priorDimL4 }} className={lineCls}>
                 <span>I BUILD</span>
                 <StarburstGlyph />
@@ -857,23 +1057,23 @@ export function KineticStatement() {
         {/* STAGE 5 (z-9): Razor-sharp CSS circle() iris → 3 glowing glyphs → full statement */}
         <motion.div
           style={{ clipPath: irisClip }}
-          className="absolute inset-0 z-[9] flex items-center justify-center bg-[#111013]"
+          className="absolute inset-0 z-[9] flex items-center justify-center bg-ink"
         >
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-5 text-center sm:px-8">
-            <p className={`${baseText} text-[#F4F1EB]`}>
+            <p className={`${baseText} text-paper`}>
               <span className={lineCls}>
                 <motion.span style={{ opacity: finalWordsOp, y: finalWordsY }} className="inline-block">
                   I BUILD
                 </motion.span>
                 <motion.span
                   style={{ scale: finalGlyphScale }}
-                  className="inline-block text-[#FF4D1F] will-change-transform"
+                  className="inline-block text-acc will-change-transform"
                 >
                   <StarburstGlyph />
                 </motion.span>
                 <motion.span
                   style={{ opacity: finalWordsOp, y: finalWordsY }}
-                  className="inline-block text-[#FF4D1F]"
+                  className="inline-block text-acc"
                 >
                   WHAT I LEARN,
                 </motion.span>
@@ -881,7 +1081,7 @@ export function KineticStatement() {
               <span className={`${lineCls} mt-[0.06em]`}>
                 <motion.span
                   style={{ opacity: finalWordsOp, y: finalWordsY }}
-                  className="inline-block text-[#FF4D1F]"
+                  className="inline-block text-acc"
                 >
                   SHIP
                 </motion.span>
@@ -890,7 +1090,7 @@ export function KineticStatement() {
                 </motion.span>
                 <motion.span
                   style={{ scale: finalGlyphScale }}
-                  className="inline-block text-[#FF4D1F] will-change-transform"
+                  className="inline-block text-acc will-change-transform"
                 >
                   <SparkleGlyph />
                 </motion.span>
@@ -904,7 +1104,7 @@ export function KineticStatement() {
                 </motion.span>
                 <motion.span
                   style={{ scale: finalGlyphScale }}
-                  className="inline-block text-[#FF4D1F] will-change-transform"
+                  className="inline-block text-acc will-change-transform"
                 >
                   <CrosshairGlyph />
                 </motion.span>
@@ -913,7 +1113,7 @@ export function KineticStatement() {
                 </motion.span>
                 <motion.span
                   style={{ opacity: finalWordsOp, y: finalWordsY }}
-                  className="inline-block text-[#FF4D1F]"
+                  className="inline-block text-acc"
                 >
                   IMPACT.
                 </motion.span>

@@ -176,8 +176,8 @@ export function WaveMarquee() {
   const renderSequence = (keyPrefix: string) =>
     items.map((tool, i) => (
       <Fragment key={`${keyPrefix}-${i}`}>
-        <tspan fill="rgba(255,250,245,0.96)">{tool}</tspan>
-        <tspan fill="rgba(29,9,2,0.5)">{"\u00A0\u00A0✦\u00A0\u00A0"}</tspan>
+        <tspan fill="var(--ink)">{tool}</tspan>
+        <tspan fill="rgba(15,18,14,0.48)">{"\u00A0\u00A0✦\u00A0\u00A0"}</tspan>
       </Fragment>
     ));
 
@@ -200,7 +200,7 @@ export function WaveMarquee() {
         {/* Translucent warm ribbon backing behind the oversized wave */}
         <use
           href="#heroWavePath"
-          stroke="rgba(255,250,245,0.16)"
+          stroke="rgba(15,18,14,0.09)"
           strokeWidth={cfg.strokeWidth}
           strokeLinecap="round"
         />

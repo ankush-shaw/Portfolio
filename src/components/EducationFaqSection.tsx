@@ -23,17 +23,17 @@ export function EducationFaqSection() {
   };
 
   return (
-    <section className="draft-rails border-t border-[#111013]/10 bg-[#F4F1EB] py-24 sm:py-32">
+    <section className="draft-rails border-t border-ink/10 bg-paper py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Education / Résumé Block */}
-        <div className="grid gap-10 border-b border-[#111013]/12 pb-24 lg:grid-cols-12">
-          <div className="rounded-[22px] bg-[#111013] p-8 text-[#F4F1EB] lg:col-span-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF6A3D]">
+        <div className="grid gap-10 border-b border-ink/12 pb-24 lg:grid-cols-12">
+          <div className="rounded-[22px] bg-ink p-8 text-paper lg:col-span-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-acc-soft">
               Résumé Snapshot
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               B.Tech CSE student focused on{" "}
-              <span className="font-serif italic font-light text-[#FF4D1F]">
+              <span className="font-serif italic font-light text-acc">
                 building real things.
               </span>
             </h2>
@@ -45,7 +45,7 @@ export function EducationFaqSection() {
             <button
               type="button"
               onClick={handleCV}
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#FF4D1F] px-5 py-2.5 text-xs font-semibold text-[#FFFAF5] transition hover:bg-white hover:text-[#111013] cursor-pointer"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-acc px-5 py-2.5 text-xs font-semibold text-acc-fg transition hover:bg-white hover:text-ink cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" /> Download CV
             </button>
@@ -54,22 +54,22 @@ export function EducationFaqSection() {
             </p>
           </div>
 
-          <dl className="divide-y divide-[#111013]/12 border-y border-[#111013]/12 lg:col-span-7">
+          <dl className="divide-y divide-ink/12 border-y border-ink/12 lg:col-span-7">
             {EDUCATION.map((entry) => (
               <div
                 key={entry.title}
                 className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline"
               >
-                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF4D1F] sm:col-span-3">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-acc-text sm:col-span-3">
                   {entry.label}
                 </dt>
                 <dd className="sm:col-span-6">
-                  <p className="font-display text-lg font-bold text-[#111013]">
+                  <p className="font-display text-lg font-bold text-ink">
                     {entry.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#666057]">{entry.detail}</p>
+                  <p className="mt-0.5 text-xs text-mute">{entry.detail}</p>
                 </dd>
-                <dd className="font-mono text-[11px] text-[#666057] sm:col-span-3 sm:text-right">
+                <dd className="font-mono text-[11px] text-mute sm:col-span-3 sm:text-right">
                   {entry.period}
                 </dd>
               </div>
@@ -77,34 +77,34 @@ export function EducationFaqSection() {
           </dl>
         </div>
 
-        {/* FAQ Single-Open Accordion (active circle turns #ff4d1f!) */}
+        {/* FAQ Single-Open Accordion (active circle turns var(--acc)!) */}
         <div className="mt-20 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="sticky top-28 rounded-[22px] border border-[#111013]/10 bg-white p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF4D1F]">
+            <div className="sticky top-28 rounded-[22px] border border-ink/10 bg-white p-7">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-acc-text">
                 FAQ
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#111013]">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink">
                 Questions,{" "}
-                <span className="font-serif italic font-light text-[#FF4D1F]">
+                <span className="font-serif italic font-light text-acc-text">
                   answered.
                 </span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#666057]">
+              <p className="mt-3 text-sm leading-relaxed text-mute">
                 Still curious about my projects, stack, or internship
                 availability?
               </p>
               <button
                 type="button"
                 onClick={() => openModal("internship")}
-                className="mt-6 rounded-full bg-[#111013] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F4F1EB] transition hover:bg-[#FF4D1F] cursor-pointer"
+                className="mt-6 rounded-full bg-ink px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-paper transition hover:bg-acc hover:text-acc-fg cursor-pointer"
               >
                 Write to me →
               </button>
             </div>
           </div>
 
-          <div className="divide-y divide-[#111013]/12 border-y border-[#111013]/12 lg:col-span-8">
+          <div className="divide-y divide-ink/12 border-y border-ink/12 lg:col-span-8">
             {FAQS.map((faq, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -114,14 +114,14 @@ export function EducationFaqSection() {
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="font-display text-lg font-semibold text-[#111013] sm:text-xl">
+                    <span className="font-display text-lg font-semibold text-ink sm:text-xl">
                       {faq.question}
                     </span>
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
                         isOpen
-                          ? "border-[#FF4D1F] bg-[#FF4D1F] text-[#FFFAF5]"
-                          : "border-[#111013]/20 text-[#111013]"
+                          ? "border-acc bg-acc text-acc-fg"
+                          : "border-ink/20 text-ink"
                       }`}
                     >
                       {isOpen ? (

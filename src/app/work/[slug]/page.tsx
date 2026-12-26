@@ -21,14 +21,14 @@ export default async function CaseStudyPage({
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
 
   return (
-    <main className="min-h-screen bg-[#F4F1EB] text-[#111013]">
+    <main className="min-h-screen bg-paper text-ink">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-14">
         {/* Sticky 2-Column Sidebar (gavrilenko.fr) */}
-        <aside className="lg:sticky lg:top-10 lg:col-span-4 lg:flex lg:h-[calc(100vh-5rem)] lg:flex-col lg:justify-between lg:border-r lg:border-[#111013]/12 lg:pr-8">
+        <aside className="lg:sticky lg:top-10 lg:col-span-4 lg:flex lg:h-[calc(100vh-5rem)] lg:flex-col lg:justify-between lg:border-r lg:border-ink/12 lg:pr-8">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-[#111013]/15 bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#111013] transition hover:border-[#FF4D1F] hover:text-[#FF4D1F]"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition hover:border-acc hover:text-acc"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {PROFILE.brand}
             </Link>
@@ -47,8 +47,8 @@ export default async function CaseStudyPage({
                           href={`/work/${item.slug}`}
                           className={`block text-xs transition ${
                             current
-                              ? "font-bold text-[#FF4D1F]"
-                              : "text-[#524D45] hover:text-[#111013]"
+                              ? "font-bold text-acc"
+                              : "text-[#524D45] hover:text-ink"
                           }`}
                         >
                           <span className="mr-1.5 font-mono text-[10px] opacity-60">
@@ -75,20 +75,20 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          <div className="mt-10 border-t border-[#111013]/12 pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#666057]">
-            <p className="font-semibold text-[#111013]">{PROFILE.fullName}</p>
+          <div className="mt-10 border-t border-ink/12 pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+            <p className="font-semibold text-ink">{PROFILE.fullName}</p>
             <p className="mt-1">{PROFILE.location}</p>
           </div>
         </aside>
 
         {/* Right Case Study Stage */}
         <article className="space-y-12 lg:col-span-8">
-          <header className="border-b border-[#111013]/12 pb-10">
+          <header className="border-b border-ink/12 pb-10">
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
-              <span className="rounded-full bg-[#FF4D1F] px-3 py-1 text-[10px] font-semibold text-[#FFFAF5]">
+              <span className="rounded-full bg-acc px-3 py-1 text-[10px] font-semibold text-acc-cream">
                 {project.status}
               </span>
-              <span className="text-[#666057]">
+              <span className="text-mute">
                 Case {project.index} / 0{PROJECTS.length} · {project.year}
               </span>
             </div>
@@ -104,7 +104,7 @@ export default async function CaseStudyPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#111013] px-5 py-2.5 text-xs font-semibold text-[#F4F1EB] transition hover:bg-[#FF4D1F]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-paper transition hover:bg-acc"
                 >
                   Live Demo <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -114,7 +114,7 @@ export default async function CaseStudyPage({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#111013]/20 bg-white px-5 py-2.5 text-xs font-semibold text-[#111013] transition hover:border-[#FF4D1F] hover:text-[#FF4D1F]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-white px-5 py-2.5 text-xs font-semibold text-ink transition hover:border-acc hover:text-acc"
                 >
                   GitHub Repo ↗
                 </a>
@@ -134,16 +134,16 @@ export default async function CaseStudyPage({
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
-            <div className="rounded-[20px] border border-[#111013]/10 bg-white p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF4D1F]">
+            <div className="rounded-[20px] border border-ink/10 bg-white p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-acc">
                 Problem
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#423E37]">
                 {project.problem}
               </p>
             </div>
-            <div className="rounded-[20px] border border-[#111013]/10 bg-white p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#666057]">
+            <div className="rounded-[20px] border border-ink/10 bg-white p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute">
                 What I Built
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#423E37]">
@@ -152,23 +152,23 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          <div className="rounded-[22px] border border-[#111013]/10 bg-white p-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#666057]">
+          <div className="rounded-[22px] border border-ink/10 bg-white p-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute">
               Key Highlights · Role: {project.role}
             </p>
             <ul className="mt-5 space-y-3">
               {project.highlights.map((h) => (
                 <li
                   key={h}
-                  className="flex items-start gap-3 text-sm text-[#111013]"
+                  className="flex items-start gap-3 text-sm text-ink"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4D1F]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-acc" />
                   {h}
                 </li>
               ))}
             </ul>
             {project.note && (
-              <p className="mt-6 border-t border-[#111013]/10 pt-4 font-mono text-[11px] text-[#666057]">
+              <p className="mt-6 border-t border-ink/10 pt-4 font-mono text-[11px] text-mute">
                 Note: {project.note}
               </p>
             )}
@@ -177,7 +177,7 @@ export default async function CaseStudyPage({
           {/* Next Project Chaining */}
           <Link
             href={`/work/${nextProject.slug}`}
-            className="group block rounded-[24px] bg-[#111013] p-8 text-[#F4F1EB] transition hover:bg-[#1C1A20] sm:p-10"
+            className="group block rounded-[24px] bg-ink p-8 text-paper transition hover:bg-[#1C1A20] sm:p-10"
           >
             <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#9E978E]">
               Next project <ArrowDown className="h-3.5 w-3.5" />
@@ -191,7 +191,7 @@ export default async function CaseStudyPage({
                   {nextProject.subtitle}
                 </p>
               </div>
-              <ArrowUpRight className="h-8 w-8 text-[#FF4D1F] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <ArrowUpRight className="h-8 w-8 text-acc transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>
           </Link>
         </article>

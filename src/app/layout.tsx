@@ -54,7 +54,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${bricolage.variable} ${fraunces.variable} ${inter.variable} ${splineMono.variable}`}
     >
-      <body className="paper-grain antialiased bg-[#F4F1EB] text-[#111013] overflow-x-hidden">
+      <body className="paper-grain antialiased bg-paper text-ink overflow-x-clip">
         <SmoothScroll>
           <ContactModalProvider>
             <Preloader />
@@ -66,8 +66,8 @@ export default function RootLayout({
           position="bottom-center"
           toastOptions={{
             style: {
-              background: "#111013",
-              color: "#F4F1EB",
+              background: "var(--ink)",
+              color: "var(--paper)",
               border: "1px solid rgba(244,241,235,0.16)",
               borderRadius: "999px",
               fontSize: "12px",

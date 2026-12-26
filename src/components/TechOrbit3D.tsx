@@ -175,7 +175,7 @@ export function TechOrbit3D() {
               rx="156"
               ry="72"
               fill="none"
-              stroke="rgba(255,250,245,0.28)"
+              stroke="rgba(15,18,14,0.22)"
               strokeWidth="1"
             />
             <ellipse
@@ -185,7 +185,7 @@ export function TechOrbit3D() {
               rx="94"
               ry="44"
               fill="none"
-              stroke="rgba(255,250,245,0.34)"
+              stroke="rgba(15,18,14,0.28)"
               strokeWidth="1"
               strokeDasharray="4 6"
             />
@@ -197,21 +197,21 @@ export function TechOrbit3D() {
               ry="34"
               transform="rotate(-22)"
               fill="none"
-              stroke="rgba(255,250,245,0.16)"
+              stroke="rgba(15,18,14,0.14)"
               strokeWidth="0.9"
             />
           </g>
         </svg>
 
-        {/* Center Core Beacon (no expensive per-frame backdrop-blur over live canvas) */}
-        <div className="pointer-events-none relative flex h-12 w-12 items-center justify-center rounded-full border border-white/55 bg-white/20 shadow-[0_0_32px_rgba(255,250,245,0.35)]">
-          <span className="animate-pulse-ring absolute inset-0 rounded-full border border-white/60" />
-          <span className="font-mono text-[9px] font-semibold tracking-wider text-white">
+        {/* Center Core Beacon */}
+        <div className="pointer-events-none relative flex h-12 w-12 items-center justify-center rounded-full border border-ink/40 bg-ink text-acc shadow-[0_0_24px_rgba(15,18,14,0.22)]">
+          <span className="animate-pulse-ring absolute inset-0 rounded-full border border-ink/45" />
+          <span className="font-mono text-[9px] font-semibold tracking-wider">
             CORE
           </span>
         </div>
 
-        {/* Orbiting Clickable Nodes (no backdrop-blur = 10× smoother GPU!) */}
+        {/* Orbiting Clickable Nodes */}
         {PROFILE.orbitNodes.map((node, i) => {
           const isActive = node.id === activeId;
           return (
@@ -224,8 +224,8 @@ export function TechOrbit3D() {
               onClick={() => setActiveId(node.id)}
               className={`absolute flex items-center justify-center rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.1em] transition-colors duration-200 will-change-transform cursor-pointer ${
                 isActive
-                  ? "border-white bg-[#FFFAF5] text-[#C8330E] shadow-[0_0_24px_rgba(255,250,245,0.7)]"
-                  : "border-white/50 bg-[#D93D16]/75 text-white hover:border-white hover:bg-[#FFFAF5]/28"
+                  ? "border-ink bg-ink text-acc shadow-[0_8px_24px_rgba(15,18,14,0.32)]"
+                  : "border-ink/25 bg-paper/90 text-ink hover:border-ink hover:bg-ink hover:text-acc"
               }`}
             >
               {node.label}
@@ -242,24 +242,24 @@ export function TechOrbit3D() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.2 }}
-          className="mt-1 inline-flex max-w-xs items-center gap-2 rounded-full border border-white/30 bg-[#1D0902]/32 px-4 py-1.5 text-center"
+          className="mt-1 inline-flex max-w-xs items-center gap-2 rounded-full border border-ink/20 bg-ink px-4 py-1.5 text-center"
         >
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFAF5]" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#FFFAF5]">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-acc" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-acc-cream">
             {activeNode.fullName}
           </span>
-          <span className="text-white/50">·</span>
-          <span className="truncate text-[10px] text-white/90">
+          <span className="text-white/40">·</span>
+          <span className="truncate text-[10px] text-white/80">
             {activeNode.layer}
           </span>
         </motion.div>
       </AnimatePresence>
 
-      <p className="mt-2 max-w-[290px] text-center text-[11px] leading-snug text-white/85">
+      <p className="mt-2 max-w-[290px] text-center text-[11px] leading-snug text-ink/80">
         {activeNode.detail}
       </p>
 
-      <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-white/65">
+      <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-ink/60">
         Drag to orbit · Click node
       </p>
     </div>

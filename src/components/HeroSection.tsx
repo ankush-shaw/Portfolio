@@ -66,7 +66,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] bg-[#F4F1EB] p-2.5 sm:p-3.5"
+      className="relative min-h-[100svh] bg-paper p-2.5 sm:p-3.5"
     >
       <div className="mx-auto grid min-h-[calc(100svh-1.75rem)] max-w-[1680px] gap-2.5 sm:gap-3.5 lg:grid-cols-12">
         {/* LEFT 70%: Glowing Vermilion-Orange Interactive Stage */}
@@ -74,26 +74,21 @@ export function HeroSection() {
           ref={heroOrangeRef}
           style={{
             background:
-              "radial-gradient(75% 95% at 42% 38%, #ff783b 0%, #ff5924 30%, #f24618 65%, #c8330e 100%)",
+              "radial-gradient(75% 95% at 42% 38%, var(--acc-glow-1) 0%, var(--acc-glow-2) 30%, var(--acc-glow-3) 65%, var(--acc-deep) 100%)",
           }}
-          className="hero-vermilion relative flex flex-col justify-between overflow-hidden rounded-[22px] bg-[#FF4D1F] text-[#FFFAF5] shadow-[0_24px_64px_-28px_rgba(200,51,14,0.45)] lg:col-span-8 xl:col-span-9"
+          className="hero-vermilion relative flex flex-col justify-between overflow-hidden rounded-[22px] bg-acc text-acc-fg shadow-[0_24px_64px_-28px_rgba(107,158,8,0.42)] lg:col-span-8 xl:col-span-9"
         >
           {/* #1 Magnetic '+' Crosshair Grid */}
           <MagneticGrid containerRef={heroOrangeRef} />
 
-          {/* Top Bar inside Orange Panel */}
+          {/* Top space reserved for global floating Navbar + subtle location tag */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="relative z-10 flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8"
+            className="relative z-10 flex items-center justify-end px-6 pt-20 sm:px-10 sm:pt-20"
           >
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#FFFAF5]">
-                {PROFILE.brand}
-              </span>
-            </div>
-            <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 sm:flex">
+            <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-acc-fg/75 sm:flex">
               <span>{PROFILE.location}</span>
               <span>·</span>
               <span className="tabular-nums">{localTime} IST</span>
@@ -112,7 +107,7 @@ export function HeroSection() {
                   delay: 0.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="font-display text-[clamp(2.8rem,6.1vw,5.6rem)] uppercase leading-[0.9] tracking-[-0.04em] text-[#FFFAF5]"
+                className="font-display text-[clamp(2.8rem,6.1vw,5.6rem)] uppercase leading-[0.9] tracking-[-0.04em] text-acc-fg"
               >
                 <VariableWaveText
                   text="FULL-STACK"
@@ -123,7 +118,7 @@ export function HeroSection() {
                 />
 
                 <span className="mt-1 flex items-baseline gap-3">
-                  <span className="font-serif italic font-light lowercase tracking-[-0.02em] text-[#FFF4E8]">
+                  <span className="font-serif italic font-light lowercase tracking-[-0.02em] text-acc-ink">
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={PROFILE.roleCycle[roleIdx]}
@@ -154,7 +149,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="mt-6 max-w-md text-sm leading-relaxed text-white/90 sm:text-base"
+                className="mt-6 max-w-md text-sm leading-relaxed text-acc-fg/80 sm:text-base"
               >
                 {PROFILE.heroSubtitle}
               </motion.p>
@@ -174,7 +169,7 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => openModal("internship")}
-                  className="border-b border-white/60 pb-0.5 text-sm font-medium text-[#FFFAF5] transition hover:border-white cursor-pointer"
+                  className="border-b border-acc-fg/55 pb-0.5 text-sm font-medium text-acc-fg transition hover:border-acc-fg cursor-pointer"
                 >
                   Get in touch
                 </button>
@@ -203,50 +198,27 @@ export function HeroSection() {
           initial={{ opacity: 0, x: 36 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col justify-between rounded-[22px] border border-[#111013]/8 bg-[#FFFDF9] p-6 text-[#111013] shadow-[0_12px_40px_-24px_rgba(17,16,19,0.12)] sm:p-8 lg:col-span-4 xl:col-span-3"
+          className="flex flex-col justify-between rounded-[22px] border border-ink/8 bg-[#FFFDF9] p-6 pt-20 text-ink shadow-[0_12px_40px_-24px_rgba(17,16,19,0.12)] sm:p-8 sm:pt-24 lg:col-span-4 xl:col-span-3"
         >
-          {/* Inline Hero Nav (swaps to frosted global bar after scroll!) */}
-          <nav
-            aria-label="Hero navigation"
-            className="flex items-center justify-between border-b border-[#111013]/10 pb-5 text-xs font-medium text-[#111013]"
-          >
-            <a href="#work" className="transition hover:text-[#FF4D1F]">
-              Work
-            </a>
-            <a href="#about" className="transition hover:text-[#FF4D1F]">
-              About
-            </a>
-            <a href="#capabilities" className="transition hover:text-[#FF4D1F]">
-              Stack
-            </a>
-            <button
-              type="button"
-              onClick={() => openModal("project")}
-              className="transition hover:text-[#FF4D1F] cursor-pointer"
-            >
-              Contact
-            </button>
-          </nav>
-
-          {/* Mid Intro */}
-          <div className="my-10">
-            <p className="font-display text-2xl font-medium leading-[1.28] tracking-[-0.02em] text-[#111013] sm:text-[1.6rem]">
+          {/* Mid Intro (top nav now lives inside the global Navbar!) */}
+          <div className="my-auto py-8">
+            <p className="font-display text-2xl font-medium leading-[1.28] tracking-[-0.02em] text-ink sm:text-[1.6rem]">
               {PROFILE.cardIntroPre}
-              <span className="font-semibold text-[#FF4D1F]">
+              <span className="font-semibold text-acc-text">
                 {PROFILE.cardIntroAccent}
               </span>
               {PROFILE.cardIntroPost}
             </p>
 
             {/* Quick Verified Social Links */}
-            <div className="mt-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#666057]">
+            <div className="mt-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-mute">
               {PROFILE.socials.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 border-b border-transparent transition hover:border-[#FF4D1F] hover:text-[#FF4D1F]"
+                  className="inline-flex items-center gap-1 border-b border-transparent transition hover:border-acc hover:text-acc"
                 >
                   {s.label} <ArrowUpRight className="h-3 w-3" />
                 </a>
@@ -260,12 +232,12 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.55 }}
-              className="rounded-[18px] border border-[#E9DDD1] bg-[#F6ECE3] p-5"
+              className="rounded-[18px] border border-[#E9DDD1] bg-ivory p-5"
             >
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#7D5A47]">
                 Résumé
               </p>
-              <p className="mt-1.5 font-display text-lg font-bold text-[#1D0902]">
+              <p className="mt-1.5 font-display text-lg font-bold text-acc-ink">
                 {PROFILE.fullName}
               </p>
               <p className="text-xs text-[#7D5A47]">
@@ -276,7 +248,7 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={handleCV}
-                  className="group inline-flex w-full items-center justify-between rounded-full bg-[#1D0902] px-4 py-2.5 text-xs font-semibold text-[#FFFAF5] transition hover:bg-[#FF4D1F] cursor-pointer"
+                  className="group inline-flex w-full items-center justify-between rounded-full bg-acc-ink px-4 py-2.5 text-xs font-semibold text-acc-cream transition hover:bg-acc cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Download className="h-3.5 w-3.5" />
@@ -292,7 +264,7 @@ export function HeroSection() {
                       </span>
                     </span>
                   </span>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF4D1F] text-[#FFFAF5] transition group-hover:bg-[#1D0902]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-acc text-acc-fg transition group-hover:bg-acc-ink group-hover:text-acc-cream">
                     →
                   </span>
                 </button>
@@ -303,7 +275,7 @@ export function HeroSection() {
             </motion.div>
 
             {/* Availability Status */}
-            <div className="flex items-center justify-between gap-2 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#111013]">
+            <div className="flex items-center justify-between gap-2 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink">
               <span className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16A34A] opacity-75" />
@@ -311,7 +283,7 @@ export function HeroSection() {
                 </span>
                 {PROFILE.availabilityShort}
               </span>
-              <span className="text-[#666057]">Open</span>
+              <span className="text-mute">Open</span>
             </div>
           </div>
         </motion.aside>

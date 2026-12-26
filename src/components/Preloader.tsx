@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
 
 /**
- * Short session-gated #ff4d1f preloader that fades cleanly over the
+ * Short session-gated var(--acc) preloader that fades cleanly over the
  * already-mounted hero (inspired by jab.dev + ashishtewari.in).
  */
 export function Preloader() {
@@ -33,9 +33,9 @@ export function Preloader() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           style={{
             background:
-              "radial-gradient(75% 95% at 42% 38%, #ff783b 0%, #ff5924 30%, #f24618 65%, #c8330e 100%)",
+              "radial-gradient(75% 95% at 42% 38%, var(--acc-glow-1) 0%, var(--acc-glow-2) 30%, var(--acc-glow-3) 65%, var(--acc-deep) 100%)",
           }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#FF4D1F] p-6 text-[#FFFAF5] sm:p-10"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-acc p-6 text-acc-fg sm:p-10"
           aria-hidden="true"
         >
           <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em]">
@@ -56,16 +56,16 @@ export function Preloader() {
           </motion.div>
 
           <div className="flex items-center gap-4">
-            <div className="h-[2px] w-44 overflow-hidden bg-white/25">
+            <div className="h-[2px] w-44 overflow-hidden bg-ink/20">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "left" }}
-                className="h-full w-full bg-[#FFFAF5]"
+                className="h-full w-full bg-ink"
               />
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-acc-fg/75">
               Loading
             </span>
           </div>

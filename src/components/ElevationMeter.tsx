@@ -21,16 +21,16 @@ export function ElevationMeter() {
       aria-hidden="true"
       className="pointer-events-none fixed right-3.5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2.5 mix-blend-difference xl:flex"
     >
-      <span className="font-mono text-[9px] tracking-[0.22em] text-[#F4F1EB] [writing-mode:vertical-rl]">
+      <span className="font-mono text-[9px] tracking-[0.22em] text-paper [writing-mode:vertical-rl]">
         SCROLL
       </span>
-      <div className="relative h-28 w-[1.5px] bg-[#F4F1EB]/28">
+      <div className="relative h-28 w-[1.5px] bg-paper/28">
         <motion.div
           style={{ scaleY: smooth, transformOrigin: "top" }}
-          className="h-full w-full bg-[#F4F1EB]"
+          className="h-full w-full bg-paper"
         />
       </div>
-      <span className="font-mono text-[9px] tabular-nums text-[#F4F1EB]">
+      <span className="font-mono text-[9px] tabular-nums text-paper">
         {String(pct).padStart(3, "0")}
       </span>
     </div>

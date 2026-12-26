@@ -31,7 +31,7 @@ function RevealWord({
         italic
           ? inheritColor
             ? "font-serif italic font-normal"
-            : "font-serif italic font-normal text-[#FF4D1F]"
+            : "font-serif italic font-normal text-acc"
           : ""
       }`}
     >

@@ -93,7 +93,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
       >
         <div className="grid md:grid-cols-12">
           {/* Left Obsidian Panel */}
-          <div className="relative flex flex-col justify-between overflow-hidden bg-[#111013] p-7 text-[#F4F1EB] sm:p-9 md:col-span-5">
+          <div className="relative flex flex-col justify-between overflow-hidden bg-ink p-7 text-paper sm:p-9 md:col-span-5">
             <div>
               {/* Dual Mode Segmented Pill */}
               <div className="inline-flex rounded-full border border-white/15 bg-white/5 p-1">
@@ -104,7 +104,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                     onClick={() => setMode(m)}
                     className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition cursor-pointer ${
                       mode === m
-                        ? "bg-[#FF4D1F] text-[#FFFAF5]"
+                        ? "bg-acc text-acc-fg"
                         : "text-[#A7A096] hover:text-white"
                     }`}
                   >
@@ -117,14 +117,14 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                 {mode === "project" ? (
                   <>
                     Let&apos;s build{" "}
-                    <span className="font-serif italic font-normal lowercase text-[#FF4D1F]">
+                    <span className="font-serif italic font-normal lowercase text-acc">
                       together.
                     </span>
                   </>
                 ) : (
                   <>
                     Hire for{" "}
-                    <span className="font-serif italic font-normal lowercase text-[#FF4D1F]">
+                    <span className="font-serif italic font-normal lowercase text-acc">
                       impact.
                     </span>
                   </>
@@ -140,7 +140,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 font-mono text-[11px] text-[#F4F1EB] transition hover:border-[#FF4D1F] hover:text-[#FF4D1F] cursor-pointer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 font-mono text-[11px] text-paper transition hover:border-acc hover:text-acc cursor-pointer"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-[#10B981]" />
@@ -151,10 +151,10 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
 
-            {/* Giant cropped watermark */}
+            {/* Clean unclipped signature wordmark */}
             <div
               aria-hidden="true"
-              className="pointer-events-none mt-10 select-none font-serif text-6xl italic leading-none text-[#FF4D1F]/80 md:-mb-12"
+              className="pointer-events-none mt-10 select-none font-serif text-5xl italic leading-none text-acc/85 sm:text-6xl"
             >
               Ankush
             </div>
@@ -163,20 +163,20 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
           {/* Right Warm Paper Form Panel */}
           <form
             onSubmit={handleSubmit}
-            className="relative flex flex-col justify-between bg-[#F4F1EB] p-7 text-[#111013] sm:p-9 md:col-span-7"
+            className="relative flex flex-col justify-between bg-paper p-7 text-ink sm:p-9 md:col-span-7"
           >
             <button
               type="button"
               onClick={closeModal}
               aria-label="Close modal"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#111013]/20 text-[#111013] transition hover:bg-[#111013] hover:text-[#F4F1EB] cursor-pointer"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:bg-ink hover:text-paper cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="space-y-6 pt-6">
               <div>
-                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666057]">
+                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
                   Name
                 </label>
                 <input
@@ -184,12 +184,12 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   placeholder="Your name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="mt-1.5 w-full border-b border-[#111013]/25 bg-transparent pb-2.5 text-sm text-[#111013] placeholder:text-[#9A9389] focus:border-[#FF4D1F] focus:outline-none"
+                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666057]">
+                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
                   Email
                 </label>
                 <input
@@ -197,14 +197,14 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   placeholder="you@company.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="mt-1.5 w-full border-b border-[#111013]/25 bg-transparent pb-2.5 text-sm text-[#111013] placeholder:text-[#9A9389] focus:border-[#FF4D1F] focus:outline-none"
+                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
                 />
               </div>
 
               {mode === "internship" && (
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
-                    <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666057]">
+                    <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
                       Company / Team
                     </label>
                     <input
@@ -212,11 +212,11 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                       placeholder="Organization"
                       value={form.org}
                       onChange={(e) => setForm({ ...form, org: e.target.value })}
-                      className="mt-1.5 w-full border-b border-[#111013]/25 bg-transparent pb-2.5 text-sm text-[#111013] placeholder:text-[#9A9389] focus:border-[#FF4D1F] focus:outline-none"
+                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666057]">
+                    <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
                       Role Type
                     </label>
                     <input
@@ -226,14 +226,14 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                       onChange={(e) =>
                         setForm({ ...form, roleOrScope: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-[#111013]/25 bg-transparent pb-2.5 text-sm text-[#111013] placeholder:text-[#9A9389] focus:border-[#FF4D1F] focus:outline-none"
+                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666057]">
+                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
                   Message
                 </label>
                 <textarea
@@ -247,18 +247,18 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="mt-1.5 w-full resize-none border-b border-[#111013]/25 bg-transparent pb-2.5 text-sm text-[#111013] placeholder:text-[#9A9389] focus:border-[#FF4D1F] focus:outline-none"
+                  className="mt-1.5 w-full resize-none border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="mt-8 flex items-center justify-between gap-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#666057]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-mute">
                 ESC to close
               </span>
               <button
                 type="submit"
-                className="group rounded-full bg-[#FF4D1F] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFFAF5] transition hover:bg-[#111013] cursor-pointer"
+                className="group rounded-full bg-acc px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-acc-fg transition hover:bg-ink hover:text-paper cursor-pointer"
               >
                 <span className="relative inline-block overflow-hidden leading-[1.2]">
                   <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
