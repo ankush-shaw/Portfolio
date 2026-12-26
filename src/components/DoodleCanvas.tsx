@@ -615,12 +615,15 @@ export function DoodleCanvas() {
             )}
             <canvas
               ref={canvasRef}
+              data-cursor="paint"
+              data-cursor-color={BRUSH_COLORS[colorIdx].hex}
+              data-cursor-size={tool === "draw" ? Math.max(10, BRUSH_SIZES[sizeIdx].width + 3) : 18}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
               style={{ touchAction: "none" }}
-              className="block h-full w-full cursor-crosshair"
+              className="block h-full w-full cursor-none"
             />
           </div>
         </div>

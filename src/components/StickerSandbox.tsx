@@ -107,7 +107,7 @@ export function StickerSandbox() {
   const visibleRef = useRef(false);
   const rafRef = useRef<number>(0);
   const runningRef = useRef(false);
-  const gravityOnRef = useRef(true);
+  const gravityOnRef = useRef(false);
   const dragMetaRef = useRef<{
     index: number;
     offsetX: number;
@@ -118,7 +118,7 @@ export function StickerSandbox() {
   } | null>(null);
 
   const [isMobileView, setIsMobileView] = useState(false);
-  const [gravityOn, setGravityOn] = useState(true);
+  const [gravityOn, setGravityOn] = useState(false);
 
   const activeItems = isMobileView
     ? SANDBOX_ITEMS.filter((item) => !item.desktopOnly)
@@ -288,10 +288,10 @@ export function StickerSandbox() {
         bodiesRef.current = itemsRef.current.map((def) => ({
           x: def.initXRatio * w,
           y: def.initYRatio * h,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: 0,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: (Math.random() - 0.5) * 1.8,
           angle: def.initAngle,
-          vAngle: (Math.random() - 0.5) * 0.4,
+          vAngle: (Math.random() - 0.5) * 0.65,
           dragging: false,
         }));
       } else {
@@ -353,6 +353,11 @@ export function StickerSandbox() {
           b.vx += (Math.random() - 0.5) * 5;
           b.vy -= 2.5 + Math.random() * 3;
           b.vAngle += (Math.random() - 0.5) * 2;
+        });
+      } else {
+        // Small hop so re-enabling Gravity feels immediate & tactile
+        bodiesRef.current.forEach((b) => {
+          b.vy = Math.min(b.vy, -2.5);
         });
       }
       kickLoop();
@@ -518,7 +523,7 @@ export function StickerSandbox() {
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition cursor-pointer ${
                 gravityOn
                   ? "border-ink/15 bg-white text-ink hover:border-acc-text"
-                  : "border-acc bg-acc text-acc-fg"
+                  : "border-acc bg-acc text-acc-fg hover:bg-acc-soft"
               }`}
             >
               <Wind className="h-3.5 w-3.5" />

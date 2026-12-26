@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { LABS, type LabItem } from "@/data/portfolio";
@@ -58,8 +59,17 @@ function TiltLabCard({ lab, index }: { lab: LabItem; index: number }) {
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
         style={{ transformStyle: "preserve-3d" }}
-        className="group dot-matrix-light relative flex h-full min-h-[268px] flex-col justify-between overflow-hidden rounded-[22px] border border-ink/12 bg-[#F7F4EE] p-6 will-change-transform hover:border-acc-text/55 hover:shadow-[0_24px_48px_-26px_rgba(15,18,14,0.32)]"
+        className="group dot-matrix-light relative flex h-full min-h-[268px] flex-col justify-between overflow-hidden rounded-[22px] border border-ink/12 bg-[#F7F4EE] p-6 will-change-transform hover:border-acc-text/55 hover:shadow-[0_24px_48px_-26px_rgba(15,18,14,0.32)] cursor-pointer"
       >
+        {/* Full-card clickable Link overlay (triggers Acid-Lime/Obsidian curtain!) */}
+        {lab.href && (
+          <Link
+            href={lab.href}
+            aria-label={`Open ${lab.title} case study`}
+            className="absolute inset-0 z-[5]"
+          />
+        )}
+
         {/* Pointer-tracked Acid-Lime radial spotlight */}
         <div
           ref={spotRef}
@@ -69,7 +79,7 @@ function TiltLabCard({ lab, index }: { lab: LabItem; index: number }) {
 
         {/* Crisp inner content lifted slightly on Z axis */}
         <div
-          className="relative z-10"
+          className="pointer-events-none relative z-10"
           style={{ transform: "translateZ(20px)" }}
         >
           <div className="flex items-center justify-between">
@@ -91,7 +101,7 @@ function TiltLabCard({ lab, index }: { lab: LabItem; index: number }) {
         </div>
 
         <div
-          className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4"
+          className="pointer-events-none relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4"
           style={{ transform: "translateZ(14px)" }}
         >
           <div className="flex flex-wrap gap-1.5">
@@ -109,7 +119,7 @@ function TiltLabCard({ lab, index }: { lab: LabItem; index: number }) {
               href={lab.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:text-acc-text"
+              className="pointer-events-auto relative z-20 inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:text-acc-text"
             >
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>

@@ -179,8 +179,11 @@ export function Footer() {
 
         {/* Edge-to-Edge Title-Case Variable-Weight Piano-Wave Wordmark + Expressive Googly Eyes */}
         <div className="mt-10 w-full border-t border-white/10 px-2 pt-8 pb-4 sm:px-5">
-          <div className="mx-auto mb-5 flex max-w-[1440px] justify-center px-3 sm:mb-6">
+          <div className="mx-auto mb-5 flex max-w-[1440px] flex-col items-center gap-2 px-3 sm:mb-6">
             <GooglyEyes size="lg" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] mt-1 text-paper/45">
+              Tap us · Spin around
+            </span>
           </div>
           <VariableWaveText
             text="Ankush"

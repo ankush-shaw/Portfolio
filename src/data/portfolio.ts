@@ -65,6 +65,7 @@ export interface LabItem {
   description: string;
   stack: string[];
   status: string;
+  href?: string;
   githubUrl?: string;
 }
 
@@ -579,6 +580,7 @@ export const LABS: LabItem[] = [
       "A non-AI mini website builder concept exploring a sidebar, toolbar, properties panel, and live CSS Grid/Flexbox canvas.",
     stack: ["React", "Tailwind CSS", "Canvas UI"],
     status: "Concept study",
+    href: "/work/pageforge-builder",
   },
   {
     index: "02",
@@ -588,6 +590,7 @@ export const LABS: LabItem[] = [
       "Codex 48 Round 2 concept for managing brand guidelines, versioning approved claims, tone checks, and accessibility.",
     stack: ["Architecture", "AI Planning", "Team Lead"],
     status: "Codex 48",
+    href: "/work/brandguard-ai",
   },
   {
     index: "03",
@@ -597,6 +600,7 @@ export const LABS: LabItem[] = [
       "Exploring time-bound bidding workflows and transparent auction logic within the Stellar & Soroban ecosystem.",
     stack: ["Stellar", "Soroban", "Testnet"],
     status: "Exploration",
+    href: "/work/decentralized-auction-app",
     githubUrl: "https://github.com/ankush-shaw",
   },
 ];
