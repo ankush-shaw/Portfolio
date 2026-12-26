@@ -11,6 +11,7 @@ import { TechOrbit3D } from "./TechOrbit3D";
 import { WaveMarquee } from "./WaveMarquee";
 import { SplitPillButton } from "./SplitPillButton";
 import { useContactModal } from "./ContactModal";
+import { NowStatusWidget } from "./NowStatusWidget";
 
 /**
  * Approved Hero Split Frame combining all 4 favorites + Hero Trio:
@@ -24,34 +25,12 @@ export function HeroSection() {
   const heroOrangeRef = useRef<HTMLDivElement>(null);
   const { openModal } = useContactModal();
   const [roleIdx, setRoleIdx] = useState(0);
-  const [localTime, setLocalTime] = useState("--:--");
 
   // Cycle role word (jab.dev hero)
   useEffect(() => {
     const id = setInterval(() => {
       setRoleIdx((i) => (i + 1) % PROFILE.roleCycle.length);
     }, 2800);
-    return () => clearInterval(id);
-  }, []);
-
-  // Live local time
-  useEffect(() => {
-    const update = () => {
-      try {
-        setLocalTime(
-          new Intl.DateTimeFormat("en-GB", {
-            timeZone: PROFILE.timezone,
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-          }).format(new Date())
-        );
-      } catch {
-        setLocalTime("12:00");
-      }
-    };
-    update();
-    const id = setInterval(update, 30_000);
     return () => clearInterval(id);
   }, []);
 
@@ -81,18 +60,17 @@ export function HeroSection() {
           {/* #1 Magnetic '+' Crosshair Grid */}
           <MagneticGrid containerRef={heroOrangeRef} />
 
-          {/* Top space reserved for global floating Navbar + subtle location tag */}
+          {/* Top space reserved for global floating Navbar + live clickable IST status pill */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="relative z-10 flex items-center justify-end px-6 pt-20 sm:px-10 sm:pt-20"
+            className="relative z-20 flex items-center justify-between px-6 pt-20 sm:justify-end sm:gap-3 sm:px-10 sm:pt-20"
           >
-            <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-acc-fg/75 sm:flex">
-              <span>{PROFILE.location}</span>
-              <span>·</span>
-              <span className="tabular-nums">{localTime} IST</span>
-            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-acc-fg/75">
+              {PROFILE.location}
+            </span>
+            <NowStatusWidget variant="hero" />
           </motion.div>
 
           {/* Main Asymmetric Content: Wave Headline + 3D Tech Orbit */}

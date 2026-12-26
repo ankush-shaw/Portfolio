@@ -16,6 +16,7 @@ import {
 import { PROFILE } from "@/data/portfolio";
 import { VariableWaveText } from "./VariableWaveText";
 import { useContactModal } from "./ContactModal";
+import { NowStatusWidget } from "./NowStatusWidget";
 
 /**
  * Monolithic Footer combining all 4 favorites:
@@ -191,7 +192,10 @@ export function Footer() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           {/* Bottom Bar */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9E978E]">
-            <span>© 2026 {PROFILE.fullName}</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span>© 2026 {PROFILE.fullName}</span>
+              <NowStatusWidget variant="footer" />
+            </div>
 
             <div className="flex flex-wrap items-center gap-5">
               {PROFILE.socials.map((s) => (

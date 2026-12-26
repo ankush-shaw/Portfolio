@@ -19,7 +19,7 @@ export default function WorkArchivePage() {
 
         <h1 className="mt-12 font-display text-5xl font-bold tracking-[-0.04em] sm:text-7xl">
           Project{" "}
-          <span className="font-serif italic font-light text-acc">
+          <span className="font-serif italic font-light text-acc-text">
             Archive.
           </span>
         </h1>
@@ -42,7 +42,7 @@ export default function WorkArchivePage() {
                 />
               </div>
               <div className="mt-4 flex items-center justify-between">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-acc">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-acc-text">
                   {project.status}
                 </span>
                 <span className="font-mono text-[10px] text-mute">
@@ -50,10 +50,10 @@ export default function WorkArchivePage() {
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink group-hover:text-acc">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-ink group-hover:text-acc-text">
                   {project.title}
                 </h2>
-                <ArrowUpRight className="h-4 w-4 text-acc" />
+                <ArrowUpRight className="h-4 w-4 text-acc-text" />
               </div>
               <p className="mt-1 text-xs text-mute">{project.subtitle}</p>
             </Link>

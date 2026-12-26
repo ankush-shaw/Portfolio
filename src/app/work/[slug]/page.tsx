@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -8,7 +9,19 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
-export default async function CaseStudyPage({
+export default function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-paper" />}>
+      <CaseStudyContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CaseStudyContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -28,7 +41,7 @@ export default async function CaseStudyPage({
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition hover:border-acc hover:text-acc"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition hover:border-acc-text hover:text-acc-text"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {PROFILE.brand}
             </Link>
@@ -47,7 +60,7 @@ export default async function CaseStudyPage({
                           href={`/work/${item.slug}`}
                           className={`block text-xs transition ${
                             current
-                              ? "font-bold text-acc"
+                              ? "font-bold text-acc-text"
                               : "text-[#524D45] hover:text-ink"
                           }`}
                         >
@@ -85,7 +98,7 @@ export default async function CaseStudyPage({
         <article className="space-y-12 lg:col-span-8">
           <header className="border-b border-ink/12 pb-10">
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
-              <span className="rounded-full bg-acc px-3 py-1 text-[10px] font-semibold text-acc-cream">
+              <span className="rounded-full bg-acc px-3 py-1 text-[10px] font-semibold text-acc-fg">
                 {project.status}
               </span>
               <span className="text-mute">
@@ -104,7 +117,7 @@ export default async function CaseStudyPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-paper transition hover:bg-acc"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-paper transition hover:bg-acc hover:text-acc-fg"
                 >
                   Live Demo <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -114,7 +127,7 @@ export default async function CaseStudyPage({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-white px-5 py-2.5 text-xs font-semibold text-ink transition hover:border-acc hover:text-acc"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-white px-5 py-2.5 text-xs font-semibold text-ink transition hover:border-acc-text hover:text-acc-text"
                 >
                   GitHub Repo ↗
                 </a>
@@ -135,7 +148,7 @@ export default async function CaseStudyPage({
 
           <div className="grid gap-8 md:grid-cols-2">
             <div className="rounded-[20px] border border-ink/10 bg-white p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-acc">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-acc-text">
                 Problem
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#423E37]">
@@ -162,7 +175,7 @@ export default async function CaseStudyPage({
                   key={h}
                   className="flex items-start gap-3 text-sm text-ink"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-acc" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-acc-text" />
                   {h}
                 </li>
               ))}

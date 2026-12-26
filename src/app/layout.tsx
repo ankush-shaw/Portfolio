@@ -9,7 +9,9 @@ import { Toaster } from "sonner";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ContactModalProvider } from "@/components/ContactModal";
 import { CustomCursor } from "@/components/CustomCursor";
+import { Suspense } from "react";
 import { Preloader } from "@/components/Preloader";
+import { PageTransition } from "@/components/PageTransition";
 import { PROFILE } from "@/data/portfolio";
 import "./globals.css";
 
@@ -59,6 +61,9 @@ export default function RootLayout({
           <ContactModalProvider>
             <Preloader />
             <CustomCursor />
+            <Suspense fallback={null}>
+              <PageTransition />
+            </Suspense>
             {children}
           </ContactModalProvider>
         </SmoothScroll>

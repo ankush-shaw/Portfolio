@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type CursorMode = "default" | "link" | "view-case" | "dot";
+type CursorMode = "default" | "link" | "view-case" | "open" | "dot";
 
 /**
  * Fine-pointer custom cursor inspired by ashishtewari.in:
  * - Default: crisp small dark/vermilion ring dot
  * - Link/button: expands softly into translucent vermilion circle
- * - data-cursor="view-case": solid var(--acc) circular badge reading "View case"
+ * - data-cursor="view-case": solid var(--acc) circular badge reading "View"
+ * - data-cursor="open": solid var(--acc) pill badge reading "OPEN ↗"
  * - data-cursor="dot": crisp solid var(--acc) dot (for dark capability rows)
  */
 export function CustomCursor() {
@@ -53,6 +54,10 @@ export function CustomCursor() {
           setMode("view-case");
           return;
         }
+        if (val === "open") {
+          setMode("open");
+          return;
+        }
         if (val === "dot") {
           setMode("dot");
           return;
@@ -84,6 +89,8 @@ export function CustomCursor() {
   const sizeClass =
     mode === "view-case"
       ? "h-20 w-20 bg-acc text-acc-fg shadow-lg"
+      : mode === "open"
+      ? "h-9 px-3.5 bg-acc text-acc-fg shadow-[0_10px_28px_-6px_rgba(107,158,8,0.55)]"
       : mode === "link"
       ? "h-10 w-10 bg-acc/22 border border-acc/70 backdrop-blur-[1px]"
       : mode === "dot"
@@ -94,13 +101,18 @@ export function CustomCursor() {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[95] flex items-center justify-center rounded-full transition-[width,height,background-color,opacity,border-color] duration-200 ease-out ${sizeClass} ${
+      className={`pointer-events-none fixed left-0 top-0 z-[95] flex items-center justify-center rounded-full whitespace-nowrap transition-[width,height,padding,background-color,opacity,border-color] duration-200 ease-out ${sizeClass} ${
         hidden ? "opacity-0" : "opacity-100"
       }`}
     >
       {mode === "view-case" && (
         <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">
           View
+        </span>
+      )}
+      {mode === "open" && (
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+          Open ↗
         </span>
       )}
     </div>

@@ -8,6 +8,7 @@ import { TechMarquee } from "@/components/TechMarquee";
 import { WorkSection } from "@/components/WorkSection";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { LabsSection } from "@/components/LabsSection";
+import { StickerSandbox } from "@/components/StickerSandbox";
 import { JourneySection } from "@/components/JourneySection";
 import { EducationFaqSection } from "@/components/EducationFaqSection";
 import { Footer } from "@/components/Footer";
@@ -38,7 +39,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-acc">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-acc-text">
                   About Ankush
                 </p>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
@@ -97,6 +98,9 @@ export default function HomePage() {
 
       {/* 07 / Labs & Explorations */}
       <LabsSection />
+
+      {/* 07.5 / Interactive Draggable Sticker & Chip Sandbox */}
+      <StickerSandbox />
 
       {/* 08 / Education Ledger & FAQ Accordion */}
       <EducationFaqSection />
