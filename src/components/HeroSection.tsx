@@ -92,9 +92,6 @@ export function HeroSection() {
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#FFFAF5]">
                 {PROFILE.brand}
               </span>
-              <span className="font-mono text-[11px] text-white/55">
-                &lt;h1&gt;
-              </span>
             </div>
             <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 sm:flex">
               <span>{PROFILE.location}</span>
@@ -150,9 +147,6 @@ export function HeroSection() {
                     baseWeight={760}
                     className="whitespace-nowrap"
                   />
-                  <span className="font-mono text-xs font-normal tracking-normal text-white/55">
-                    &lt;/h1&gt;
-                  </span>
                 </span>
               </motion.h1>
 
@@ -185,10 +179,6 @@ export function HeroSection() {
                   Get in touch
                 </button>
               </motion.div>
-
-              <p className="mt-4 hidden font-mono text-[9px] uppercase tracking-[0.2em] text-white/60 md:block">
-                Sweep cursor over headline to ripple weights
-              </p>
             </div>
 
             {/* Right: #3 Interactive 3D Tech Orbit */}

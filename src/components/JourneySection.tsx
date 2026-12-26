@@ -97,7 +97,7 @@ export function JourneySection() {
       className="relative h-[280vh] text-[#F4F1EB] transition-colors duration-700 ease-out"
     >
       {/* Sticky full-viewport horizontal stage */}
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden py-16 sm:py-20">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden py-10 sm:py-12">
         {/* Subtle architectural grid background */}
         <div
           aria-hidden="true"
@@ -148,7 +148,7 @@ export function JourneySection() {
         </div>
 
         {/* Continuous Scroll-Linked Horizontal Card Track */}
-        <div className="relative z-10 w-full overflow-hidden py-14">
+        <div className="relative z-10 w-full overflow-x-clip overflow-y-visible pb-8 pt-24 sm:pt-28">
           <motion.div
             style={{ x: trackX, gap: `${CARD_GAP}px` }}
             className="relative left-1/2 flex w-max items-start will-change-transform"
@@ -163,24 +163,24 @@ export function JourneySection() {
                   key={item.id}
                   onClick={() => scrollToIndex(i)}
                   animate={{
-                    y: isActive ? -24 : 18,
-                    scale: isActive ? 1.04 : 0.9,
-                    opacity: isActive ? 1 : 0.4,
+                    y: isActive ? -8 : 20,
+                    scale: isActive ? 1.03 : 0.9,
+                    opacity: isActive ? 1 : 0.42,
                   }}
                   transition={{ type: "spring", stiffness: 260, damping: 28 }}
                   style={{ width: `${CARD_W}px` }}
                   className="group relative shrink-0 cursor-pointer select-none"
                 >
-                  {/* Giant Outlined Background Numeral */}
+                  {/* Giant Outlined Index Numeral — sits cleanly above the card! */}
                   <span
                     aria-hidden="true"
                     style={{
                       WebkitTextStroke: isActive
-                        ? "1.5px #FF4D1F"
-                        : "1px rgba(244, 241, 235, 0.2)",
-                      color: "transparent",
+                        ? `1.8px ${visual.accentFrame}`
+                        : "1.2px rgba(244, 241, 235, 0.28)",
+                      color: isActive ? "rgba(255, 255, 255, 0.03)" : "transparent",
                     }}
-                    className="pointer-events-none absolute -top-16 left-1 z-0 font-display text-[7.2rem] font-bold leading-none tracking-[-0.05em] transition-all duration-500"
+                    className="pointer-events-none absolute -top-[4.4rem] left-2 z-0 font-display text-[5.4rem] font-bold leading-none tracking-[-0.04em] transition-all duration-500 sm:-top-[5.1rem] sm:text-[6.2rem]"
                   >
                     {num}
                   </span>

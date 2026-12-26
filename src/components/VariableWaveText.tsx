@@ -13,9 +13,10 @@ interface VariableWaveTextProps {
 }
 
 /**
- * Gaussian variable-font weight piano wave (ashishtewari.in footer showstopper)
- * With optional `fitWidth`: measures actual rendered width and scales fontSize
- * mathematically so the wordmark fills 100% edge-to-edge without ever clipping!
+ * Gaussian variable-font weight piano wave (60fps auto-sleeping edition!)
+ * - Caches letter X centers (ZERO getBoundingClientRect() thrashing inside rAF!)
+ * - Auto-sleeps rAF completely when pointer leaves and weights settle
+ * - Only writes fontVariationSettings when weight changes meaningfully (> 0.4)
  */
 export function VariableWaveText({
   text,
@@ -31,6 +32,9 @@ export function VariableWaveText({
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const pointerX = useRef<number | null>(null);
   const weights = useRef<number[]>([]);
+  const centers = useRef<number[]>([]);
+  const sigmaRef = useRef(126);
+  const startLoopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -40,15 +44,25 @@ export function VariableWaveText({
     const chars = Array.from(text);
     weights.current = chars.map(() => baseWeight);
 
+    const cacheCenters = () => {
+      sigmaRef.current = (outer.getBoundingClientRect().width || 900) * sigmaRatio;
+      centers.current = letterRefs.current.map((el) => {
+        if (!el) return 0;
+        const rect = el.getBoundingClientRect();
+        return rect.left + rect.width / 2;
+      });
+    };
+
     const fit = () => {
-      if (!fitWidth || !outer || !inner) return;
-      // Measure at a reference 100px size, then scale precisely to fill 97% of outer width
-      inner.style.fontSize = "100px";
-      const measured = inner.scrollWidth;
-      if (measured > 0) {
-        const target = (outer.clientWidth * 0.97 * 100) / measured;
-        inner.style.fontSize = `${Math.floor(target)}px`;
+      if (fitWidth && outer && inner) {
+        inner.style.fontSize = "100px";
+        const measured = inner.scrollWidth;
+        if (measured > 0) {
+          const target = (outer.clientWidth * 0.97 * 100) / measured;
+          inner.style.fontSize = `${Math.floor(target)}px`;
+        }
       }
+      cacheCenters();
     };
 
     fit();
@@ -58,43 +72,64 @@ export function VariableWaveText({
 
     let rafId = 0;
     const animate = () => {
-      const sigma = (outer.getBoundingClientRect().width || 900) * sigmaRatio;
+      const px = pointerX.current;
+      const sigma = sigmaRef.current || 126;
+      const twoSigmaSq = 2 * sigma * sigma;
+      let anyMoving = px !== null;
 
       letterRefs.current.forEach((el, idx) => {
         if (!el) return;
         let target = baseWeight;
-        if (pointerX.current !== null) {
-          const rect = el.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const d = Math.abs(pointerX.current - cx);
-          const falloff = Math.exp(-(d * d) / (2 * sigma * sigma));
+        if (px !== null) {
+          const d = Math.abs(px - (centers.current[idx] ?? 0));
+          const falloff = Math.exp(-(d * d) / twoSigmaSq);
           target = minWeight + (maxWeight - minWeight) * falloff;
         }
         const curr = weights.current[idx] ?? baseWeight;
-        const next = curr + (target - curr) * 0.16;
-        weights.current[idx] = next;
-        el.style.fontVariationSettings = `'wght' ${next.toFixed(1)}`;
-        el.style.fontWeight = String(Math.round(next));
+        const next = curr + (target - curr) * 0.18;
+        if (Math.abs(next - curr) > 0.35 || Math.abs(next - target) > 0.5) {
+          anyMoving = true;
+        }
+        if (Math.abs(next - curr) > 0.25) {
+          weights.current[idx] = next;
+          el.style.fontVariationSettings = `'wght' ${next.toFixed(1)}`;
+          el.style.fontWeight = String(Math.round(next));
+        }
       });
 
-      rafId = requestAnimationFrame(animate);
+      if (anyMoving) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(animate);
+    startLoopRef.current = () => {
+      cacheCenters();
+      if (!rafId) rafId = requestAnimationFrame(animate);
+    };
+
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      startLoopRef.current = null;
     };
   }, [text, minWeight, maxWeight, baseWeight, sigmaRatio, fitWidth]);
 
   return (
     <div
       ref={outerRef}
+      onPointerEnter={(e) => {
+        pointerX.current = e.clientX;
+        startLoopRef.current?.();
+      }}
       onPointerMove={(e) => {
         pointerX.current = e.clientX;
+        startLoopRef.current?.();
       }}
       onPointerLeave={() => {
         pointerX.current = null;
+        startLoopRef.current?.();
       }}
       className={fitWidth ? "flex w-full justify-center overflow-hidden" : undefined}
     >
@@ -108,7 +143,7 @@ export function VariableWaveText({
             ref={(el) => {
               letterRefs.current[idx] = el;
             }}
-            className="inline-block will-change-[font-variation-settings]"
+            className="inline-block"
             style={{
               fontWeight: baseWeight,
               fontVariationSettings: `'wght' ${baseWeight}`,

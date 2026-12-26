@@ -45,9 +45,6 @@ export default function HomePage() {
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#666057]">
                   Narula Inst. of Tech · CSE
                 </p>
-                <p className="mt-4 hidden font-mono text-[9px] uppercase tracking-[0.18em] text-[#9A9386] lg:block">
-                  Move cursor around ✦
-                </p>
               </div>
 
               <div className="lg:col-span-9">

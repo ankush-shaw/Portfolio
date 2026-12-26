@@ -21,7 +21,7 @@ function getWaveConfig(width: number): WaveConfig {
       fontSize: 26,
       amplitude: 18,
       wavelength: 420,
-      speed: 56,
+      speed: 38,
       strokeWidth: 52,
     };
   }
@@ -32,7 +32,7 @@ function getWaveConfig(width: number): WaveConfig {
       fontSize: 34,
       amplitude: 24,
       wavelength: 560,
-      speed: 68,
+      speed: 46,
       strokeWidth: 66,
     };
   }
@@ -42,7 +42,7 @@ function getWaveConfig(width: number): WaveConfig {
     fontSize: 42,
     amplitude: 30,
     wavelength: 660,
-    speed: 78,
+    speed: 54,
     strokeWidth: 78,
   };
 }
@@ -105,6 +105,7 @@ export function WaveMarquee() {
     let lastScrollY = window.scrollY;
     let scrollBoost = 0;
     let cycleLen = 0;
+    let inView = true;
 
     const measureCycle = () => {
       if (measureRef.current) {
@@ -122,12 +123,16 @@ export function WaveMarquee() {
       const y = window.scrollY;
       const dy = y - lastScrollY;
       lastScrollY = y;
-      scrollBoost = Math.max(-200, Math.min(240, scrollBoost + dy * 1.4));
+      scrollBoost = Math.max(-180, Math.min(200, scrollBoost + dy * 1.2));
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const step = (now: number) => {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -145,10 +150,24 @@ export function WaveMarquee() {
       rafId = requestAnimationFrame(step);
     };
 
+    const el = wrapRef.current;
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView && !rafId) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    if (el) io.observe(el);
+
     rafId = requestAnimationFrame(step);
     return () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
   }, [cfg.speed, cfg.fontSize, width]);

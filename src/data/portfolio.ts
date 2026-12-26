@@ -112,13 +112,12 @@ export const PROFILE = {
   resumeUrl: "", // Drop resume PDF in /public/resume.pdf and set "/resume.pdf"
   resumeMeta: "B.TECH CSE · CLASS OF 2029",
   heroSubtitle:
-    "CS student and developer crafting interactive web experiences, practical dashboards, decentralized apps, and IoT prototypes.",
+    "Full-stack student building clean React apps, Web3 demos, and IoT prototypes.",
   cardIntroPre: "Hi, I'm Ankush. I build ",
   cardIntroAccent: "fast, thoughtful",
-  cardIntroPost:
-    " web experiences — from clean React interfaces to Web3 and hardware prototypes.",
+  cardIntroPost: " web and hardware products.",
   manifesto:
-    "I turn ideas into responsive web interfaces, explore decentralized workflows, and connect code with real-world hardware — always learning by shipping.",
+    "Responsive interfaces, decentralized apps, and connected hardware — built to ship.",
   openTo: [
     "Software Internships",
     "Frontend / UI Roles",
