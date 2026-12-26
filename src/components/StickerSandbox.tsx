@@ -8,35 +8,80 @@ import {
 } from "react";
 import { RotateCcw, Sparkles, Wind } from "lucide-react";
 import {
+  StickerBattery3D,
+  StickerBug3D,
+  StickerCamera3D,
+  StickerCodeTag3D,
+  StickerCoffee3D,
+  StickerCrown3D,
   StickerCursor3D,
+  StickerGamepad3D,
+  StickerGlobe3D,
+  StickerHeadphones3D,
+  StickerHeart3D,
   StickerLightning3D,
   StickerMicrochip3D,
+  StickerPlanet3D,
   StickerRetroPC3D,
+  StickerRocket3D,
+  StickerSparkle3D,
+  StickerStar3D,
+  StickerTerminal3D,
 } from "./KineticStickers";
 
 interface SandboxItemDef {
   id: string;
   kind: "sticker" | "chip";
+  visual?: string; // allows duplicate sticker pops on desktop
   label: string;
   radius: number;
   width: number;
   height: number;
   chipTone?: "acc" | "ink" | "paper";
+  desktopOnly?: boolean;
   initXRatio: number;
   initYRatio: number;
   initAngle: number;
 }
 
+// 12 core items show on mobile (<640px) so phone view stays spacious;
+// all 32 items show on desktop (>=640px) for a rich interactive sticker pit!
 const SANDBOX_ITEMS: SandboxItemDef[] = [
-  { id: "pc", kind: "sticker", label: "Retro PC", radius: 42, width: 84, height: 84, initXRatio: 0.14, initYRatio: 0.38, initAngle: -8 },
-  { id: "react", kind: "chip", label: "REACT", radius: 34, width: 98, height: 42, chipTone: "acc", initXRatio: 0.28, initYRatio: 0.62, initAngle: 5 },
-  { id: "cursor", kind: "sticker", label: "Cursor", radius: 34, width: 66, height: 78, initXRatio: 0.39, initYRatio: 0.28, initAngle: 12 },
-  { id: "ts", kind: "chip", label: "TYPESCRIPT", radius: 40, width: 124, height: 42, chipTone: "ink", initXRatio: 0.51, initYRatio: 0.58, initAngle: -6 },
-  { id: "bolt", kind: "sticker", label: "Lightning", radius: 34, width: 62, height: 76, initXRatio: 0.63, initYRatio: 0.3, initAngle: -10 },
-  { id: "next", kind: "chip", label: "NEXT.JS", radius: 36, width: 106, height: 42, chipTone: "paper", initXRatio: 0.72, initYRatio: 0.62, initAngle: 7 },
-  { id: "web3", kind: "chip", label: "WEB3", radius: 32, width: 88, height: 42, chipTone: "acc", initXRatio: 0.81, initYRatio: 0.28, initAngle: -11 },
-  { id: "chip", kind: "sticker", label: "Microchip", radius: 38, width: 78, height: 78, initXRatio: 0.88, initYRatio: 0.54, initAngle: 9 },
-  { id: "iot", kind: "chip", label: "ESP32 / IOT", radius: 40, width: 124, height: 42, chipTone: "ink", initXRatio: 0.2, initYRatio: 0.22, initAngle: -4 },
+  // Core 12 (visible on BOTH mobile & desktop)
+  { id: "pc", kind: "sticker", label: "Retro PC", radius: 32, width: 64, height: 64, initXRatio: 0.14, initYRatio: 0.34, initAngle: -8 },
+  { id: "react", kind: "chip", label: "REACT", radius: 28, width: 84, height: 34, chipTone: "acc", initXRatio: 0.24, initYRatio: 0.72, initAngle: 5 },
+  { id: "cursor", kind: "sticker", label: "Cursor", radius: 26, width: 52, height: 62, initXRatio: 0.34, initYRatio: 0.24, initAngle: 12 },
+  { id: "coffee", kind: "sticker", label: "Coffee", radius: 26, width: 52, height: 58, initXRatio: 0.44, initYRatio: 0.7, initAngle: -7 },
+  { id: "ts", kind: "chip", label: "TYPESCRIPT", radius: 32, width: 104, height: 34, chipTone: "ink", initXRatio: 0.56, initYRatio: 0.3, initAngle: -6 },
+  { id: "rocket", kind: "sticker", label: "Rocket", radius: 28, width: 56, height: 64, initXRatio: 0.66, initYRatio: 0.68, initAngle: 14 },
+  { id: "next", kind: "chip", label: "NEXT.JS", radius: 28, width: 88, height: 34, chipTone: "paper", initXRatio: 0.76, initYRatio: 0.28, initAngle: 7 },
+  { id: "gamepad", kind: "sticker", label: "Gamepad", radius: 30, width: 66, height: 48, initXRatio: 0.84, initYRatio: 0.62, initAngle: -9 },
+  { id: "web3", kind: "chip", label: "WEB3", radius: 26, width: 76, height: 34, chipTone: "acc", initXRatio: 0.2, initYRatio: 0.54, initAngle: -11 },
+  { id: "star", kind: "sticker", label: "Starburst", radius: 26, width: 54, height: 54, initXRatio: 0.48, initYRatio: 0.18, initAngle: 18 },
+  { id: "heart", kind: "sticker", label: "Heart", radius: 24, width: 48, height: 44, initXRatio: 0.72, initYRatio: 0.48, initAngle: 12 },
+  { id: "iot", kind: "chip", label: "ESP32 / IOT", radius: 32, width: 102, height: 34, chipTone: "ink", initXRatio: 0.82, initYRatio: 0.8, initAngle: -4 },
+
+  // +20 Desktop-only bonus stickers & stack chips (>=640px)
+  { id: "bolt", kind: "sticker", label: "Lightning", radius: 25, width: 48, height: 58, desktopOnly: true, initXRatio: 0.55, initYRatio: 0.22, initAngle: -10 },
+  { id: "chip", kind: "sticker", label: "Microchip", radius: 29, width: 60, height: 60, desktopOnly: true, initXRatio: 0.89, initYRatio: 0.34, initAngle: 9 },
+  { id: "codetag", kind: "sticker", label: "Code Tag", radius: 28, width: 66, height: 44, desktopOnly: true, initXRatio: 0.1, initYRatio: 0.52, initAngle: 6 },
+  { id: "headphones", kind: "sticker", label: "Headphones", radius: 28, width: 56, height: 54, desktopOnly: true, initXRatio: 0.5, initYRatio: 0.48, initAngle: -6 },
+  { id: "sparkle", kind: "sticker", label: "Sparkle", radius: 24, width: 46, height: 46, desktopOnly: true, initXRatio: 0.3, initYRatio: 0.46, initAngle: 16 },
+  { id: "bug", kind: "sticker", label: "Pixel Bug", radius: 26, width: 56, height: 46, desktopOnly: true, initXRatio: 0.92, initYRatio: 0.54, initAngle: -5 },
+  { id: "terminal", kind: "sticker", label: "Terminal", radius: 28, width: 62, height: 50, desktopOnly: true, initXRatio: 0.62, initYRatio: 0.46, initAngle: -8 },
+  { id: "crown", kind: "sticker", label: "Crown", radius: 28, width: 62, height: 48, desktopOnly: true, initXRatio: 0.36, initYRatio: 0.82, initAngle: -10 },
+  { id: "planet", kind: "sticker", label: "Planet", radius: 28, width: 68, height: 52, desktopOnly: true, initXRatio: 0.83, initYRatio: 0.16, initAngle: -12 },
+  { id: "camera", kind: "sticker", label: "Camera", radius: 27, width: 60, height: 48, desktopOnly: true, initXRatio: 0.58, initYRatio: 0.82, initAngle: 9 },
+  { id: "globe", kind: "sticker", label: "Globe", radius: 26, width: 52, height: 52, desktopOnly: true, initXRatio: 0.93, initYRatio: 0.78, initAngle: -6 },
+  { id: "battery", kind: "sticker", label: "Battery", radius: 27, width: 64, height: 40, desktopOnly: true, initXRatio: 0.08, initYRatio: 0.82, initAngle: 7 },
+  { id: "python", kind: "chip", label: "PYTHON", radius: 28, width: 88, height: 34, chipTone: "paper", desktopOnly: true, initXRatio: 0.16, initYRatio: 0.18, initAngle: 8 },
+  { id: "tailwind", kind: "chip", label: "TAILWIND", radius: 31, width: 98, height: 34, chipTone: "acc", desktopOnly: true, initXRatio: 0.38, initYRatio: 0.62, initAngle: -9 },
+  { id: "css", kind: "chip", label: "CSS", radius: 24, width: 66, height: 34, chipTone: "ink", desktopOnly: true, initXRatio: 0.68, initYRatio: 0.18, initAngle: 11 },
+  { id: "vite", kind: "chip", label: "VITE", radius: 25, width: 70, height: 34, chipTone: "acc", desktopOnly: true, initXRatio: 0.45, initYRatio: 0.84, initAngle: 6 },
+  { id: "git", kind: "chip", label: "GIT", radius: 24, width: 62, height: 34, chipTone: "paper", desktopOnly: true, initXRatio: 0.87, initYRatio: 0.44, initAngle: -10 },
+  { id: "star-2", kind: "sticker", visual: "star", label: "Starburst", radius: 22, width: 46, height: 46, desktopOnly: true, initXRatio: 0.06, initYRatio: 0.2, initAngle: -16 },
+  { id: "sparkle-2", kind: "sticker", visual: "sparkle", label: "Sparkle", radius: 20, width: 40, height: 40, desktopOnly: true, initXRatio: 0.94, initYRatio: 0.2, initAngle: 20 },
+  { id: "heart-2", kind: "sticker", visual: "heart", label: "Heart", radius: 22, width: 44, height: 40, desktopOnly: true, initXRatio: 0.26, initYRatio: 0.84, initAngle: -14 },
 ];
 
 interface BodyState {
@@ -72,13 +117,28 @@ export function StickerSandbox() {
     lastT: number;
   } | null>(null);
 
+  const [isMobileView, setIsMobileView] = useState(false);
   const [gravityOn, setGravityOn] = useState(true);
+
+  const activeItems = isMobileView
+    ? SANDBOX_ITEMS.filter((item) => !item.desktopOnly)
+    : SANDBOX_ITEMS;
+  const itemsRef = useRef<SandboxItemDef[]>(activeItems);
+  itemsRef.current = activeItems;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobileView(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const paintBody = (i: number) => {
     const el = elRefs.current[i];
     const b = bodiesRef.current[i];
-    const def = SANDBOX_ITEMS[i];
-    if (!el || !b) return;
+    const def = itemsRef.current[i];
+    if (!el || !b || !def) return;
     el.style.transform = `translate3d(${(b.x - def.width / 2).toFixed(1)}px, ${(
       b.y - def.height / 2
     ).toFixed(1)}px, 0) rotate(${b.angle.toFixed(1)}deg)${
@@ -97,6 +157,7 @@ export function StickerSandbox() {
 
       const { w, h } = boundsRef.current;
       const bodies = bodiesRef.current;
+      const defs = itemsRef.current;
       const grav = gravityOnRef.current ? 0.42 : 0;
       const damping = gravityOnRef.current ? 0.992 : 0.995;
       const restitution = 0.64;
@@ -106,7 +167,8 @@ export function StickerSandbox() {
       // 1. Integrate velocities & wall bounce
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
-        const def = SANDBOX_ITEMS[i];
+        const def = defs[i];
+        if (!def) continue;
         if (b.dragging) {
           totalEnergy += 10;
           paintBody(i);
@@ -162,7 +224,7 @@ export function StickerSandbox() {
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const distSq = dx * dx + dy * dy;
-          const minDist = (SANDBOX_ITEMS[i].radius + SANDBOX_ITEMS[j].radius) * 0.88;
+          const minDist = ((defs[i]?.radius ?? 26) + (defs[j]?.radius ?? 26)) * 0.88;
           if (distSq > 0.01 && distSq < minDist * minDist) {
             const dist = Math.sqrt(distSq);
             const nx = dx / dist;
@@ -222,8 +284,8 @@ export function StickerSandbox() {
       const h = Math.max(rect.height, 260);
       boundsRef.current = { w, h };
 
-      if (bodiesRef.current.length === 0) {
-        bodiesRef.current = SANDBOX_ITEMS.map((def) => ({
+      if (bodiesRef.current.length !== itemsRef.current.length) {
+        bodiesRef.current = itemsRef.current.map((def) => ({
           x: def.initXRatio * w,
           y: def.initYRatio * h,
           vx: (Math.random() - 0.5) * 1.4,
@@ -234,7 +296,8 @@ export function StickerSandbox() {
         }));
       } else {
         bodiesRef.current.forEach((b, i) => {
-          const def = SANDBOX_ITEMS[i];
+          const def = itemsRef.current[i];
+          if (!def) return;
           const padX = Math.min(def.width * 0.5, w * 0.4);
           const padY = Math.min(def.height * 0.5, h * 0.4);
           b.x = Math.min(Math.max(b.x, padX), w - padX);
@@ -269,7 +332,7 @@ export function StickerSandbox() {
       runningRef.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isMobileView]);
 
   const tossAll = () => {
     bodiesRef.current.forEach((b) => {
@@ -337,7 +400,8 @@ export function StickerSandbox() {
     const dt = Math.max(now - meta.lastT, 8);
 
     const b = bodiesRef.current[index];
-    const def = SANDBOX_ITEMS[index];
+    const def = itemsRef.current[index];
+    if (!b || !def) return;
     const { w, h } = boundsRef.current;
     const padX = Math.min(def.width * 0.45, w * 0.4);
     const padY = Math.min(def.height * 0.45, h * 0.4);
@@ -370,13 +434,43 @@ export function StickerSandbox() {
 
   const renderVisual = (item: SandboxItemDef) => {
     if (item.kind === "sticker") {
-      switch (item.id) {
+      switch (item.visual ?? item.id) {
         case "pc":
           return <StickerRetroPC3D className="h-full w-full pointer-events-none" />;
         case "cursor":
           return <StickerCursor3D className="h-full w-full pointer-events-none" />;
         case "bolt":
           return <StickerLightning3D className="h-full w-full pointer-events-none" />;
+        case "coffee":
+          return <StickerCoffee3D className="h-full w-full pointer-events-none" />;
+        case "rocket":
+          return <StickerRocket3D className="h-full w-full pointer-events-none" />;
+        case "gamepad":
+          return <StickerGamepad3D className="h-full w-full pointer-events-none" />;
+        case "codetag":
+          return <StickerCodeTag3D className="h-full w-full pointer-events-none" />;
+        case "headphones":
+          return <StickerHeadphones3D className="h-full w-full pointer-events-none" />;
+        case "sparkle":
+          return <StickerSparkle3D className="h-full w-full pointer-events-none" />;
+        case "bug":
+          return <StickerBug3D className="h-full w-full pointer-events-none" />;
+        case "star":
+          return <StickerStar3D className="h-full w-full pointer-events-none" />;
+        case "terminal":
+          return <StickerTerminal3D className="h-full w-full pointer-events-none" />;
+        case "crown":
+          return <StickerCrown3D className="h-full w-full pointer-events-none" />;
+        case "heart":
+          return <StickerHeart3D className="h-full w-full pointer-events-none" />;
+        case "planet":
+          return <StickerPlanet3D className="h-full w-full pointer-events-none" />;
+        case "camera":
+          return <StickerCamera3D className="h-full w-full pointer-events-none" />;
+        case "globe":
+          return <StickerGlobe3D className="h-full w-full pointer-events-none" />;
+        case "battery":
+          return <StickerBattery3D className="h-full w-full pointer-events-none" />;
         default:
           return <StickerMicrochip3D className="h-full w-full pointer-events-none" />;
       }
@@ -442,13 +536,13 @@ export function StickerSandbox() {
 
         <div
           ref={arenaRef}
-          className="dot-matrix-light relative mt-7 h-[300px] w-full overflow-hidden rounded-[26px] border border-ink/14 bg-paper-2 shadow-[inset_0_2px_20px_-10px_rgba(15,18,14,0.18)] sm:h-[340px]"
+          className="dot-matrix-light relative mt-7 h-[380px] w-full overflow-hidden rounded-[26px] border border-ink/14 bg-paper-2 shadow-[inset_0_2px_20px_-10px_rgba(15,18,14,0.18)] sm:h-[440px]"
         >
           <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-mute/75">
             Grab any sticker or chip
           </p>
 
-          {SANDBOX_ITEMS.map((item, i) => (
+          {activeItems.map((item, i) => (
             <div
               key={item.id}
               ref={(node) => {

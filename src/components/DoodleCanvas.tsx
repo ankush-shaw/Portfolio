@@ -25,7 +25,18 @@ const BRUSH_SIZES = [
   { id: "lg", label: "L", width: 17 },
 ];
 
-type StampId = "star" | "sparkle" | "bolt" | "cursor" | "target" | "chip";
+type StampId =
+  | "star"
+  | "sparkle"
+  | "bolt"
+  | "cursor"
+  | "target"
+  | "chip"
+  | "rocket"
+  | "gamepad"
+  | "coffee"
+  | "code"
+  | "bug";
 
 const STAMPS: Array<{ id: StampId; label: string; color: string }> = [
   { id: "star", label: "Starburst", color: "#b8f21d" },
@@ -34,6 +45,11 @@ const STAMPS: Array<{ id: StampId; label: string; color: string }> = [
   { id: "cursor", label: "Cursor", color: "#b8f21d" },
   { id: "target", label: "Crosshair", color: "#ff5a36" },
   { id: "chip", label: "Chip", color: "#38bdf8" },
+  { id: "rocket", label: "Rocket", color: "#b8f21d" },
+  { id: "gamepad", label: "Gamepad", color: "#d8ff5a" },
+  { id: "coffee", label: "Coffee", color: "#f4f6f0" },
+  { id: "code", label: "</>", color: "#b8f21d" },
+  { id: "bug", label: "Bug", color: "#ff5a36" },
 ];
 
 type ActionItem =
@@ -120,6 +136,35 @@ function drawStampShape(
         ctx.roundRect(-s * 0.34, -s * 0.34, s * 0.68, s * 0.68, s * 0.12);
         break;
       }
+      case "rocket": {
+        ctx.moveTo(0, -s * 0.54);
+        ctx.quadraticCurveTo(s * 0.32, -s * 0.16, s * 0.24, s * 0.36);
+        ctx.lineTo(s * 0.4, s * 0.48);
+        ctx.lineTo(s * 0.14, s * 0.44);
+        ctx.lineTo(0, s * 0.58);
+        ctx.lineTo(-s * 0.14, s * 0.44);
+        ctx.lineTo(-s * 0.4, s * 0.48);
+        ctx.lineTo(-s * 0.24, s * 0.36);
+        ctx.quadraticCurveTo(-s * 0.32, -s * 0.16, 0, -s * 0.54);
+        ctx.closePath();
+        break;
+      }
+      case "gamepad": {
+        ctx.roundRect(-s * 0.52, -s * 0.28, s * 1.04, s * 0.56, s * 0.26);
+        break;
+      }
+      case "coffee": {
+        ctx.roundRect(-s * 0.34, -s * 0.28, s * 0.62, s * 0.66, s * 0.12);
+        break;
+      }
+      case "code": {
+        ctx.roundRect(-s * 0.52, -s * 0.3, s * 1.04, s * 0.6, s * 0.26);
+        break;
+      }
+      case "bug": {
+        ctx.ellipse(0, 0, s * 0.42, s * 0.32, 0, 0, Math.PI * 2);
+        break;
+      }
     }
   };
 
@@ -171,6 +216,53 @@ function drawStampShape(
     ctx.fillStyle = "#0f120e";
     ctx.beginPath();
     ctx.roundRect(-s * 0.16, -s * 0.16, s * 0.32, s * 0.32, 3);
+    ctx.fill();
+  } else if (stampId === "rocket") {
+    ctx.fillStyle = "#0f120e";
+    ctx.beginPath();
+    ctx.arc(0, -s * 0.08, s * 0.12, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (stampId === "gamepad") {
+    ctx.fillStyle = "#0f120e";
+    ctx.fillRect(-s * 0.28, -s * 0.12, s * 0.09, s * 0.24);
+    ctx.fillRect(-s * 0.355, -s * 0.045, s * 0.24, s * 0.09);
+    ctx.beginPath();
+    ctx.arc(s * 0.22, -s * 0.05, s * 0.065, 0, Math.PI * 2);
+    ctx.arc(s * 0.32, s * 0.08, s * 0.065, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (stampId === "coffee") {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(3, s * 0.08);
+    ctx.beginPath();
+    ctx.arc(s * 0.3, s * 0.05, s * 0.16, -Math.PI * 0.5, Math.PI * 0.5);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.08, -s * 0.36);
+    ctx.quadraticCurveTo(s * 0.02, -s * 0.46, -s * 0.06, -s * 0.56);
+    ctx.stroke();
+  } else if (stampId === "code") {
+    ctx.fillStyle = "#0f120e";
+    ctx.font = `700 ${Math.round(s * 0.34)}px monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("</>", 0, s * 0.02);
+  } else if (stampId === "bug") {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2.5, s * 0.06);
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(side * s * 0.38, -s * 0.12);
+      ctx.lineTo(side * s * 0.54, -s * 0.2);
+      ctx.moveTo(side * s * 0.42, 0);
+      ctx.lineTo(side * s * 0.58, 0);
+      ctx.moveTo(side * s * 0.38, s * 0.12);
+      ctx.lineTo(side * s * 0.54, s * 0.2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#0f120e";
+    ctx.beginPath();
+    ctx.arc(-s * 0.14, -s * 0.04, s * 0.07, 0, Math.PI * 2);
+    ctx.arc(s * 0.14, -s * 0.04, s * 0.07, 0, Math.PI * 2);
     ctx.fill();
   }
 

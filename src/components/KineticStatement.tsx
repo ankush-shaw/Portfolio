@@ -17,10 +17,17 @@ import {
   type MotionValue,
 } from "framer-motion";
 import {
+  StickerBug3D,
+  StickerCodeTag3D,
+  StickerCoffee3D,
   StickerCursor3D,
+  StickerGamepad3D,
+  StickerHeadphones3D,
   StickerLightning3D,
   StickerMicrochip3D,
   StickerRetroPC3D,
+  StickerRocket3D,
+  StickerSparkle3D,
 } from "./KineticStickers";
 
 /**
@@ -580,7 +587,7 @@ export function KineticStatement() {
           I build what I learn, ship clean interfaces, turn ideas to impact.
         </h2>
 
-        {/* STAGE 1 (z-1): Dark var(--ink) — "I BUILD ✳" + 3D Retro PC */}
+        {/* STAGE 1 (z-1): Dark var(--ink) — "I BUILD ✳" + Retro PC, Coffee & Sparkle */}
         <div className="absolute inset-0 z-[1] flex items-center justify-center bg-ink">
           <div className="pointer-events-none absolute inset-0">
             <BeatSticker
@@ -593,6 +600,30 @@ export function KineticStatement() {
               className="bottom-24 left-5 w-[74px] sm:bottom-[9%] sm:left-[6%] sm:w-[136px] lg:w-[172px]"
             >
               <StickerRetroPC3D />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.01, 0.06]}
+              exit={[0.16, 0.21]}
+              from={{ x: 28, y: -30 }}
+              to={{ x: -18, y: 24 }}
+              rot={[14, -8]}
+              className="right-5 top-24 w-[58px] sm:right-[7%] sm:top-[13%] sm:w-[106px] lg:w-[126px]"
+            >
+              <StickerCoffee3D />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.02, 0.07]}
+              exit={[0.15, 0.2]}
+              from={{ x: -18, y: -24 }}
+              to={{ x: 16, y: 20 }}
+              rot={[-18, 22]}
+              className="left-6 top-28 w-[44px] sm:left-[12%] sm:top-[16%] sm:w-[78px] lg:w-[92px]"
+            >
+              <StickerSparkle3D />
             </BeatSticker>
           </div>
 
@@ -636,7 +667,7 @@ export function KineticStatement() {
           zClass="z-[2]"
         />
 
-        {/* STAGE 2 (z-3): Vermilion var(--acc) — 3D Cursor & Lightning Bolt */}
+        {/* STAGE 2 (z-3): Acid-Lime var(--acc) — Cursor, Lightning, Code Tag & Headphones */}
         <motion.div
           style={{ opacity: showL2 }}
           className="absolute inset-0 z-[3] flex items-center justify-center bg-acc"
@@ -664,6 +695,30 @@ export function KineticStatement() {
               className="bottom-24 left-5 w-[52px] sm:bottom-[9%] sm:left-[7%] sm:w-[86px] lg:w-[116px]"
             >
               <StickerLightning3D invert />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.23, 0.275]}
+              exit={[0.4, 0.44]}
+              from={{ x: 34, y: -42 }}
+              to={{ x: -20, y: 24 }}
+              rot={[12, -10]}
+              className="right-4 top-24 w-[66px] sm:right-[8%] sm:top-[12%] sm:w-[116px] lg:w-[136px]"
+            >
+              <StickerCodeTag3D invert />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.26, 0.31]}
+              exit={[0.41, 0.45]}
+              from={{ x: -30, y: -32 }}
+              to={{ x: 20, y: 18 }}
+              rot={[-14, 12]}
+              className="left-4 top-24 w-[56px] sm:left-[7%] sm:top-[13%] sm:w-[98px] lg:w-[118px]"
+            >
+              <StickerHeadphones3D invert />
             </BeatSticker>
           </div>
 
@@ -719,7 +774,7 @@ export function KineticStatement() {
           zClass="z-[4]"
         />
 
-        {/* STAGE 3 (z-5): Dark var(--ink) — TURN ⊕ (spinning portal trigger!) */}
+        {/* STAGE 3 (z-5): Dark var(--ink) — TURN ⊕ + Microchip, Bug & Gamepad */}
         <motion.div
           style={{ opacity: showL3 }}
           className="absolute inset-0 z-[5] flex items-center justify-center bg-ink"
@@ -735,6 +790,30 @@ export function KineticStatement() {
               className="bottom-24 right-5 w-[64px] sm:bottom-[9%] sm:right-[7%] sm:w-[112px] lg:w-[144px]"
             >
               <StickerMicrochip3D />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.48, 0.525]}
+              exit={[0.575, 0.61]}
+              from={{ x: -30, y: 40 }}
+              to={{ x: 18, y: -28 }}
+              rot={[-12, 10]}
+              className="bottom-24 left-5 w-[60px] sm:bottom-[10%] sm:left-[8%] sm:w-[104px] lg:w-[126px]"
+            >
+              <StickerBug3D />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.49, 0.535]}
+              exit={[0.575, 0.615]}
+              from={{ x: -24, y: -34 }}
+              to={{ x: 20, y: 20 }}
+              rot={[-14, 9]}
+              className="left-5 top-24 w-[66px] sm:left-[9%] sm:top-[13%] sm:w-[118px] lg:w-[138px]"
+            >
+              <StickerGamepad3D />
             </BeatSticker>
           </div>
 
@@ -781,11 +860,37 @@ export function KineticStatement() {
           zClass="z-[6]"
         />
 
-        {/* STAGE 4 (z-7): Vermilion var(--acc) — IDEAS TO + IMPACT. slam! */}
+        {/* STAGE 4 (z-7): Acid-Lime var(--acc) — IDEAS TO + IMPACT. + Rocket & Sparkle */}
         <motion.div
           style={{ opacity: showL4 }}
           className="absolute inset-0 z-[7] flex items-center justify-center bg-acc"
         >
+          <div className="pointer-events-none absolute inset-0">
+            <BeatSticker
+              progress={progress}
+              appear={[0.64, 0.69]}
+              exit={[0.76, 0.8]}
+              from={{ x: -30, y: 90 }}
+              to={{ x: 28, y: -70 }}
+              rot={[-22, 16]}
+              className="bottom-24 right-5 w-[60px] sm:bottom-[9%] sm:right-[8%] sm:w-[106px] lg:w-[128px]"
+            >
+              <StickerRocket3D invert />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.645, 0.69]}
+              exit={[0.765, 0.805]}
+              from={{ x: -20, y: -26 }}
+              to={{ x: 18, y: 20 }}
+              rot={[-16, 18]}
+              className="left-5 top-24 w-[48px] sm:left-[9%] sm:top-[13%] sm:w-[82px] lg:w-[98px]"
+            >
+              <StickerSparkle3D invert />
+            </BeatSticker>
+          </div>
+
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-ink`}>
               <motion.span style={{ opacity: priorDimL4 }} className={lineCls}>
@@ -816,11 +921,37 @@ export function KineticStatement() {
           </div>
         </motion.div>
 
-        {/* STAGE 5 (z-9): Razor-sharp CSS circle() iris → 3 glowing glyphs → full statement */}
+        {/* STAGE 5 (z-9): Razor-sharp CSS circle() iris → 3 glowing glyphs → full statement + Finale stickers */}
         <motion.div
           style={{ clipPath: irisClip }}
           className="absolute inset-0 z-[9] flex items-center justify-center bg-ink"
         >
+          <div className="pointer-events-none absolute inset-0">
+            <BeatSticker
+              progress={progress}
+              appear={[0.885, 0.935]}
+              exit={[1.05, 1.1]}
+              from={{ x: -34, y: 40 }}
+              to={{ x: 14, y: -18 }}
+              rot={[-20, -10]}
+              className="bottom-24 left-5 w-[60px] sm:bottom-[10%] sm:left-[7%] sm:w-[104px] lg:w-[122px]"
+            >
+              <StickerRocket3D />
+            </BeatSticker>
+
+            <BeatSticker
+              progress={progress}
+              appear={[0.89, 0.94]}
+              exit={[1.05, 1.1]}
+              from={{ x: 28, y: -28 }}
+              to={{ x: -12, y: 12 }}
+              rot={[14, 8]}
+              className="right-5 top-24 w-[62px] sm:right-[7%] sm:top-[13%] sm:w-[112px] lg:w-[132px]"
+            >
+              <StickerGamepad3D />
+            </BeatSticker>
+          </div>
+
           <div className="relative z-10 mx-auto w-full max-w-[1220px] select-none px-3 text-center sm:px-8">
             <p className={`${baseText} text-paper`}>
               <span className={lineCls}>
