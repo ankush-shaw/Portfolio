@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: #f4f1eb;
+  --color-paper-2: #ece7dc;
+  --color-ivory: #f6ece3;
+  --color-ink: #111013;
+  --color-ink-2: #242126;
+  --color-mute: #666057;
+  --color-line: rgba(17, 16, 19, 0.12);
+  --color-line-strong: rgba(17, 16, 19, 0.24);
+  --color-acc: #ff4d1f;
+  --color-acc-hover: #e64117;
+  --color-acc-soft: #ff6a3d;
+  --color-dark-line: rgba(244, 241, 235, 0.14);
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-spline-mono), "Spline Sans Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --paper: #f4f1eb;
+  --paper-2: #ece7dc;
+  --ivory: #f6ece3;
+  --ink: #111013;
+  --mute: #666057;
+  --acc: #ff4d1f;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gui: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--paper);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fine-pointer custom cursor support (disabled on touch devices) */
+@media (pointer: fine) {
+  html.custom-cursor-ready,
+  html.custom-cursor-ready a,
+  html.custom-cursor-ready button {
+    cursor: none;
+  }
+}
+
+/* Subtle paper grain overlay — quiet tactile depth */
+.paper-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero warm vermilion radial canvas (inspired by ashishtewari.in) */
+.hero-vermilion {
+  background: radial-gradient(
+    75% 95% at 42% 38%,
+    #ff783b 0%,
+    #ff5924 30%,
+    #f24618 65%,
+    #c8330e 100%
+  );
+}
+
+/* Architectural subtle drafting vertical rails (joseadrianbuctuanon.dev) */
+.draft-rails {
+  background-image: linear-gradient(
+    to right,
+    rgba(17, 16, 19, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Dot-matrix card surface (jab.dev Labs) */
+.dot-matrix-light {
+  background-image: radial-gradient(rgba(17, 16, 19, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dot-matrix-dark {
+  background-image: radial-gradient(rgba(244, 241, 235, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Smooth marquee animations */
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-x-rev {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-x {
+  animation: marquee-x 32s linear infinite;
+}
+
+.animate-marquee-x-rev {
+  animation: marquee-x-rev 38s linear infinite;
+}
+
+.marquee-hover-pause:hover .animate-marquee-x,
+.marquee-hover-pause:hover .animate-marquee-x-rev {
+  animation-play-state: paused;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 20s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Rolling slot-machine CTA text (guiferreira.com + portfon.framer.website) */
+.slot-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.slot-roll > span {
+  display: block;
+  transition: transform 0.42s var(--ease-gui);
+}
+
+.slot-roll > span:last-child {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+.group:hover .slot-roll > span,
+.slot-trigger:hover .slot-roll > span {
+  transform: translateY(-100%);
+}
+
+::selection {
+  background-color: #ff4d1f;
+  color: #fffaf5;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eae4da;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bdb5a8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4d1f;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Native dialog animation (guiferreira.com) */
+dialog.contact-dialog::backdrop {
+  background: rgba(17, 16, 19, 0.64);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog.contact-dialog[open] {
+  animation: modal-in 0.45s var(--ease-gui) forwards;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-x,
+  .animate-marquee-x-rev,
+  .animate-slow-spin,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
 }

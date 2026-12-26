@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local reference videos (keep on disk, exclude from repo)
+*.mp4
+*.mov
