@@ -128,7 +128,7 @@ export function CustomCursor() {
       ref={ref}
       aria-hidden="true"
       style={paintStyle}
-      className={`pointer-events-none fixed left-0 top-0 z-[95] flex items-center justify-center rounded-full whitespace-nowrap transition-[width,height,padding,background-color,opacity,border-color] duration-200 ease-out ${sizeClass} ${
+      className={`pointer-events-none fixed left-0 top-0 z-[200] flex items-center justify-center rounded-full whitespace-nowrap transition-[width,height,padding,background-color,opacity,border-color] duration-200 ease-out ${sizeClass} ${
         hidden ? "opacity-0" : "opacity-100"
       }`}
     >

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   motion,
   useScroll,
   useTransform,
   useMotionValueEvent,
 } from "framer-motion";
-import { ArrowLeft, ArrowRight, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import { ACHIEVEMENTS } from "@/data/portfolio";
 
 const CARD_VISUALS = [
@@ -215,7 +216,22 @@ function MobileJourneyCarousel() {
                 <p className="mt-1.5 text-xs leading-relaxed text-[#CFC8BE]">
                   {item.detail}
                 </p>
+                {isActive && item.href && (
+                  <Link
+                    href={item.href}
+                    className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-acc transition hover:text-paper"
+                  >
+                    Open project <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
               </div>
+              {item.href && isActive && (
+                <Link
+                  href={item.href}
+                  aria-label={`Open ${item.org} case study`}
+                  className="absolute inset-0 z-20 rounded-[24px]"
+                />
+              )}
             </article>
           );
         })}
@@ -319,7 +335,7 @@ function DesktopJourneyDeck() {
               type="button"
               onClick={() => scrollToIndex(activeIdx - 1)}
               aria-label="Previous milestone"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-paper transition hover:border-acc hover:bg-acc cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-paper transition hover:border-acc hover:bg-acc hover:text-acc-fg cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -327,7 +343,7 @@ function DesktopJourneyDeck() {
               type="button"
               onClick={() => scrollToIndex(activeIdx + 1)}
               aria-label="Next milestone"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-paper transition hover:border-acc hover:bg-acc cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-paper transition hover:border-acc hover:bg-acc hover:text-acc-fg cursor-pointer"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -347,7 +363,8 @@ function DesktopJourneyDeck() {
               return (
                 <motion.article
                   key={item.id}
-                  onClick={() => scrollToIndex(i)}
+                  data-cursor={isActive && item.href ? "open" : undefined}
+                  onClick={isActive && item.href ? undefined : () => scrollToIndex(i)}
                   animate={{
                     y: isActive ? -8 : 20,
                     scale: isActive ? 1.03 : 0.9,
@@ -357,6 +374,13 @@ function DesktopJourneyDeck() {
                   style={{ width: `${CARD_W}px` }}
                   className="group relative shrink-0 cursor-pointer select-none"
                 >
+                  {isActive && item.href && (
+                    <Link
+                      href={item.href}
+                      aria-label={`Open ${item.org} case study`}
+                      className="absolute inset-0 z-20 rounded-[24px]"
+                    />
+                  )}
                   <span
                     aria-hidden="true"
                     style={{
@@ -406,6 +430,11 @@ function DesktopJourneyDeck() {
                     <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#CFC8BE]">
                       {item.detail}
                     </p>
+                    {isActive && item.href && (
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-acc transition group-hover:translate-x-0.5">
+                        Open project <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    )}
                   </div>
                 </motion.article>
               );

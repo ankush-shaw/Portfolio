@@ -2,17 +2,31 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, Terminal } from "lucide-react";
+import { Check, CheckCircle2, Copy, Terminal } from "lucide-react";
+import { toast } from "sonner";
 import { CAPABILITIES } from "@/data/portfolio";
 
 /**
  * Capabilities / Services — Sliding Highlight Bar (ashishtewari.in video 00:27.0)
- * + Sticky Right Preview Dock (01/04 -> 04/04) + code snippet preview.
+ * + Sticky Right Preview Dock (01/04 -> 04/04) with Overview <-> Copyable Code toggle.
  */
 export function CapabilitiesSection() {
   const [activeId, setActiveId] = useState(CAPABILITIES[0].id);
+  const [dockTab, setDockTab] = useState<"code" | "overview">("code");
+  const [copied, setCopied] = useState(false);
   const activeIdx = CAPABILITIES.findIndex((c) => c.id === activeId);
   const active = CAPABILITIES[activeIdx] ?? CAPABILITIES[0];
+
+  const copySnippet = async () => {
+    try {
+      await navigator.clipboard.writeText(active.snippet.join("\n"));
+      setCopied(true);
+      toast.success(`Copied ${active.title} snippet`);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      toast.error("Could not copy snippet");
+    }
+  };
 
   return (
     <section
@@ -131,29 +145,64 @@ export function CapabilitiesSection() {
                     {active.description}
                   </p>
 
-                  <ul className="mt-5 space-y-2">
-                    {active.deliverables.map((d) => (
-                      <li
-                        key={d}
-                        className="flex items-center gap-2.5 text-xs font-medium text-paper"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-acc" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-5 flex items-center justify-between gap-2">
+                    <div className="inline-flex rounded-full border border-white/12 bg-white/[0.04] p-0.5 font-mono text-[10px] uppercase tracking-[0.12em]">
+                      {(["code", "overview"] as const).map((tab) => (
+                        <button
+                          key={tab}
+                          type="button"
+                          onClick={() => setDockTab(tab)}
+                          className={`rounded-full px-3 py-1 transition cursor-pointer ${
+                            dockTab === tab
+                              ? "bg-acc text-acc-fg font-bold"
+                              : "text-paper/65 hover:text-paper"
+                          }`}
+                        >
+                          {tab === "code" ? "Code" : "Scope"}
+                        </button>
+                      ))}
+                    </div>
 
-                  {/* Code Snippet */}
-                  <div className="mt-6 w-full max-w-full overflow-x-auto rounded-2xl border border-white/10 bg-[#0D0C0F] p-4 font-mono text-[10.5px] leading-relaxed text-[#E7E2DA] sm:text-[11px]">
-                    {active.snippet.map((line, i) => (
-                      <div key={i} className="whitespace-pre">
-                        <span className="mr-3 select-none text-[#5E5851]">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        {line}
-                      </div>
-                    ))}
+                    {dockTab === "code" && (
+                      <button
+                        type="button"
+                        onClick={copySnippet}
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper/75 transition hover:border-acc hover:text-acc cursor-pointer"
+                      >
+                        {copied ? (
+                          <Check className="h-3 w-3 text-acc" />
+                        ) : (
+                          <Copy className="h-3 w-3" />
+                        )}
+                        {copied ? "Copied" : "Copy"}
+                      </button>
+                    )}
                   </div>
+
+                  {dockTab === "code" ? (
+                    <div className="mt-3 w-full max-w-full overflow-x-auto rounded-2xl border border-white/10 bg-[#0D0C0F] p-4 font-mono text-[10.5px] leading-relaxed text-[#E7E2DA] sm:text-[11px]">
+                      {active.snippet.map((line, i) => (
+                        <div key={i} className="whitespace-pre">
+                          <span className="mr-3 select-none text-[#5E5851]">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          {line}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="mt-4 space-y-2.5 rounded-2xl border border-white/10 bg-[#0D0C0F] p-4">
+                      {active.deliverables.map((d) => (
+                        <li
+                          key={d}
+                          className="flex items-center gap-2.5 text-xs font-medium text-paper"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-acc" />
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {active.tools.map((tool) => (

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowDown, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowDown, ArrowUpRight, CheckCircle2, Compass, Lightbulb, Wrench } from "lucide-react";
 import { PROJECTS, PROFILE } from "@/data/portfolio";
 
 export function generateStaticParams() {
@@ -164,6 +164,35 @@ async function CaseStudyContent({
               </p>
             </div>
           </div>
+
+          {project.engineeringNotes && (
+            <div className="grid gap-5 md:grid-cols-3">
+              <div className="rounded-[20px] border border-ink/10 bg-white p-5">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-acc-text">
+                  <Wrench className="h-3.5 w-3.5" /> Hardest Constraint
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#423E37]">
+                  {project.engineeringNotes.constraint}
+                </p>
+              </div>
+              <div className="rounded-[20px] border border-ink/10 bg-white p-5">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                  <Compass className="h-3.5 w-3.5" /> Why This Stack
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#423E37]">
+                  {project.engineeringNotes.whyThisStack}
+                </p>
+              </div>
+              <div className="rounded-[20px] border border-ink/10 bg-white p-5">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                  <Lightbulb className="h-3.5 w-3.5" /> Next Iteration (v2)
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#423E37]">
+                  {project.engineeringNotes.nextIteration}
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="rounded-[22px] border border-ink/10 bg-white p-7">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute">

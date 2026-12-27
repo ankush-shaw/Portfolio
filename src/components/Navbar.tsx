@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { CAPABILITIES, PROJECTS, PROFILE } from "@/data/portfolio";
 import { useContactModal } from "./ContactModal";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 const NAV_LINKS = [
   { id: "home", num: "01", label: "Home" },
@@ -31,6 +32,8 @@ export function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [hoverCap, setHoverCap] = useState(0);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useScrollLock(menuOpen);
 
   const openMega = () => {
     if (closeTimerRef.current) {
@@ -308,7 +311,8 @@ export function Navbar() {
             animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
             exit={{ clipPath: "inset(0 0 100% 0)", opacity: 0.96 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[45] flex flex-col justify-between bg-ink px-6 pb-8 pt-24 text-paper sm:px-12 sm:pt-28"
+            data-lenis-prevent
+            className="fixed inset-0 z-[45] flex flex-col justify-between overflow-y-auto overscroll-contain bg-ink px-6 pb-8 pt-24 text-paper sm:px-12 sm:pt-28"
           >
             <nav
               aria-label="Full navigation"

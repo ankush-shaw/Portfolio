@@ -10,6 +10,19 @@ export interface OrbitNode {
   angleDeg: number;
 }
 
+export interface ArchitectureNode {
+  step: string;
+  label: string;
+  tech: string;
+  detail: string;
+}
+
+export interface EngineeringNotes {
+  constraint: string;
+  whyThisStack: string;
+  nextIteration: string;
+}
+
 export interface ProjectItem {
   slug: string;
   index: string;
@@ -30,6 +43,8 @@ export interface ProjectItem {
   liveUrl?: string;
   githubUrl?: string;
   note?: string;
+  architecture?: ArchitectureNode[];
+  engineeringNotes?: EngineeringNotes;
 }
 
 export interface CapabilityRow {
@@ -56,6 +71,7 @@ export interface AchievementItem {
   bg: string;
   fg: string;
   muted: string;
+  href?: string;
 }
 
 export interface LabItem {
@@ -104,13 +120,13 @@ export const PROFILE = {
   fullName: "Ankush Shaw",
   initials: "AS",
   roleLabel: "FULL-STACK DEVELOPER & CREATIVE ENGINEER",
-  email: "hello@ankushshaw.dev", // Replace with your public email
+  email: "ankushshaw764@gmail.com",
   location: "West Bengal, India",
   timezone: "Asia/Kolkata",
   timezoneLabel: "IST · GMT+5:30",
   availability: "Open for Internships & Projects",
   availabilityShort: "INTERNSHIPS · 2027",
-  resumeUrl: "", // Drop resume PDF in /public/resume.pdf and set "/resume.pdf"
+  resumeUrl: "/Ankush_Shaw_Resume.pdf",
   resumeMeta: "B.TECH CSE · CLASS OF 2029",
   heroSubtitle:
     "Full-stack student building clean React apps, Web3 demos, and IoT prototypes.",
@@ -263,6 +279,17 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://glosa-frontend.pages.dev/dashboard",
     githubUrl: "https://github.com/ashishh-tech/GLOSA-BHARAT",
     note: "Concept & software dashboard prototype — not a city-wide deployed traffic system.",
+    architecture: [
+      { step: "01", label: "Signal Inputs", tech: "Simulated / Telemetry", detail: "Represents intersection timing phases, distance-to-signal, and current approach speed." },
+      { step: "02", label: "Speed Advisory Logic", tech: "Client Calculations", detail: "Maps remaining green/red countdown windows to an easy-to-read recommended speed range." },
+      { step: "03", label: "Dashboard UI", tech: "Frontend Dashboard", detail: "High-contrast glanceable cards displaying optimal speed, countdown timers, and corridor status." },
+      { step: "04", label: "Static Hosting", tech: "Cloudflare Pages", detail: "Edge-deployed frontend for fast demo access during judging and follow-ups." },
+    ],
+    engineeringNotes: {
+      constraint: "Keeping speed advisories readable in under a second while balancing countdown timers and status indicators.",
+      whyThisStack: "A lightweight frontend deployed on Cloudflare Pages kept iteration ultra-fast during the Jadavpur University hackathon.",
+      nextIteration: "Pair the dashboard with live MQTT/WebSocket feeds from real sensor nodes and route-level map overlays.",
+    },
   },
   {
     slug: "decentralized-quiz-app",
@@ -292,6 +319,17 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://decentralized-quiz-app.vercel.app/",
     githubUrl: "https://github.com/ankush-shaw/DecentralizedQuizApp-2.0",
     note: "Built on testnet for learning and hackathon/bootcamp exploration.",
+    architecture: [
+      { step: "01", label: "Wallet Connect", tech: "Freighter / Albedo / xBull", detail: "Users connect a Stellar testnet wallet to identify participation without traditional passwords." },
+      { step: "02", label: "Quiz Interface", tech: "React Web App", detail: "Interactive question flow, instant selection feedback, and clear testnet status prompts." },
+      { step: "03", label: "Contract Flow", tech: "Stellar & Soroban", detail: "Explores signing and recording quiz/leaderboard actions against testnet smart-contract workflows." },
+      { step: "04", label: "Deployment", tech: "Vercel", detail: "Public preview link making it effortless to share and review during Builder Sprint." },
+    ],
+    engineeringNotes: {
+      constraint: "Designing a friendly quiz UX when wallet extensions, approvals, and testnet states add extra user friction.",
+      whyThisStack: "Stellar + Soroban gave low-fee, beginner-friendly smart-contract tooling alongside a fast React/Vercel frontend.",
+      nextIteration: "Add transaction-history feedback, stricter error recovery for rejected wallet prompts, and verified on-chain score proofs.",
+    },
   },
   {
     slug: "pilltrack-smart-pill-box",
@@ -319,6 +357,17 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/project-opspulse.jpg",
     darkCard: false,
     note: "College IoT prototype in development/testing — not a certified medical device.",
+    architecture: [
+      { step: "01", label: "Sensors & Magnets", tech: "Hall-Effect × 4", detail: "Detects physical open/close transitions for each of the four medicine compartments." },
+      { step: "02", label: "Controller Logic", tech: "ESP32 + NTP Sync", detail: "Tracks dose windows locally over Wi-Fi, syncing real time without paid cloud servers." },
+      { step: "03", label: "Physical Feedback", tech: "RGB LEDs + Buzzer", detail: "Color-codes taken (green), due (blue), and overdue (red) alongside buzzer reminders." },
+      { step: "04", label: "Local Dashboard", tech: "Wi-Fi HTTP Endpoints", detail: "Browser UI connected directly to the ESP32 for managing schedules and viewing slot status." },
+    ],
+    engineeringNotes: {
+      constraint: "Keeping costs low and avoiding external cloud dependencies while staying reliable over local Wi-Fi.",
+      whyThisStack: "ESP32 combines Wi-Fi, GPIO pins, and an embedded HTTP server on one affordable board.",
+      nextIteration: "Add persistent flash storage for schedules across power cuts and cleaner mobile-first controls on the local dashboard.",
+    },
   },
   {
     slug: "decentralized-auction-app",
@@ -345,6 +394,17 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/project-ledger.jpg",
     darkCard: true,
     note: "Early exploration — details will be updated once shipped.",
+    architecture: [
+      { step: "01", label: "Auction Lifecycle", tech: "State Planning", detail: "Maps open, active-bid, deadline-reached, and settled auction states cleanly." },
+      { step: "02", label: "Wallet Identity", tech: "Stellar Testnet", detail: "Uses wallet addresses to distinguish bidders and prevent spoofed submissions." },
+      { step: "03", label: "Contract Rules", tech: "Soroban Concepts", detail: "Explores transparent bid validation, minimum increments, and time-bound closure." },
+      { step: "04", label: "Frontend Flow", tech: "React UI (Planned)", detail: "Live countdown timer, bid history feed, and clear wallet-status feedback." },
+    ],
+    engineeringNotes: {
+      constraint: "Modeling edge cases like simultaneous bids near the deadline and failed wallet signatures.",
+      whyThisStack: "Continuing with Stellar/Soroban builds directly on lessons from the Decentralized Quiz App.",
+      nextIteration: "Ship a minimal end-to-end testnet demo and publish full repository documentation.",
+    },
   },
   {
     slug: "pageforge-builder",
@@ -371,6 +431,17 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/project-atelier.jpg",
     darkCard: false,
     note: "Concept and architecture study.",
+    architecture: [
+      { step: "01", label: "Component Sidebar", tech: "Block Palette", detail: "Structured list of layout primitives (containers, grids, flex rows, typography, cards)." },
+      { step: "02", label: "Live Canvas", tech: "Grid / Flex Model", detail: "Renders the active node tree directly using real CSS Grid and Flexbox rules." },
+      { step: "03", label: "Inspector Panel", tech: "Properties State", detail: "Edits spacing, alignment, colors, and responsive overrides without prompt guessing." },
+      { step: "04", label: "Export Ideas", tech: "Tailwind Classes", detail: "Maps visual node properties cleanly toward readable React + Tailwind code." },
+    ],
+    engineeringNotes: {
+      constraint: "Avoiding confusing state coupling when translating nested Flexbox/Grid edits back into clean code.",
+      whyThisStack: "React + Tailwind CSS provides a predictable component tree that maps 1:1 with visual inspector controls.",
+      nextIteration: "Prototype undo/redo history, drag reordering, and live copyable JSX/Tailwind output.",
+    },
   },
   {
     slug: "brandguard-ai",
@@ -397,6 +468,17 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/project-syncpad.jpg",
     darkCard: true,
     note: "Hackathon concept & planning role.",
+    architecture: [
+      { step: "01", label: "Brand Guidelines", tech: "Versioned Rules", detail: "Central structure for approved claims, tone rules, color tokens, and visual constraints." },
+      { step: "02", label: "Review Pipeline", tech: "Check Modules", detail: "Planned checks across tone consistency, claim verification, and accessibility contrast." },
+      { step: "03", label: "Team Coordination", tech: "Role Split", detail: "Aligned frontend, backend, database, and AI planning tracks under hackathon time limits." },
+      { step: "04", label: "Review Output", tech: "Actionable Flags", detail: "Clear issue breakdown so teams know what failed and how to fix it quickly." },
+    ],
+    engineeringNotes: {
+      constraint: "Coordinating multiple technical tracks within Codex 48 Round 2 without over-promising unbuilt features.",
+      whyThisStack: "Modular system planning kept frontend, backend, and database discussions decoupled and parallel.",
+      nextIteration: "Turn the Round 2 architecture into a focused v1 checker for contrast, tone, and token drift.",
+    },
   },
 ];
 
@@ -516,6 +598,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     bg: "var(--ink)",
     fg: "var(--paper)",
     muted: "#9E978E",
+    href: "/work/glosa-bharat",
   },
   {
     id: "ideathons",
@@ -542,6 +625,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     bg: "#C9C2B6",
     fg: "var(--ink)",
     muted: "#4F4941",
+    href: "/work/decentralized-quiz-app",
   },
   {
     id: "arcade",

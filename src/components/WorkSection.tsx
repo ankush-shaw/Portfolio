@@ -88,14 +88,22 @@ function StackedProjectCard({
   const wrapRef = useRef<HTMLDivElement>(null);
   const dark = Boolean(project.darkCard);
 
-  // Depth scale as subsequent cards cover this card
-  const start = total > 1 ? idx / total : 0;
+  // Scale & dim ONLY once the next card starts rising over this card —
+  // so whichever card is currently in front stays 100% full brightness
+  // when scrolling both down AND back up!
+  const isLast = idx >= total - 1;
+  const coverStart = total > 1 ? (idx + 0.52) / total : 1;
+  const coverEnd = total > 1 ? Math.min(1, (idx + 1.05) / total) : 1;
   const targetScale = 1 - Math.max(0, (total - 1 - idx) * 0.032);
-  const scale = useTransform(deckProgress, [start, 1], [1, targetScale]);
+  const scale = useTransform(
+    deckProgress,
+    [coverStart, 1],
+    [1, isLast ? 1 : targetScale]
+  );
   const dimOpacity = useTransform(
     deckProgress,
-    [start, Math.min(1, start + 0.35)],
-    [0, dark ? 0.28 : 0.14]
+    [coverStart, coverEnd],
+    [0, isLast ? 0 : dark ? 0.28 : 0.14]
   );
 
   // Gentle scroll-scrubbed parallax inside each card's image frame

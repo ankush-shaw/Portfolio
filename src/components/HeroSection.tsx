@@ -11,6 +11,7 @@ import { TechOrbit3D } from "./TechOrbit3D";
 import { WaveMarquee } from "./WaveMarquee";
 import { SplitPillButton } from "./SplitPillButton";
 import { useContactModal } from "./ContactModal";
+import { useResumeModal } from "./ResumeModal";
 import { NowStatusWidget } from "./NowStatusWidget";
 
 /**
@@ -24,6 +25,7 @@ import { NowStatusWidget } from "./NowStatusWidget";
 export function HeroSection() {
   const heroOrangeRef = useRef<HTMLDivElement>(null);
   const { openModal } = useContactModal();
+  const { openResume } = useResumeModal();
   const [roleIdx, setRoleIdx] = useState(0);
 
   // Cycle role word (jab.dev hero)
@@ -35,11 +37,7 @@ export function HeroSection() {
   }, []);
 
   const handleCV = () => {
-    if (PROFILE.resumeUrl) {
-      window.open(PROFILE.resumeUrl, "_blank", "noreferrer");
-    } else {
-      toast("Drop your PDF in /public/resume.pdf and set PROFILE.resumeUrl in src/data/portfolio.ts");
-    }
+    openResume();
   };
 
   return (
@@ -226,19 +224,19 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={handleCV}
-                  className="group inline-flex w-full items-center justify-between rounded-full bg-acc-ink px-4 py-2.5 text-xs font-semibold text-acc-cream transition hover:bg-acc cursor-pointer"
+                  className="group inline-flex w-full items-center justify-between rounded-full bg-acc-ink px-4 py-2.5 text-xs font-semibold text-acc-cream transition hover:bg-acc hover:text-acc-fg cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Download className="h-3.5 w-3.5" />
                     <span className="relative inline-block overflow-hidden leading-[1.2]">
                       <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                        Download CV
+                        View Résumé
                       </span>
                       <span
                         aria-hidden="true"
                         className="absolute left-0 top-full block w-full transition-transform duration-300 ease-out group-hover:-translate-y-full"
                       >
-                        Download CV
+                        View Résumé
                       </span>
                     </span>
                   </span>

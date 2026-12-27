@@ -11,6 +11,7 @@ import {
 import { X, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 import { PROFILE } from "@/data/portfolio";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 type ModalMode = "project" | "internship";
 
@@ -31,8 +32,12 @@ export function useContactModal() {
  */
 export function ContactModalProvider({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<ModalMode>("project");
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  useScrollLock(isOpen);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -43,6 +48,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
 
   const openModal = (nextMode: ModalMode = "project") => {
     setMode(nextMode);
+    setIsOpen(true);
     dialogRef.current?.showModal();
   };
 
@@ -56,8 +62,13 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     const onBackdrop = (e: MouseEvent) => {
       if (e.target === dialog) dialog.close();
     };
+    const onClose = () => setIsOpen(false);
     dialog.addEventListener("click", onBackdrop);
-    return () => dialog.removeEventListener("click", onBackdrop);
+    dialog.addEventListener("close", onClose);
+    return () => {
+      dialog.removeEventListener("click", onBackdrop);
+      dialog.removeEventListener("close", onClose);
+    };
   }, []);
 
   const copyEmail = async () => {
@@ -71,13 +82,66 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       toast.error("Please fill in your name, email, and message.");
       return;
     }
-    toast.success("Message captured! (Wire Resend/Formspree for live inbox delivery)");
+
+    const subject =
+      mode === "internship"
+        ? `Internship inquiry from ${form.name}${form.org ? ` (${form.org})` : ""}`
+        : `Project inquiry from ${form.name}`;
+
+    const fullBody = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.org ? `Company / Team: ${form.org}` : null,
+      form.roleOrScope ? `Role / Scope: ${form.roleOrScope}` : null,
+      "",
+      form.message,
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
+
+    const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+    // 1. Live API delivery when NEXT_PUBLIC_WEB3FORMS_KEY is configured
+    if (web3Key) {
+      try {
+        setSending(true);
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject,
+            from_name: form.name,
+            email: form.email,
+            message: fullBody,
+          }),
+        });
+        const data = (await res.json()) as { success?: boolean };
+        if (data.success) {
+          toast.success(`Message sent directly to ${PROFILE.email}!`);
+          setForm({ name: "", email: "", org: "", roleOrScope: "", message: "" });
+          closeModal();
+          return;
+        }
+      } catch {
+        // Fall through cleanly to mailto launch
+      } finally {
+        setSending(false);
+      }
+    }
+
+    // 2. Immediate working fallback: opens real email draft addressed to Ankush
+    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(fullBody)}`;
+    window.location.href = mailtoUrl;
+    toast.success(`Opening your email app to message ${PROFILE.email}`);
     setForm({ name: "", email: "", org: "", roleOrScope: "", message: "" });
     closeModal();
   };
@@ -88,8 +152,9 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
 
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         aria-label="Contact Ankush Shaw"
-        className="contact-dialog m-auto w-[min(94vw,60rem)] overflow-hidden rounded-[24px] bg-transparent p-0 shadow-[0_32px_96px_rgba(0,0,0,0.55)]"
+        className="contact-dialog m-auto w-[min(94vw,60rem)] overflow-hidden overscroll-contain rounded-[24px] bg-transparent p-0 shadow-[0_32px_96px_rgba(0,0,0,0.55)]"
       >
         <div className="grid md:grid-cols-12">
           {/* Left Obsidian Panel */}
@@ -176,67 +241,94 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
 
             <div className="space-y-6 pt-6">
               <div>
-                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                <label
+                  htmlFor="contact-name"
+                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+                >
                   Name
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   placeholder="Your name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
+                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                <label
+                  htmlFor="contact-email"
+                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+                >
                   Email
                 </label>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="you@company.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
+                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
                 />
               </div>
 
               {mode === "internship" && (
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
-                    <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                    <label
+                      htmlFor="contact-org"
+                      className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+                    >
                       Company / Team
                     </label>
                     <input
+                      id="contact-org"
+                      name="org"
                       type="text"
                       placeholder="Organization"
                       value={form.org}
                       onChange={(e) => setForm({ ...form, org: e.target.value })}
-                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
+                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                    <label
+                      htmlFor="contact-role"
+                      className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+                    >
                       Role Type
                     </label>
                     <input
+                      id="contact-role"
+                      name="role"
                       type="text"
                       placeholder="Frontend / Full-Stack"
                       value={form.roleOrScope}
                       onChange={(e) =>
                         setForm({ ...form, roleOrScope: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
+                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+                >
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   rows={3}
                   placeholder={
                     mode === "project"
@@ -247,7 +339,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="mt-1.5 w-full resize-none border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc focus:outline-none"
+                  className="mt-1.5 w-full resize-none border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
                 />
               </div>
             </div>
@@ -258,17 +350,18 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               </span>
               <button
                 type="submit"
-                className="group rounded-full bg-acc px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-acc-fg transition hover:bg-ink hover:text-paper cursor-pointer"
+                disabled={sending}
+                className="group rounded-full bg-acc px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-acc-fg transition hover:bg-ink hover:text-paper disabled:opacity-60 cursor-pointer"
               >
                 <span className="relative inline-block overflow-hidden leading-[1.2]">
                   <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                    Send message →
+                    {sending ? "Sending…" : "Send message →"}
                   </span>
                   <span
                     aria-hidden="true"
                     className="absolute left-0 top-full block w-full transition-transform duration-300 ease-out group-hover:-translate-y-full"
                   >
-                    Send message →
+                    {sending ? "Sending…" : "Send message →"}
                   </span>
                 </span>
               </button>

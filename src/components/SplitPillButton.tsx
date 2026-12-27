@@ -28,14 +28,14 @@ export function SplitPillButton({
   className,
 }: SplitPillButtonProps) {
   const pillStyle = {
-    dark: "bg-ink text-paper group-hover:bg-acc",
+    dark: "bg-ink text-paper group-hover:bg-acc group-hover:text-acc-fg",
     accent: "bg-acc text-acc-fg group-hover:bg-ink group-hover:text-paper",
     light: "bg-paper text-ink group-hover:bg-acc group-hover:text-acc-fg",
     "white-orange": "bg-ink text-paper group-hover:bg-acc-cream group-hover:text-ink",
   }[variant];
 
   const circleStyle = {
-    dark: "bg-ink text-paper group-hover:bg-acc",
+    dark: "bg-ink text-paper group-hover:bg-acc group-hover:text-acc-fg",
     accent: "bg-acc text-acc-fg group-hover:bg-ink group-hover:text-paper",
     light: "bg-paper text-ink group-hover:bg-acc group-hover:text-acc-fg",
     "white-orange": "bg-ink text-paper group-hover:bg-acc-cream group-hover:text-ink",

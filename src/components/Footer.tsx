@@ -219,7 +219,7 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1.5 text-paper transition hover:border-acc hover:bg-acc cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1.5 text-paper transition hover:border-acc hover:bg-acc hover:text-acc-fg cursor-pointer"
               >
                 Back to top <ArrowUp className="h-3 w-3" />
               </button>

@@ -8,6 +8,7 @@ import {
 import { Toaster } from "sonner";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ContactModalProvider } from "@/components/ContactModal";
+import { ResumeModalProvider } from "@/components/ResumeModal";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Suspense } from "react";
 import { Preloader } from "@/components/Preloader";
@@ -43,6 +44,16 @@ const splineMono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   title: `${PROFILE.fullName} — Full-Stack Developer & Creative Engineer`,
   description: PROFILE.heroSubtitle,
+  openGraph: {
+    title: `${PROFILE.fullName} — Full-Stack Developer & Creative Engineer`,
+    description: PROFILE.heroSubtitle,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.fullName} — Full-Stack Developer`,
+    description: PROFILE.heroSubtitle,
+  },
 };
 
 export default function RootLayout({
@@ -59,12 +70,14 @@ export default function RootLayout({
       <body className="paper-grain antialiased bg-paper text-ink overflow-x-clip">
         <SmoothScroll>
           <ContactModalProvider>
-            <Preloader />
-            <CustomCursor />
-            <Suspense fallback={null}>
-              <PageTransition />
-            </Suspense>
-            {children}
+            <ResumeModalProvider>
+              <Preloader />
+              <CustomCursor />
+              <Suspense fallback={null}>
+                <PageTransition />
+              </Suspense>
+              {children}
+            </ResumeModalProvider>
           </ContactModalProvider>
         </SmoothScroll>
         <Toaster
