@@ -349,14 +349,14 @@ function MeasureLayer({
 }: {
   anchorRefs: Record<BeatId, RefObject<HTMLSpanElement | null>>;
 }) {
-  const lineCls = "flex flex-nowrap items-center justify-center whitespace-nowrap gap-x-[0.2em] sm:flex-wrap sm:gap-x-[0.28em]";
+  const lineCls = "flex flex-wrap items-center justify-center gap-x-[0.22em] gap-y-[0.04em] sm:gap-x-[0.28em] sm:gap-y-0";
   return (
     <div
       aria-hidden="true"
       className="invisible pointer-events-none absolute inset-0 flex items-center justify-center"
     >
       <div className="mx-auto w-full max-w-[1220px] px-3 text-center sm:px-8">
-        <p className="font-display text-[clamp(1.22rem,5.55vw,5.4rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em] sm:leading-[1.06]">
+        <p className="font-display text-[clamp(2.2rem,9.2vw,3.3rem)] font-bold uppercase leading-[1.06] tracking-[-0.04em] sm:text-[clamp(2.5rem,5.55vw,5.4rem)]">
           <span className={lineCls}>
             <span ref={anchorRefs.iBuild} className="inline-block">I BUILD</span>
             <span ref={anchorRefs.star1} className="inline-block"><StarburstGlyph /></span>
@@ -546,8 +546,8 @@ export function KineticStatement() {
   const finalWordsOp = useTransform(progress, [0.885, 0.935], [0, 1]);
   const finalWordsY = useTransform(progress, [0.885, 0.935], [14, 0]);
 
-  const lineCls = "flex flex-nowrap items-center justify-center whitespace-nowrap gap-x-[0.2em] sm:flex-wrap sm:gap-x-[0.28em]";
-  const baseText = "font-display text-[clamp(1.22rem,5.55vw,5.4rem)] font-bold uppercase leading-[1.08] tracking-[-0.04em] sm:leading-[1.06]";
+  const lineCls = "flex flex-wrap items-center justify-center gap-x-[0.22em] gap-y-[0.04em] sm:gap-x-[0.28em] sm:gap-y-0";
+  const baseText = "font-display text-[clamp(2.2rem,9.2vw,3.3rem)] font-bold uppercase leading-[1.06] tracking-[-0.04em] sm:text-[clamp(2.5rem,5.55vw,5.4rem)]";
 
   if (reducedMotion) {
     return (
