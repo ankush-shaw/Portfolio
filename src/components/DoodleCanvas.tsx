@@ -292,7 +292,7 @@ function paintBoardBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number)
  * - 6 chunky retro sticker stamps with pop rotation
  * - Tiny GooglyEyes mascot watches you draw from the header!
  */
-export function DoodleCanvas() {
+export function DoodleCanvas({ embedded = false }: { embedded?: boolean }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const actionsRef = useRef<ActionItem[]>([]);
@@ -468,12 +468,8 @@ export function DoodleCanvas() {
     }
   };
 
-  return (
-    <section
-      aria-label="Neon doodle and sticker wall"
-      className="border-t border-ink/10 bg-paper pb-20 pt-6 sm:pb-24"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+  const content = (
+    <>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <GooglyEyes size="sm" />
@@ -627,6 +623,18 @@ export function DoodleCanvas() {
             />
           </div>
         </div>
+    </>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <section
+      aria-label="Neon doodle and sticker wall"
+      className="border-t border-ink/10 bg-paper pb-20 pt-6 sm:pb-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {content}
       </div>
     </section>
   );

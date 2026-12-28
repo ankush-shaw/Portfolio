@@ -100,7 +100,7 @@ type MagnetMode = "attract" | "repel" | "off";
  * Pure spring/bounce 2D physics mutated directly via DOM refs (0 React re-renders/frame).
  * Automatically sleeps when settled or scrolled offscreen via IntersectionObserver.
  */
-export function StickerSandbox() {
+export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
   const arenaRef = useRef<HTMLDivElement>(null);
   const elMapRef = useRef<Map<string, HTMLDivElement>>(new Map());
   const bodiesMapRef = useRef<Map<string, BodyState>>(new Map());
@@ -657,12 +657,8 @@ export function StickerSandbox() {
     );
   };
 
-  return (
-    <section
-      aria-label="Interactive sticker sandbox"
-      className="border-t border-ink/10 bg-paper py-16 sm:py-20"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+  const content = (
+    <>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-acc-text">
@@ -775,6 +771,18 @@ export function StickerSandbox() {
             </div>
           ))}
         </div>
+    </>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <section
+      aria-label="Interactive sticker sandbox"
+      className="border-t border-ink/10 bg-paper py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {content}
       </div>
     </section>
   );

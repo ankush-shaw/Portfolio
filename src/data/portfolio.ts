@@ -85,15 +85,6 @@ export interface LabItem {
   githubUrl?: string;
 }
 
-export interface ProcessStep {
-  step: string;
-  label: string;
-  title: string;
-  description: string;
-  variant: "photo" | "dark" | "light";
-  image?: string;
-}
-
 export interface EducationEntry {
   period: string;
   label: string;
@@ -223,14 +214,14 @@ export const PROFILE = {
     },
   ] satisfies OrbitNode[],
   platformCounts: [
-    { name: "HTML & CSS", count: "Core" },
-    { name: "JavaScript", count: "Core" },
-    { name: "React", count: "UI Builds" },
-    { name: "TypeScript", count: "Learning" },
-    { name: "Tailwind CSS", count: "Styling" },
-    { name: "Python & DSA", count: "Active" },
+    { name: "React & Tailwind", count: "UI Builds" },
+    { name: "JS & TypeScript", count: "Core" },
+    { name: "Node & Express", count: "REST APIs" },
+    { name: "Python · C · C++", count: "DSA & Logic" },
+    { name: "Git & GitHub", count: "Workflow" },
     { name: "Stellar / Soroban", count: "Web3" },
-    { name: "ESP32 & IoT", count: "Prototype" },
+    { name: "ESP32 & Arduino", count: "IoT" },
+    { name: "Figma & Postman", count: "Tooling" },
   ],
   tickerItems: [
     "REACT",
@@ -514,14 +505,14 @@ export const CAPABILITIES: CapabilityRow[] = [
     title: "Full-Stack & Problem Solving",
     tagline: "Expanding from UI across the whole stack.",
     description:
-      "Actively practicing Data Structures & Algorithms in Python while building out practical full-stack workflows, deployments, and clean Git collaboration.",
+      "Building full-stack workflows with Node.js, Express.js, and REST APIs alongside DSA practice in Python, C, and C++, shipped cleanly via Git, Vercel, and Cloudflare.",
     deliverables: [
-      "Python & DSA problem-solving practice",
-      "Git & GitHub team branch workflows",
+      "REST API endpoints with Node.js & Express.js",
+      "Python, C & C++ problem-solving practice",
+      "API testing in Postman & clean Git workflows",
       "Deployments on Vercel & Cloudflare Pages",
-      "Connecting frontend UIs to live APIs",
     ],
-    tools: ["Python", "DSA", "Git", "GitHub", "Vercel", "Cloudflare Pages"],
+    tools: ["Node.js", "Express.js", "REST APIs", "Python", "C / C++", "Postman", "Git & GitHub"],
     metric: { value: "Growing", label: "Active focus" },
     tint: "#CFE3F2",
     snippet: [
@@ -689,43 +680,6 @@ export const LABS: LabItem[] = [
   },
 ];
 
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    step: "01",
-    label: "Understand",
-    title: "Frame the real problem",
-    description:
-      "Clarify who the project helps, what belongs in v1, and separate working features from future ideas.",
-    variant: "photo",
-    image: "/images/hero-studio.jpg",
-  },
-  {
-    step: "02",
-    label: "Structure",
-    title: "Map layout & flow",
-    description:
-      "Design clean navigation, mobile-first grids, and data states so every screen stays easy to scan.",
-    variant: "dark",
-  },
-  {
-    step: "03",
-    label: "Build",
-    title: "Code & iterate fast",
-    description:
-      "Ship in focused React/TypeScript milestones, test early on real devices, and keep commits tidy on GitHub.",
-    variant: "light",
-  },
-  {
-    step: "04",
-    label: "Ship",
-    title: "Deploy & document",
-    description:
-      "Publish live demos on Vercel or Cloudflare Pages with clear READMEs explaining what works and what's next.",
-    variant: "photo",
-    image: "/images/project-atelier.jpg",
-  },
-];
-
 export const EDUCATION: EducationEntry[] = [
   {
     period: "Expected 2029",
@@ -762,7 +716,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Which technologies are you most comfortable with today?",
     answer:
-      "HTML, CSS, JavaScript, React, Tailwind CSS, Python (DSA), Git/GitHub, and deploying web apps on Vercel and Cloudflare Pages. I'm actively growing with TypeScript, backend engineering, Stellar/Soroban Web3, and ESP32 IoT.",
+      "React.js, JavaScript, HTML5, CSS3, Tailwind CSS, TypeScript, Node.js, Express.js, REST APIs, Python, C, and C++. I ship and collaborate using Git, GitHub, VS Code, Figma, Postman, Vercel, and Cloudflare Pages, and also explore Stellar/Soroban Web3 and ESP32/Arduino IoT.",
   },
   {
     question: "Are the live demos real?",
@@ -770,8 +724,8 @@ export const FAQS: FaqItem[] = [
       "Yes — GLOSA Bharat runs on Cloudflare Pages and the Decentralized Quiz App runs on Vercel (testnet). Projects still in prototype or exploration stages, like PillTrack and PageForge, are clearly labeled honestly.",
   },
   {
-    question: "Where can I update the placeholder email or résumé link?",
+    question: "How can I reach you for internships or collaborations?",
     answer:
-      "Every link, project, metric, achievement, and bio line lives in src/data/portfolio.ts. Drop your PDF inside /public/resume.pdf and update PROFILE.resumeUrl and PROFILE.email.",
+      "Email me directly at ankushshaw764@gmail.com, use the contact button anywhere on this page, or connect on LinkedIn and GitHub. You can also preview and download my résumé right from the hero section.",
   },
 ];

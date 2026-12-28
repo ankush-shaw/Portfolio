@@ -11,9 +11,9 @@ import { useScrollLock } from "@/lib/useScrollLock";
 
 const NAV_LINKS = [
   { id: "home", num: "01", label: "Home" },
-  { id: "work", num: "02", label: "Work" },
-  { id: "capabilities", num: "03", label: "Stack" },
-  { id: "about", num: "04", label: "About" },
+  { id: "about", num: "02", label: "About" },
+  { id: "work", num: "03", label: "Work" },
+  { id: "capabilities", num: "04", label: "Stack" },
   { id: "achievements", num: "05", label: "Journey" },
   { id: "labs", num: "06", label: "Labs" },
 ];
@@ -136,6 +136,12 @@ export function Navbar() {
               }`}
             >
               <a
+                href="#about"
+                className="rounded-full px-3.5 py-1.5 text-xs font-medium text-paper/90 transition hover:bg-white/10 hover:text-acc"
+              >
+                About
+              </a>
+              <a
                 href="#work"
                 className="rounded-full px-3.5 py-1.5 text-xs font-medium text-paper/90 transition hover:bg-white/10 hover:text-acc"
               >
@@ -228,12 +234,6 @@ export function Navbar() {
                 </AnimatePresence>
               </div>
 
-              <a
-                href="#about"
-                className="rounded-full px-3.5 py-1.5 text-xs font-medium text-paper/90 transition hover:bg-white/10 hover:text-acc"
-              >
-                About
-              </a>
               <a
                 href="#achievements"
                 className="rounded-full px-3.5 py-1.5 text-xs font-medium text-paper/90 transition hover:bg-white/10 hover:text-acc"
