@@ -119,6 +119,8 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
             subject,
             from_name: form.name,
             email: form.email,
+            replyto: form.email,
+            botcheck: "",
             message: fullBody,
           }),
         });
@@ -251,6 +253,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   id="contact-name"
                   name="name"
                   type="text"
+                  required
                   autoComplete="name"
                   placeholder="Your name"
                   value={form.name}
@@ -270,6 +273,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   id="contact-email"
                   name="email"
                   type="email"
+                  required
                   autoComplete="email"
                   placeholder="you@company.com"
                   value={form.email}
