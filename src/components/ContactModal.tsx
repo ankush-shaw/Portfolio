@@ -16,7 +16,7 @@ import { useScrollLock } from "@/lib/useScrollLock";
 type ModalMode = "project" | "internship";
 
 interface ContactModalCtx {
-  openModal: (mode?: ModalMode) => void;
+  openModal: (mode?: ModalMode, prefillRole?: string) => void;
 }
 
 const Ctx = createContext<ContactModalCtx>({ openModal: () => {} });
@@ -46,8 +46,12 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     message: "",
   });
 
-  const openModal = (nextMode: ModalMode = "project") => {
+  const openModal = (nextMode: ModalMode = "project", prefillRole?: string) => {
     setMode(nextMode);
+    setForm((prev) => ({
+      ...prev,
+      roleOrScope: prefillRole ?? "",
+    }));
     setIsOpen(true);
     dialogRef.current?.showModal();
   };
@@ -126,7 +130,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
         });
         const data = (await res.json()) as { success?: boolean };
         if (data.success) {
-          toast.success(`Message sent directly to ${PROFILE.email}!`);
+          toast.success("Message sent");
           setForm({ name: "", email: "", org: "", roleOrScope: "", message: "" });
           closeModal();
           return;
@@ -281,6 +285,28 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
                 />
               </div>
+
+              {mode === "project" && (
+                <div>
+                  <label
+                    htmlFor="contact-scope"
+                    className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+                  >
+                    Inquiry Type
+                  </label>
+                  <input
+                    id="contact-scope"
+                    name="scope"
+                    type="text"
+                    placeholder="Full-Stack Build / Collaboration"
+                    value={form.roleOrScope}
+                    onChange={(e) =>
+                      setForm({ ...form, roleOrScope: e.target.value })
+                    }
+                    className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                  />
+                </div>
+              )}
 
               {mode === "internship" && (
                 <div className="grid gap-6 sm:grid-cols-2">

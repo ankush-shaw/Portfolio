@@ -79,16 +79,23 @@ export function Footer() {
               </h2>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {PROFILE.openTo.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => openModal("internship")}
-                    className="rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#CFC8BE] transition hover:border-acc hover:text-acc-cream cursor-pointer"
-                  >
-                    {item}
-                  </button>
-                ))}
+                {PROFILE.openTo.map((item) => {
+                  const isProject =
+                    item.toLowerCase().includes("build") ||
+                    item.toLowerCase().includes("hackathon");
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() =>
+                        openModal(isProject ? "project" : "internship", item)
+                      }
+                      className="rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#CFC8BE] transition hover:border-acc hover:text-acc-cream cursor-pointer"
+                    >
+                      {item}
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
