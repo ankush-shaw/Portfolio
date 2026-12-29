@@ -58,6 +58,8 @@ export function TechOrbit3D() {
 
       // Update every orbiting button directly via GPU transform (zero React re-render!)
       const active = activeIdRef.current;
+      const positions: Array<{ el: HTMLButtonElement; x: number; y: number; zRot: number }> = [];
+
       PROFILE.orbitNodes.forEach((node, i) => {
         const el = nodeRefs.current[i];
         if (!el) return;
@@ -85,7 +87,21 @@ export function TechOrbit3D() {
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(2);
         el.style.zIndex = String(isActive ? 40 : Math.round(20 - zRot / 10));
+        el.style.pointerEvents = "auto";
+        positions.push({ el, x, y, zRot });
       });
+
+      // Front-most node wins touch/click hit area when two orbiting pills cross in 2D
+      for (let i = 0; i < positions.length; i++) {
+        for (let j = i + 1; j < positions.length; j++) {
+          const a = positions[i];
+          const b = positions[j];
+          if (Math.hypot(a.x - b.x, a.y - b.y) < 62) {
+            if (a.zRot > b.zRot) a.el.style.pointerEvents = "none";
+            else b.el.style.pointerEvents = "none";
+          }
+        }
+      }
     };
 
     // Draw initial positions immediately
@@ -222,7 +238,7 @@ export function TechOrbit3D() {
               }}
               type="button"
               onClick={() => setActiveId(node.id)}
-              className={`absolute flex min-h-[28px] min-w-[34px] items-center justify-center rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.1em] transition-colors duration-200 will-change-transform cursor-pointer ${
+              className={`absolute flex min-h-[32px] min-w-[38px] items-center justify-center rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.1em] transition-colors duration-200 will-change-transform cursor-pointer ${
                 isActive
                   ? "border-ink bg-ink text-acc shadow-[0_8px_24px_rgba(15,18,14,0.32)]"
                   : "border-ink/25 bg-paper/90 text-ink hover:border-ink hover:bg-ink hover:text-acc"
