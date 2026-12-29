@@ -183,7 +183,7 @@ export function CapabilitiesSection() {
                     <div className="mt-3 w-full max-w-full overflow-x-auto rounded-2xl border border-white/10 bg-[#0D0C0F] p-4 font-mono text-[10.5px] leading-relaxed text-[#E7E2DA] sm:text-[11px]">
                       {active.snippet.map((line, i) => (
                         <div key={i} className="whitespace-pre">
-                          <span className="mr-3 select-none text-[#5E5851]">
+                          <span className="mr-3 select-none text-[#9E978E]">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           {line}

@@ -61,14 +61,14 @@ export function TechOrbit3D() {
       PROFILE.orbitNodes.forEach((node, i) => {
         const el = nodeRefs.current[i];
         if (!el) return;
-        const radiusX = node.ring === 2 ? 156 : 94;
-        const radiusZ = node.ring === 2 ? 128 : 78;
+        const radiusX = node.ring === 2 ? 162 : 88;
+        const radiusZ = node.ring === 2 ? 142 : 70;
         const rad =
           (node.angleDeg * Math.PI) / 180 + yaw * (node.ring === 2 ? 1 : -1.25);
 
         const x3 = Math.cos(rad) * radiusX;
         const z3 = Math.sin(rad) * radiusZ;
-        const y3 = Math.sin(rad * 1.1) * (node.ring === 2 ? 18 : -10);
+        const y3 = Math.sin(rad * 1.1) * (node.ring === 2 ? 24 : -14);
 
         const yRot = y3 * cosP - z3 * sinP;
         const zRot = y3 * sinP + z3 * cosP;
@@ -222,7 +222,7 @@ export function TechOrbit3D() {
               }}
               type="button"
               onClick={() => setActiveId(node.id)}
-              className={`absolute flex items-center justify-center rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.1em] transition-colors duration-200 will-change-transform cursor-pointer ${
+              className={`absolute flex min-h-[28px] min-w-[34px] items-center justify-center rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.1em] transition-colors duration-200 will-change-transform cursor-pointer ${
                 isActive
                   ? "border-ink bg-ink text-acc shadow-[0_8px_24px_rgba(15,18,14,0.32)]"
                   : "border-ink/25 bg-paper/90 text-ink hover:border-ink hover:bg-ink hover:text-acc"

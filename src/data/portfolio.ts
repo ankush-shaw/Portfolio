@@ -174,7 +174,7 @@ export const PROFILE = {
       layer: "CORE WEB",
       detail: "DOM logic, async APIs & responsive interactions",
       ring: 1,
-      angleDeg: 25,
+      angleDeg: 55,
     },
     {
       id: "tailwind",
@@ -201,7 +201,7 @@ export const PROFILE = {
       layer: "DECENTRALIZED",
       detail: "Testnet dApps, wallet flows & quiz mechanics",
       ring: 2,
-      angleDeg: 300,
+      angleDeg: 268,
     },
     {
       id: "esp32",
