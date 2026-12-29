@@ -108,7 +108,7 @@ export function StickerCursor3D({ className = "", invert = false }: StickerProps
     <svg
       viewBox="-8 -8 106 132"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <PixelVoxelGrid
         grid={grid}
@@ -147,7 +147,7 @@ export function StickerLightning3D({ className = "", invert = false }: StickerPr
     <svg
       viewBox="-8 -8 92 124"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_24px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <PixelVoxelGrid
         grid={grid}
@@ -181,7 +181,7 @@ export function StickerCodeTag3D({ className = "", invert = false }: StickerProp
     <svg
       viewBox="-8 -8 128 80"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_22px_rgba(0,0,0,0.32)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <PixelVoxelGrid
         grid={grid}
@@ -209,7 +209,7 @@ export function StickerSparkle3D({ className = "", invert = false }: StickerProp
     <svg
       viewBox="0 0 112 112"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_20px_rgba(0,0,0,0.28)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       {/* 3D bottom-right offset extrusion */}
       <path
@@ -257,7 +257,7 @@ export function StickerRetroPC3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 156 142"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_20px_24px_rgba(0,0,0,0.45)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       {/* Monitor body shaded side */}
       <polygon
@@ -348,7 +348,7 @@ export function StickerMicrochip3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 132 118"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       {/* Metal pins left-bottom */}
       {[0, 1, 2, 3].map((i) => (
@@ -434,7 +434,7 @@ export function StickerCoffee3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 116 132"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.32)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       {/* Rising curly steam */}
       <path
@@ -513,7 +513,7 @@ export function StickerRocket3D({ className = "", invert = false }: StickerProps
     <svg
       viewBox="0 0 116 132"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <path
         d="M44 96 Q58 130 72 96 Z"
@@ -566,7 +566,7 @@ export function StickerGamepad3D({ className = "", invert = false }: StickerProp
     <svg
       viewBox="0 0 136 96"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <rect
         x="16"
@@ -605,7 +605,7 @@ export function StickerHeadphones3D({ className = "", invert = false }: StickerP
     <svg
       viewBox="0 0 120 116"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <path
         d="M24 64 C24 14 96 14 96 64"
@@ -666,7 +666,7 @@ export function StickerBug3D({ className = "", invert = false }: StickerProps) {
     <svg
       viewBox="-8 -8 106 84"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_18px_22px_rgba(0,0,0,0.34)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <PixelVoxelGrid
         grid={grid}
@@ -692,7 +692,7 @@ export function StickerStar3D({ className = "", invert = false }: StickerProps) 
     <svg
       viewBox="-4 -4 112 112"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <path d={path} transform="translate(5 6)" fill="var(--ink)" stroke="var(--ink)" strokeWidth="4" strokeLinejoin="round" />
       <path d={path} fill={invert ? "var(--acc-warm)" : "var(--acc)"} stroke="var(--ink)" strokeWidth="4.5" strokeLinejoin="round" />
@@ -706,7 +706,7 @@ export function StickerTerminal3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 120 96"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.32)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <rect x="14" y="18" width="96" height="68" rx="16" fill="var(--acc-deep)" stroke="var(--ink)" strokeWidth="5" />
       <rect x="8" y="12" width="96" height="68" rx="16" fill="var(--ink)" stroke="var(--ink)" strokeWidth="5" />
@@ -725,7 +725,7 @@ export function StickerCrown3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 124 96"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <path
         d="M18 74 L12 30 L40 50 L62 16 L84 50 L112 30 L106 74 Z"
@@ -764,7 +764,7 @@ export function StickerHeart3D({ className = "" }: StickerProps) {
     <svg
       viewBox="-8 -8 92 80"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <PixelVoxelGrid
         grid={grid}
@@ -786,7 +786,7 @@ export function StickerPlanet3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 132 100"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <ellipse cx="66" cy="50" rx="56" ry="18" transform="rotate(-18 66 50)" fill="none" stroke="var(--ink)" strokeWidth="13" />
       <ellipse cx="66" cy="50" rx="56" ry="18" transform="rotate(-18 66 50)" fill="none" stroke="var(--acc)" strokeWidth="6" />
@@ -805,7 +805,7 @@ export function StickerCamera3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 124 98"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <rect x="40" y="10" width="38" height="16" rx="6" fill="var(--acc)" stroke="var(--ink)" strokeWidth="5" />
       <rect x="14" y="24" width="100" height="62" rx="16" fill="var(--paper-2)" stroke="var(--ink)" strokeWidth="5" />
@@ -824,7 +824,7 @@ export function StickerGlobe3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 104 104"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <circle cx="55" cy="55" r="40" fill="var(--acc-deep)" stroke="var(--ink)" strokeWidth="5" />
       <circle cx="50" cy="50" r="40" fill="var(--acc)" stroke="var(--ink)" strokeWidth="5" />
@@ -842,7 +842,7 @@ export function StickerBattery3D({ className = "" }: StickerProps) {
     <svg
       viewBox="0 0 126 78"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] ${className}`}
+      className={`overflow-visible ${className}`}
     >
       <rect x="108" y="25" width="12" height="28" rx="4" fill="var(--ink)" />
       <rect x="12" y="14" width="98" height="54" rx="13" fill="var(--paper-2)" stroke="var(--ink)" strokeWidth="5" />

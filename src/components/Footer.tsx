@@ -130,7 +130,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => openModal("project")}
-              aria-label="Open contact modal"
+              aria-label="Let's build something great — Say hi"
               className="group relative hidden h-36 w-36 shrink-0 items-center justify-center rounded-full border border-white/12 transition hover:scale-105 cursor-pointer lg:flex"
             >
               <svg

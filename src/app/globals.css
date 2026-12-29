@@ -98,15 +98,9 @@ body {
   }
 }
 
-/* Subtle paper grain overlay — quiet tactile depth */
+/* Subtle paper grain placeholder removed (fixed full-screen SVG feTurbulence cost ~2.3s mobile TBT!) */
 .paper-grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0.024;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: none;
 }
 
 /* Hero warm radial canvas (controlled by --acc-glow-* & --acc-deep) */
