@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 /**
@@ -14,7 +15,7 @@ import { PROFILE } from "@/data/portfolio";
 export function TechOrbit3D() {
   const [activeId, setActiveId] = useState<string>(PROFILE.orbitNodes[0].id);
   const stageRef = useRef<HTMLDivElement>(null);
-  const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const outerRingRef = useRef<SVGEllipseElement>(null);
   const innerRingRef = useRef<SVGEllipseElement>(null);
   const crossRingRef = useRef<SVGEllipseElement>(null);
@@ -58,7 +59,7 @@ export function TechOrbit3D() {
 
       // Update every orbiting button directly via GPU transform (zero React re-render!)
       const active = activeIdRef.current;
-      const positions: Array<{ el: HTMLButtonElement; x: number; y: number; zRot: number }> = [];
+      const positions: Array<{ el: HTMLDivElement; x: number; y: number; zRot: number }> = [];
 
       PROFILE.orbitNodes.forEach((node, i) => {
         const el = nodeRefs.current[i];
@@ -142,7 +143,7 @@ export function TechOrbit3D() {
   }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return;
+    if ((e.target as HTMLElement).closest("[data-orbit-node]")) return;
     dragging.current = true;
     lastPtr.current = { x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -162,8 +163,18 @@ export function TechOrbit3D() {
     dragging.current = false;
   };
 
-  const activeNode =
-    PROFILE.orbitNodes.find((n) => n.id === activeId) ?? PROFILE.orbitNodes[0];
+  const activeIndex = Math.max(
+    0,
+    PROFILE.orbitNodes.findIndex((n) => n.id === activeId)
+  );
+  const activeNode = PROFILE.orbitNodes[activeIndex] ?? PROFILE.orbitNodes[0];
+
+  const stepNode = (dir: 1 | -1) => {
+    const next =
+      (activeIndex + dir + PROFILE.orbitNodes.length) %
+      PROFILE.orbitNodes.length;
+    setActiveId(PROFILE.orbitNodes[next].id);
+  };
 
   return (
     <div className="flex flex-col items-center">
@@ -227,16 +238,17 @@ export function TechOrbit3D() {
           </span>
         </div>
 
-        {/* Orbiting Clickable Nodes */}
+        {/* Orbiting Clickable Nodes (aria-hidden so screen readers & target-size use the stationary prev/next controls below) */}
         {PROFILE.orbitNodes.map((node, i) => {
           const isActive = node.id === activeId;
           return (
-            <button
+            <div
               key={node.id}
+              data-orbit-node
+              aria-hidden="true"
               ref={(el) => {
                 nodeRefs.current[i] = el;
               }}
-              type="button"
               onClick={() => setActiveId(node.id)}
               className={`absolute flex min-h-[32px] min-w-[38px] items-center justify-center rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.1em] transition-colors duration-200 will-change-transform cursor-pointer ${
                 isActive
@@ -245,31 +257,51 @@ export function TechOrbit3D() {
               }`}
             >
               {node.label}
-            </button>
+            </div>
           );
         })}
       </div>
 
-      {/* Live Telemetry Pill */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeNode.id}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-          className="mt-1 inline-flex max-w-xs items-center gap-2 rounded-full border border-ink/20 bg-ink px-4 py-1.5 text-center"
+      {/* Live Telemetry Pill + Stationary Keyboard/Touch Controls */}
+      <div className="mt-1 inline-flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => stepNode(-1)}
+          aria-label="Previous technology"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 bg-ink text-paper/85 transition hover:border-ink hover:text-acc cursor-pointer"
         >
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-acc" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-acc-cream">
-            {activeNode.fullName}
-          </span>
-          <span className="text-white/40">·</span>
-          <span className="truncate text-[10px] text-white/80">
-            {activeNode.layer}
-          </span>
-        </motion.div>
-      </AnimatePresence>
+          <ChevronLeft className="h-3.5 w-3.5" />
+        </button>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeNode.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="inline-flex max-w-[230px] items-center gap-2 rounded-full border border-ink/20 bg-ink px-4 py-1.5 text-center sm:max-w-xs"
+          >
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-acc" />
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-acc-cream">
+              {activeNode.fullName}
+            </span>
+            <span className="text-white/40">·</span>
+            <span className="truncate text-[10px] text-white/80">
+              {activeNode.layer}
+            </span>
+          </motion.div>
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => stepNode(1)}
+          aria-label="Next technology"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 bg-ink text-paper/85 transition hover:border-ink hover:text-acc cursor-pointer"
+        >
+          <ChevronRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
 
       <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-ink/80">
         Drag to orbit · Click node
