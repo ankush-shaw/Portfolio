@@ -225,8 +225,9 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
       const defs = itemsRef.current;
       const bodies = defs.map((def) => ensureBody(def, w, h));
       const grav = gravityOnRef.current ? 0.42 : 0;
-      const damping = gravityOnRef.current ? 0.992 : 0.997;
-      const restitution = gravityOnRef.current ? 0.72 : 0.92;
+      const damping = gravityOnRef.current ? 0.992 : 0.9985;
+      const restitution = gravityOnRef.current ? 0.72 : 0.98;
+      const minWallKick = gravityOnRef.current ? 0 : 1.05;
       const ptr = arenaPointerRef.current;
       const mMode = magnetModeRef.current;
       const pointerInteracting =
@@ -292,33 +293,43 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
         b.vy *= damping;
         b.vAngle *= 0.985;
 
-        // Keep stickers lively & gently bouncing around in Zero-G when idle
+        // Keep stickers lively & evenly roaming across the arena in Zero-G when idle
         if (!gravityOnRef.current && !pointerInteracting) {
           const speed = Math.hypot(b.vx, b.vy);
-          const minSpeed = 1.05;
-          if (speed < 0.05) {
+          const minSpeed = 1.25;
+          if (speed < 0.08) {
             const theta = Math.random() * Math.PI * 2;
             b.vx = Math.cos(theta) * minSpeed;
             b.vy = Math.sin(theta) * minSpeed;
-            b.vAngle += (Math.random() - 0.5) * 0.8;
+            b.vAngle += (Math.random() - 0.5) * 0.6;
           } else if (speed < minSpeed) {
-            const boost = 1 + (minSpeed - speed) * 0.06;
+            const boost = 1 + (minSpeed - speed) * 0.08;
             b.vx *= boost;
             b.vy *= boost;
           }
-          if (Math.abs(b.vAngle) < 0.18) {
-            b.vAngle += (b.vx >= 0 ? 1 : -1) * 0.015;
+          // Break pure vertical wall-sliding (ensure horizontal drift stays alive)
+          if (Math.abs(b.vx) < 0.35) {
+            const pushCenter = b.x < w * 0.5 ? 1 : -1;
+            b.vx += pushCenter * 0.06;
+          }
+          if (Math.abs(b.vy) < 0.25) {
+            const pushVert = b.y < h * 0.5 ? 1 : -1;
+            b.vy += pushVert * 0.04;
+          }
+          if (Math.abs(b.vAngle) < 0.14) {
+            b.vAngle += (b.vx >= 0 ? 1 : -1) * 0.012;
           }
         }
 
-        // Clamp peak speed to avoid wall tunneling during fast magnet sweeps
-        const maxSpeed = 20;
+        // Clamp peak speed & spin so items never tunnel or whip wildly
+        const maxSpeed = 18;
         const curSpeed = Math.hypot(b.vx, b.vy);
         if (curSpeed > maxSpeed) {
           const scale = maxSpeed / curSpeed;
           b.vx *= scale;
           b.vy *= scale;
         }
+        b.vAngle = Math.max(-8, Math.min(8, b.vAngle));
 
         b.x += b.vx;
         b.y += b.vy;
@@ -329,18 +340,18 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
 
         if (b.x < padX) {
           b.x = padX;
-          b.vx = Math.abs(b.vx) * restitution;
-          b.vAngle += b.vy * 0.08;
+          b.vx = Math.max(Math.abs(b.vx) * restitution, pointerInteracting ? 0 : minWallKick);
+          b.vAngle += b.vy * 0.06;
         } else if (b.x > w - padX) {
           b.x = w - padX;
-          b.vx = -Math.abs(b.vx) * restitution;
-          b.vAngle -= b.vy * 0.08;
+          b.vx = -Math.max(Math.abs(b.vx) * restitution, pointerInteracting ? 0 : minWallKick);
+          b.vAngle -= b.vy * 0.06;
         }
 
         if (b.y < padY) {
           b.y = padY;
-          b.vy = Math.abs(b.vy) * restitution;
-          b.vAngle -= b.vx * 0.08;
+          b.vy = Math.max(Math.abs(b.vy) * restitution, pointerInteracting ? 0 : minWallKick * 0.85);
+          b.vAngle -= b.vx * 0.06;
         } else if (b.y > h - padY) {
           b.y = h - padY;
           if (Math.abs(b.vy) < 1.1 && gravityOnRef.current) {
@@ -348,8 +359,8 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
             b.vx *= 0.92;
             b.vAngle *= 0.85;
           } else {
-            b.vy = -Math.abs(b.vy) * restitution;
-            b.vAngle += b.vx * 0.09;
+            b.vy = -Math.max(Math.abs(b.vy) * restitution, pointerInteracting ? 0 : minWallKick * 0.85);
+            b.vAngle += b.vx * 0.06;
           }
         }
       }
@@ -382,25 +393,46 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
             const rvy = b.vy - a.vy;
             const velAlongNormal = rvx * nx + rvy * ny;
             if (velAlongNormal < 0) {
-              const bounce = gravityOnRef.current ? 0.65 : 0.88;
+              const bounce = gravityOnRef.current ? 0.65 : 0.98;
               const impulse = -(1 + bounce) * velAlongNormal * 0.5;
               if (!a.dragging) {
                 a.vx -= impulse * nx;
                 a.vy -= impulse * ny;
-                a.vAngle -= nx * impulse * 0.2;
+                a.vAngle -= nx * impulse * 0.16;
               }
               if (!b.dragging) {
                 b.vx += impulse * nx;
                 b.vy += impulse * ny;
-                b.vAngle += nx * impulse * 0.2;
+                b.vAngle += nx * impulse * 0.16;
               }
             }
           }
         }
       }
 
+      // 3. Re-clamp after collisions so neighbors can never shove stickers into/past walls
       for (let i = 0; i < defs.length; i++) {
-        paintBody(defs[i], bodies[i]);
+        const b = bodies[i];
+        const def = defs[i];
+        if (!b.dragging) {
+          const padX = Math.min(def.width * 0.48, w * 0.42);
+          const padY = Math.min(def.height * 0.5, h * 0.42);
+          if (b.x < padX) {
+            b.x = padX;
+            if (!gravityOnRef.current && !pointerInteracting && b.vx < minWallKick * 0.6) b.vx = minWallKick;
+          } else if (b.x > w - padX) {
+            b.x = w - padX;
+            if (!gravityOnRef.current && !pointerInteracting && b.vx > -minWallKick * 0.6) b.vx = -minWallKick;
+          }
+          if (b.y < padY) {
+            b.y = padY;
+            if (!gravityOnRef.current && !pointerInteracting && b.vy < minWallKick * 0.5) b.vy = minWallKick * 0.85;
+          } else if (b.y > h - padY) {
+            b.y = h - padY;
+            if (!gravityOnRef.current && !pointerInteracting && b.vy > -minWallKick * 0.5) b.vy = -minWallKick * 0.85;
+          }
+        }
+        paintBody(def, b);
       }
 
       // Keep running smoothly while visible (pauses automatically when scrolled offscreen)
@@ -732,7 +764,7 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
             }`}
           />
 
-          <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-mute/75">
+          <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-mute">
             {isMobileView
               ? "Grab any tech chip"
               : magnetMode === "attract"

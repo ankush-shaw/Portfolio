@@ -200,7 +200,7 @@ export function Navbar() {
                                   </span>
                                   {cap.title}
                                 </p>
-                                <p className="text-[11px] text-paper/55">
+                                <p className="text-[11px] text-paper/75">
                                   {cap.tagline}
                                 </p>
                               </div>

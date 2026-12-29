@@ -603,7 +603,7 @@ export function DoodleCanvas({ embedded = false }: { embedded?: boolean }) {
           {/* Drawing Surface */}
           <div ref={wrapRef} className="relative h-[320px] w-full sm:h-[380px]">
             {actionCount === 0 && (
-              <p className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-paper/35">
+              <p className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-paper/65">
                 {tool === "draw"
                   ? "Draw anything with your mouse or finger"
                   : "Tap anywhere to stamp neon stickers"}

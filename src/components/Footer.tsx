@@ -173,8 +173,8 @@ export function Footer() {
                 cardCls:
                   "bg-[#161A14] text-paper border-white/15 shadow-[5px_5px_0_0_rgba(184,242,29,0.24)] hover:border-acc/50 hover:shadow-[8px_8px_0_0_rgba(184,242,29,0.45)] active:shadow-[2px_2px_0_0_rgba(184,242,29,0.3)]",
                 badgeCls: "bg-white/[0.08] text-acc border border-white/12 group-hover:bg-acc group-hover:text-acc-fg",
-                subCls: "text-paper/55",
-                arrowCls: "bg-white/[0.08] text-paper/80 group-hover:bg-acc group-hover:text-acc-fg",
+                subCls: "text-paper/70",
+                arrowCls: "bg-white/[0.08] text-paper/85 group-hover:bg-acc group-hover:text-acc-fg",
                 sticker: (
                   <StickerRocket3D className="h-full w-full opacity-95 transition-transform duration-300 group-hover:-translate-y-2 group-hover:translate-x-1 group-hover:rotate-12" />
                 ),
@@ -189,8 +189,8 @@ export function Footer() {
                 cardCls:
                   "bg-[#1D201B] text-paper border-white/15 shadow-[5px_5px_0_0_rgba(244,246,240,0.18)] hover:border-paper/45 hover:shadow-[8px_8px_0_0_rgba(244,246,240,0.35)] active:shadow-[2px_2px_0_0_rgba(244,246,240,0.22)]",
                 badgeCls: "bg-white/[0.08] text-paper border border-white/12 group-hover:bg-paper group-hover:text-ink",
-                subCls: "text-paper/55",
-                arrowCls: "bg-white/[0.08] text-paper/80 group-hover:bg-paper group-hover:text-ink",
+                subCls: "text-paper/70",
+                arrowCls: "bg-white/[0.08] text-paper/85 group-hover:bg-paper group-hover:text-ink",
                 sticker: (
                   <StickerCoffee3D className="h-full w-full opacity-95 transition-transform duration-300 group-hover:-translate-y-2 group-hover:-rotate-12" />
                 ),
@@ -205,7 +205,7 @@ export function Footer() {
                 cardCls:
                   "bg-[#E7EAE2] text-ink border-ink/15 shadow-[5px_5px_0_0_rgba(184,242,29,0.36)] hover:border-ink/35 hover:shadow-[8px_8px_0_0_rgba(184,242,29,0.6)] active:shadow-[2px_2px_0_0_rgba(184,242,29,0.4)]",
                 badgeCls: "bg-ink text-paper group-hover:bg-acc group-hover:text-acc-fg",
-                subCls: "text-ink/60",
+                subCls: "text-ink/75",
                 arrowCls: "bg-ink text-paper group-hover:bg-acc group-hover:text-acc-fg",
                 sticker: (
                   <StickerRetroPC3D className="h-full w-full transition-transform duration-300 group-hover:-translate-y-2 group-hover:rotate-6" />
@@ -221,8 +221,8 @@ export function Footer() {
                 cardCls:
                   "bg-[#182016] text-paper border-white/15 shadow-[5px_5px_0_0_rgba(184,242,29,0.24)] hover:border-acc/50 hover:shadow-[8px_8px_0_0_rgba(184,242,29,0.45)] active:shadow-[2px_2px_0_0_rgba(184,242,29,0.3)]",
                 badgeCls: "bg-white/[0.08] text-acc border border-white/12 group-hover:bg-acc group-hover:text-acc-fg",
-                subCls: "text-paper/55",
-                arrowCls: "bg-white/[0.08] text-paper/80 group-hover:bg-acc group-hover:text-acc-fg",
+                subCls: "text-paper/70",
+                arrowCls: "bg-white/[0.08] text-paper/85 group-hover:bg-acc group-hover:text-acc-fg",
                 sticker: (
                   <StickerCodeTag3D className="h-full w-full opacity-95 transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-110 group-hover:-rotate-6" />
                 ),
@@ -283,7 +283,7 @@ export function Footer() {
         <div className="mt-10 w-full border-t border-white/10 px-2 pt-8 pb-4 sm:px-5">
           <div className="mx-auto mb-5 flex max-w-[1440px] flex-col items-center gap-2 px-3 sm:mb-6">
             <GooglyEyes size="lg" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] mt-1 text-paper/45">
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] mt-1 text-paper/70">
               Tap us · Spin around
             </span>
           </div>

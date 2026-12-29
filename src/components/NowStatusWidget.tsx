@@ -171,7 +171,7 @@ export function NowStatusWidget({ variant }: NowStatusWidgetProps) {
               <div className="flex items-start gap-2.5">
                 <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-acc" />
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/55">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/75">
                     Now Building
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-paper/90">

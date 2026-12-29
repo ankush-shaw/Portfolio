@@ -239,12 +239,12 @@ export function Preloader() {
             {/* Bottom Row: Giant Numeric Counter + Full-Width Progress Line */}
             <div className="relative z-10 space-y-3">
               <div className="flex items-end justify-between gap-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/75">
                   {PROFILE.location}
                 </span>
                 <span className="font-display text-5xl font-bold leading-none tabular-nums tracking-[-0.04em] text-acc sm:text-7xl">
                   {String(pct).padStart(3, "0")}
-                  <span className="ml-1 font-mono text-sm font-medium text-paper/45">
+                  <span className="ml-1 font-mono text-sm font-medium text-paper/70">
                     %
                   </span>
                 </span>

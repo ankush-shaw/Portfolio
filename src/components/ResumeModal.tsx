@@ -73,7 +73,7 @@ export function ResumeModalProvider({ children }: { children: ReactNode }) {
                 <p className="font-display text-sm font-bold leading-tight text-paper sm:text-base">
                   {PROFILE.fullName} — Résumé
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/75">
                   {PROFILE.resumeMeta}
                 </p>
               </div>
