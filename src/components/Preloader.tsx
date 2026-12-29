@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
+import { useScrollLock } from "@/lib/useScrollLock";
 import {
   StickerCodeTag3D,
   StickerRocket3D,
@@ -26,25 +27,23 @@ const STARBURST_PATH =
  * - Dual-layer upward curtain wipe unveiling the bright Acid-Lime Hero!
  */
 export function Preloader() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [pct, setPct] = useState(0);
   const [statusIdx, setStatusIdx] = useState(0);
 
-  useEffect(() => {
-    try {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (sessionStorage.getItem("ankush_preloader_seen")) return;
-      sessionStorage.setItem("ankush_preloader_seen", "1");
-      setVisible(true);
-    } catch {
-      // Ignore storage restrictions
-    }
-  }, []);
+  useScrollLock(visible);
 
-  // Separate effect keyed on `visible` so React Strict Mode's double-mount
-  // ALWAYS restarts the counter rAF and exitTimer instead of freezing at 000%!
   useEffect(() => {
     if (!visible) return;
+
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setVisible(false);
+        return;
+      }
+    } catch {
+      // Continue normally
+    }
 
     const durationMs = 1450;
     const start = performance.now();
@@ -83,7 +82,7 @@ export function Preloader() {
       {visible && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[100] overflow-hidden"
+          className="fixed inset-0 z-[100] overflow-hidden"
         >
           {/* Trailing Acid-Lime Curtain Wipe (sweeps up right after Obsidian) */}
           <motion.div
