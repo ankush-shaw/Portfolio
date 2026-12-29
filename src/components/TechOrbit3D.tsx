@@ -126,17 +126,23 @@ export function TechOrbit3D() {
       if (!rafId && inView) rafId = requestAnimationFrame(tick);
     };
 
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries[0]?.isIntersecting ?? true;
-        if (inView) start();
+        if (inView && !startTimer) start();
       },
       { threshold: 0.02 }
     );
     io.observe(stage);
 
-    start();
+    startTimer = setTimeout(() => {
+      startTimer = null;
+      if (inView) start();
+    }, 650);
+
     return () => {
+      if (startTimer) clearTimeout(startTimer);
       cancelAnimationFrame(rafId);
       io.disconnect();
     };

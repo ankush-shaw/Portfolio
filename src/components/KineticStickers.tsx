@@ -11,7 +11,24 @@ interface StickerProps {
   invert?: boolean; // true when sitting on Vermilion var(--acc) background
 }
 
-/** Helper: renders crisp extruded pixel rectangles from a 2D ASCII grid */
+/** Helper: builds one merged SVG path string from grid rects (cuts 220+ DOM nodes -> 4-5 paths!) */
+function buildVoxelPath(
+  cells: Array<[number, number]>,
+  cell: number,
+  size: number,
+  offset: number
+): string {
+  const s = Number(size.toFixed(2));
+  let d = "";
+  for (let i = 0; i < cells.length; i++) {
+    const x = Number((cells[i][0] * cell + offset).toFixed(2));
+    const y = Number((cells[i][1] * cell + offset).toFixed(2));
+    d += `M${x} ${y}h${s}v${s}h-${s}z`;
+  }
+  return d;
+}
+
+/** Helper: renders crisp extruded pixel geometry from a 2D ASCII grid (4-5 SVG paths total) */
 function PixelVoxelGrid({
   grid,
   cell = 8,
@@ -32,67 +49,39 @@ function PixelVoxelGrid({
   highlightCells?: Array<[number, number]>;
 }) {
   const filled: Array<[number, number]> = [];
+  const hlSet = new Set(highlightCells.map(([c, r]) => `${c},${r}`));
+  const baseFront: Array<[number, number]> = [];
+  const hlFront: Array<[number, number]> = [];
+
   grid.forEach((row, r) => {
     for (let c = 0; c < row.length; c++) {
-      if (row[c] === "#") filled.push([c, r]);
+      if (row[c] === "#") {
+        const pt: [number, number] = [c, r];
+        filled.push(pt);
+        if (highlightFill && hlSet.has(`${c},${r}`)) hlFront.push(pt);
+        else baseFront.push(pt);
+      }
     }
   });
-  const hlSet = new Set(highlightCells.map(([c, r]) => `${c},${r}`));
+
+  const backOutlineD = buildVoxelPath(filled, cell, cell + 1.5, depth);
+  const sideFillD = buildVoxelPath(filled, cell, cell + 0.4, depth);
+  const frontOutlineD = buildVoxelPath(filled, cell, cell + 0.4, 0);
+  const frontBaseD = buildVoxelPath(baseFront, cell, cell + 0.3, 0);
+  const frontHlD = hlFront.length > 0 ? buildVoxelPath(hlFront, cell, cell + 0.3, 0) : "";
 
   return (
     <g strokeLinejoin="round">
       {/* 1. Deep shadow outline / back extrusion silhouette */}
-      {filled.map(([c, r]) => (
-        <rect
-          key={`b-${c}-${r}`}
-          x={c * cell + depth}
-          y={r * cell + depth}
-          width={cell + 1.5}
-          height={cell + 1.5}
-          rx={1.5}
-          fill={outline}
-          stroke={outline}
-          strokeWidth={3.4}
-        />
-      ))}
+      <path d={backOutlineD} fill={outline} stroke={outline} strokeWidth={3.4} />
       {/* 2. Shaded 3D extrusion side */}
-      {filled.map(([c, r]) => (
-        <rect
-          key={`s-${c}-${r}`}
-          x={c * cell + depth}
-          y={r * cell + depth}
-          width={cell + 0.4}
-          height={cell + 0.4}
-          rx={1}
-          fill={sideFill}
-        />
-      ))}
+      <path d={sideFillD} fill={sideFill} />
       {/* 3. Front outer bold ink border */}
-      {filled.map(([c, r]) => (
-        <rect
-          key={`o-${c}-${r}`}
-          x={c * cell}
-          y={r * cell}
-          width={cell + 0.4}
-          height={cell + 0.4}
-          rx={1}
-          fill={outline}
-          stroke={outline}
-          strokeWidth={3.4}
-        />
-      ))}
+      <path d={frontOutlineD} fill={outline} stroke={outline} strokeWidth={3.4} />
       {/* 4. Crisp front face */}
-      {filled.map(([c, r]) => (
-        <rect
-          key={`f-${c}-${r}`}
-          x={c * cell}
-          y={r * cell}
-          width={cell + 0.3}
-          height={cell + 0.3}
-          rx={0.6}
-          fill={highlightFill && hlSet.has(`${c},${r}`) ? highlightFill : frontFill}
-        />
-      ))}
+      <path d={frontBaseD} fill={frontFill} />
+      {/* 5. Optional specular highlight cells */}
+      {frontHlD && <path d={frontHlD} fill={highlightFill} />}
     </g>
   );
 }

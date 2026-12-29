@@ -62,13 +62,18 @@ export function VariableWaveText({
           inner.style.fontSize = `${Math.floor(target)}px`;
         }
       }
-      cacheCenters();
+      // Only refresh letter centers on hover (pointerX !== null) to avoid forced reflows on initial load
+      if (pointerX.current !== null) cacheCenters();
     };
 
-    fit();
-    const ro = new ResizeObserver(fit);
+    if (fitWidth) {
+      fit();
+      document.fonts?.ready.then(fit);
+    }
+    const ro = new ResizeObserver(() => {
+      if (fitWidth || pointerX.current !== null) fit();
+    });
     ro.observe(outer);
-    document.fonts?.ready.then(fit);
 
     let rafId = 0;
     const animate = () => {

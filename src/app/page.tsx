@@ -97,16 +97,24 @@ export default function HomePage() {
       <JourneySection />
 
       {/* 07 / Labs & Explorations */}
-      <LabsSection />
+      <div className="cv-auto">
+        <LabsSection />
+      </div>
 
       {/* 07.5 / Compact Tabbed Playground (Sticker Sandbox | Graffiti Wall) */}
-      <PlaygroundSection />
+      <div className="cv-auto">
+        <PlaygroundSection />
+      </div>
 
       {/* 08 / Education Ledger & FAQ Accordion */}
-      <EducationFaqSection />
+      <div className="cv-auto">
+        <EducationFaqSection />
+      </div>
 
       {/* 09 / Monolithic Footer w/ Variable-Weight Wave */}
-      <Footer />
+      <div className="cv-auto">
+        <Footer />
+      </div>
     </main>
   );
 }

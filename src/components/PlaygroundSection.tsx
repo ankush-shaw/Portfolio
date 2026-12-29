@@ -1,10 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { Paintbrush, Sparkles } from "lucide-react";
-import { StickerSandbox } from "./StickerSandbox";
-import { DoodleCanvas } from "./DoodleCanvas";
+
+const StickerSandbox = dynamic(
+  () => import("./StickerSandbox").then((m) => m.StickerSandbox),
+  { ssr: false }
+);
+
+const DoodleCanvas = dynamic(
+  () => import("./DoodleCanvas").then((m) => m.DoodleCanvas),
+  { ssr: false }
+);
 
 type TabId = "sandbox" | "doodle";
 
@@ -15,14 +24,33 @@ const TABS: { id: TabId; label: string; icon: typeof Sparkles }[] = [
 
 /**
  * Compact Tabbed Interactive Playground
- * Keeps both StickerSandbox & DoodleCanvas 100% intact inside one clean section
- * to eliminate bottom-page scroll fatigue before Education & Contact.
+ * Lazy-mounts StickerSandbox & DoodleCanvas only when scrolled near the viewport
+ * so initial load stays ultra-fast with zero wasted DOM/JS work.
  */
 export function PlaygroundSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<TabId>("sandbox");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || ready) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "500px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
 
   return (
     <section
+      ref={sectionRef}
       id="playground"
       aria-label="Interactive playground"
       className="border-t border-ink/10 bg-paper py-16 sm:py-20"
@@ -48,7 +76,10 @@ export function PlaygroundSection() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActive(tab.id)}
+                  onClick={() => {
+                    setReady(true);
+                    setActive(tab.id);
+                  }}
                   className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition cursor-pointer ${
                     isSelected ? "text-acc-fg" : "text-ink/70 hover:text-ink"
                   }`}
@@ -69,21 +100,25 @@ export function PlaygroundSection() {
         </div>
 
         {/* Active Interactive Toy */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {active === "sandbox" ? (
-              <StickerSandbox embedded />
-            ) : (
-              <DoodleCanvas embedded />
-            )}
-          </motion.div>
-        </AnimatePresence>
+        {ready ? (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {active === "sandbox" ? (
+                <StickerSandbox embedded />
+              ) : (
+                <DoodleCanvas embedded />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          <div className="h-[460px] w-full rounded-[26px] border border-ink/10 bg-paper-2 sm:h-[560px]" />
+        )}
       </div>
     </section>
   );

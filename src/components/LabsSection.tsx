@@ -119,7 +119,7 @@ function TiltLabCard({ lab, index }: { lab: LabItem; index: number }) {
               href={lab.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="pointer-events-auto relative z-20 inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:text-acc-text"
+              className="pointer-events-auto relative z-20 inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-acc/25 hover:text-acc-text"
             >
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>

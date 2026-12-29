@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 
 interface WaveConfig {
@@ -115,6 +115,7 @@ export function WaveMarquee() {
 
     measureCycle();
     let cancelled = false;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
     document.fonts?.ready.then(() => {
       if (!cancelled) measureCycle();
     });
@@ -129,7 +130,7 @@ export function WaveMarquee() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const step = (now: number) => {
-      if (!inView) {
+      if (!inView || cancelled) {
         rafId = 0;
         return;
       }
@@ -144,7 +145,7 @@ export function WaveMarquee() {
         offset -= (cfg.speed + scrollBoost) * dt;
         while (offset <= -cycleLen) offset += cycleLen;
         while (offset > 0) offset -= cycleLen;
-        textPathRef.current?.setAttribute("startOffset", `${offset.toFixed(2)}`);
+        textPathRef.current?.setAttribute("startOffset", `${offset.toFixed(1)}`);
       }
 
       rafId = requestAnimationFrame(step);
@@ -154,7 +155,7 @@ export function WaveMarquee() {
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries[0]?.isIntersecting ?? true;
-        if (inView && !rafId) {
+        if (inView && !rafId && !startTimer) {
           lastTime = performance.now();
           rafId = requestAnimationFrame(step);
         }
@@ -163,23 +164,27 @@ export function WaveMarquee() {
     );
     if (el) io.observe(el);
 
-    rafId = requestAnimationFrame(step);
+    // Brief grace delay so initial React hydration finishes without SVG textPath reflow contention
+    startTimer = setTimeout(() => {
+      startTimer = null;
+      if (!cancelled && inView && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    }, 650);
+
     return () => {
       cancelled = true;
+      if (startTimer) clearTimeout(startTimer);
       cancelAnimationFrame(rafId);
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
   }, [cfg.speed, cfg.fontSize, width]);
 
-  const items = PROFILE.tickerItems;
-  const renderSequence = (keyPrefix: string) =>
-    items.map((tool, i) => (
-      <Fragment key={`${keyPrefix}-${i}`}>
-        <tspan fill="var(--ink)">{tool}</tspan>
-        <tspan fill="rgba(15,18,14,0.48)">{"\u00A0\u00A0✦\u00A0\u00A0"}</tspan>
-      </Fragment>
-    ));
+  // Flat single string instead of 72 <tspan> nodes -> ~95 fewer DOM nodes & far faster SVG shaping
+  const cycleText = `${PROFILE.tickerItems.join("\u00A0\u00A0✦\u00A0\u00A0")}\u00A0\u00A0✦\u00A0\u00A0`;
+  const repeatedText = `${cycleText}${cycleText}${cycleText}`;
 
   return (
     <div
@@ -216,12 +221,13 @@ export function WaveMarquee() {
           fontWeight="700"
           letterSpacing="-0.015em"
         >
-          {renderSequence("measure")}
+          {cycleText}
         </text>
 
         {/* Three identical copies gliding along the deep sinusoidal wave */}
         <text
           fontSize={cfg.fontSize}
+          fill="var(--ink)"
           fontFamily="var(--font-bricolage), 'Bricolage Grotesque', system-ui, sans-serif"
           fontWeight="700"
           letterSpacing="-0.015em"
@@ -232,9 +238,7 @@ export function WaveMarquee() {
             href="#heroWavePath"
             startOffset="0"
           >
-            {renderSequence("c1")}
-            {renderSequence("c2")}
-            {renderSequence("c3")}
+            {repeatedText}
           </textPath>
         </text>
       </svg>

@@ -281,6 +281,12 @@ dialog.contact-dialog[open] {
   animation: modal-in 0.45s var(--ease-gui) forwards;
 }
 
+/* Offscreen section layout deferral for faster initial Style & Layout */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 /* Reduced motion respect */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-x,

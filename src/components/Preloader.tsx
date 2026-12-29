@@ -46,7 +46,7 @@ export function Preloader() {
       // Continue normally
     }
 
-    const durationMs = 680;
+    const durationMs = 460;
     const start = performance.now();
     let rafId = 0;
     let lastStage = 0;
@@ -78,7 +78,7 @@ export function Preloader() {
 
     const exitTimer = setTimeout(() => {
       setVisible(false);
-    }, durationMs + 90);
+    }, durationMs + 50);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -100,7 +100,7 @@ export function Preloader() {
           <motion.div
             initial={{ y: "0%" }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.44, delay: 0.06, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.36, delay: 0.04, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-0 bg-acc"
           />
 
@@ -108,7 +108,7 @@ export function Preloader() {
           <motion.div
             initial={{ y: "0%" }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.32, ease: [0.76, 0, 0.24, 1] }}
             className="dot-matrix-dark relative flex h-full w-full flex-col justify-between bg-ink p-6 text-paper sm:p-10"
           >
             {/* Soft Ambient Acid-Lime Glow Behind Wordmark (pure radial gradient = 0 blur cost!) */}

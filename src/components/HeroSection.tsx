@@ -76,11 +76,10 @@ export function HeroSection() {
             {/* Left: #2 Headline Variable-Weight Piano Wave */}
             <div className="lg:col-span-7">
               <motion.h1
-                initial={{ opacity: 0, y: 38, rotate: -1.6 }}
-                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                initial={{ y: 18, rotate: -0.8 }}
+                animate={{ y: 0, rotate: 0 }}
                 transition={{
-                  duration: 0.85,
-                  delay: 0.12,
+                  duration: 0.55,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="font-display text-[clamp(2.8rem,6.1vw,5.6rem)] uppercase leading-[0.9] tracking-[-0.04em] text-acc-fg"
@@ -121,20 +120,15 @@ export function HeroSection() {
                 </span>
               </motion.h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="mt-6 max-w-md text-sm leading-relaxed text-acc-fg/80 sm:text-base"
-              >
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-acc-fg/80 sm:text-base">
                 {PROFILE.heroSubtitle}
-              </motion.p>
+              </p>
 
               {/* CTAs */}
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.52 }}
+                initial={{ y: 10 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-7 flex flex-wrap items-center gap-5"
               >
                 <SplitPillButton
