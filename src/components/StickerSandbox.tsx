@@ -168,10 +168,10 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
     const created: BodyState = {
       x: Math.min(Math.max(def.initXRatio * w, padX), w - padX),
       y: Math.min(Math.max(def.initYRatio * h, padY), h - padY),
-      vx: (Math.random() - 0.5) * 4.2,
-      vy: (Math.random() - 0.5) * 3.4,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: (Math.random() - 0.5) * 1.1,
       angle: def.initAngle,
-      vAngle: (Math.random() - 0.5) * 1.4,
+      vAngle: (Math.random() - 0.5) * 0.35,
       dragging: false,
     };
     bodiesMapRef.current.set(def.id, created);
@@ -225,32 +225,29 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
       const defs = itemsRef.current;
       const bodies = defs.map((def) => ensureBody(def, w, h));
       const grav = gravityOnRef.current ? 0.42 : 0;
-      const damping = gravityOnRef.current ? 0.992 : 0.9985;
-      const restitution = gravityOnRef.current ? 0.72 : 0.98;
-      const minWallKick = gravityOnRef.current ? 0 : 1.05;
+      const damping = gravityOnRef.current ? 0.992 : 0.993;
+      const restitution = gravityOnRef.current ? 0.72 : 0.92;
+      const minWallKick = gravityOnRef.current ? 0 : 0.42;
       const ptr = arenaPointerRef.current;
       const mMode = magnetModeRef.current;
       const pointerInteracting =
         Boolean(dragMetaRef.current) ||
         (!isMobileRef.current && ptr.active && mMode !== "off");
 
-      // Autonomous popcorn hop when Gravity is ON and mouse is not interacting
+      // Calm periodic popcorn hop when Gravity is ON and mouse is not interacting
       if (
         gravityOnRef.current &&
         !pointerInteracting &&
         defs.length > 0 &&
-        now - lastIdleHopRef.current > 460 + Math.random() * 320
+        now - lastIdleHopRef.current > 950 + Math.random() * 550
       ) {
         lastIdleHopRef.current = now;
-        const hopCount = defs.length > 16 ? 2 : 1;
-        for (let k = 0; k < hopCount; k++) {
-          const idx = Math.floor(Math.random() * defs.length);
-          const target = bodies[idx];
-          if (target && !target.dragging && Math.abs(target.vy) < 3.2) {
-            target.vy = -(7.5 + Math.random() * 5.2);
-            target.vx += (Math.random() - 0.5) * 5.5;
-            target.vAngle += (Math.random() - 0.5) * 4.2;
-          }
+        const idx = Math.floor(Math.random() * defs.length);
+        const target = bodies[idx];
+        if (target && !target.dragging && Math.abs(target.vy) < 2.2) {
+          target.vy = -(5.0 + Math.random() * 3.0);
+          target.vx += (Math.random() - 0.5) * 2.8;
+          target.vAngle += (Math.random() - 0.5) * 1.8;
         }
       }
 
@@ -291,34 +288,34 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
 
         b.vx *= damping;
         b.vy *= damping;
-        b.vAngle *= 0.985;
+        b.vAngle *= 0.975;
 
-        // Keep stickers lively & evenly roaming across the arena in Zero-G when idle
+        // Calm, dreamy Zero-G idle drift (stays evenly spread without buzzing!)
         if (!gravityOnRef.current && !pointerInteracting) {
           const speed = Math.hypot(b.vx, b.vy);
-          const minSpeed = 1.25;
-          if (speed < 0.08) {
+          const minSpeed = 0.48;
+          if (speed < 0.05) {
             const theta = Math.random() * Math.PI * 2;
             b.vx = Math.cos(theta) * minSpeed;
             b.vy = Math.sin(theta) * minSpeed;
-            b.vAngle += (Math.random() - 0.5) * 0.6;
+            b.vAngle += (Math.random() - 0.5) * 0.2;
           } else if (speed < minSpeed) {
-            const boost = 1 + (minSpeed - speed) * 0.08;
+            const boost = 1 + (minSpeed - speed) * 0.06;
             b.vx *= boost;
             b.vy *= boost;
           }
-          // Break pure vertical wall-sliding (ensure horizontal drift stays alive)
-          if (Math.abs(b.vx) < 0.35) {
+          // Break pure vertical wall-sliding gently
+          if (Math.abs(b.vx) < 0.18) {
             const pushCenter = b.x < w * 0.5 ? 1 : -1;
-            b.vx += pushCenter * 0.06;
+            b.vx += pushCenter * 0.025;
           }
-          if (Math.abs(b.vy) < 0.25) {
+          if (Math.abs(b.vy) < 0.12) {
             const pushVert = b.y < h * 0.5 ? 1 : -1;
-            b.vy += pushVert * 0.04;
+            b.vy += pushVert * 0.018;
           }
-          if (Math.abs(b.vAngle) < 0.14) {
-            b.vAngle += (b.vx >= 0 ? 1 : -1) * 0.012;
-          }
+          // Keep idle rotation subtle and relaxing
+          if (b.vAngle > 0.28) b.vAngle *= 0.94;
+          else if (b.vAngle < -0.28) b.vAngle *= 0.94;
         }
 
         // Clamp peak speed & spin so items never tunnel or whip wildly
@@ -329,7 +326,7 @@ export function StickerSandbox({ embedded = false }: { embedded?: boolean }) {
           b.vx *= scale;
           b.vy *= scale;
         }
-        b.vAngle = Math.max(-8, Math.min(8, b.vAngle));
+        b.vAngle = Math.max(-5, Math.min(5, b.vAngle));
 
         b.x += b.vx;
         b.y += b.vy;
