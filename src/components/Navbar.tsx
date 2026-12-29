@@ -117,7 +117,7 @@ export function Navbar() {
               </span>
               <span
                 className={`font-normal transition-colors duration-300 ${
-                  darkInkBar ? "text-ink/65" : "text-paper/75"
+                  darkInkBar ? "text-ink/80" : "text-paper/80"
                 }`}
               >
                 .dev

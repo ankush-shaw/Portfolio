@@ -262,7 +262,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   placeholder="Your name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#6B655D] focus:border-acc-text focus:outline-none"
                 />
               </div>
 
@@ -282,7 +282,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   placeholder="you@company.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                  className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#6B655D] focus:border-acc-text focus:outline-none"
                 />
               </div>
 
@@ -303,7 +303,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                     onChange={(e) =>
                       setForm({ ...form, roleOrScope: e.target.value })
                     }
-                    className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                    className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#6B655D] focus:border-acc-text focus:outline-none"
                   />
                 </div>
               )}
@@ -324,7 +324,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                       placeholder="Organization"
                       value={form.org}
                       onChange={(e) => setForm({ ...form, org: e.target.value })}
-                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#6B655D] focus:border-acc-text focus:outline-none"
                     />
                   </div>
                   <div>
@@ -343,7 +343,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                       onChange={(e) =>
                         setForm({ ...form, roleOrScope: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                      className="mt-1.5 w-full border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#6B655D] focus:border-acc-text focus:outline-none"
                     />
                   </div>
                 </div>
@@ -369,7 +369,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="mt-1.5 w-full resize-none border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#9A9389] focus:border-acc-text focus:outline-none"
+                  className="mt-1.5 w-full resize-none border-b border-ink/25 bg-transparent pb-2.5 text-sm text-ink placeholder:text-[#6B655D] focus:border-acc-text focus:outline-none"
                 />
               </div>
             </div>

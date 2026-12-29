@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
 import { useScrollLock } from "@/lib/useScrollLock";
@@ -28,8 +28,9 @@ const STARBURST_PATH =
  */
 export function Preloader() {
   const [visible, setVisible] = useState(true);
-  const [pct, setPct] = useState(0);
   const [statusIdx, setStatusIdx] = useState(0);
+  const pctRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useScrollLock(visible);
 
@@ -45,18 +46,29 @@ export function Preloader() {
       // Continue normally
     }
 
-    const durationMs = 1450;
+    const durationMs = 680;
     const start = performance.now();
     let rafId = 0;
+    let lastStage = 0;
 
+    // Mutate counter text & bar transform directly via refs (0 React re-renders/frame -> huge TBT win!)
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / durationMs);
       const eased = 1 - Math.pow(1 - t, 3);
       const val = Math.round(eased * 100);
-      setPct(val);
 
-      if (val >= 72) setStatusIdx(2);
-      else if (val >= 36) setStatusIdx(1);
+      if (pctRef.current) {
+        pctRef.current.textContent = String(val).padStart(3, "0");
+      }
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${eased.toFixed(4)})`;
+      }
+
+      const nextStage = val >= 72 ? 2 : val >= 36 ? 1 : 0;
+      if (nextStage !== lastStage) {
+        lastStage = nextStage;
+        setStatusIdx(nextStage);
+      }
 
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
@@ -66,7 +78,7 @@ export function Preloader() {
 
     const exitTimer = setTimeout(() => {
       setVisible(false);
-    }, durationMs + 180);
+    }, durationMs + 90);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -88,7 +100,7 @@ export function Preloader() {
           <motion.div
             initial={{ y: "0%" }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.62, delay: 0.09, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.44, delay: 0.06, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-0 bg-acc"
           />
 
@@ -96,13 +108,13 @@ export function Preloader() {
           <motion.div
             initial={{ y: "0%" }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.56, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
             className="dot-matrix-dark relative flex h-full w-full flex-col justify-between bg-ink p-6 text-paper sm:p-10"
           >
-            {/* Soft Ambient Acid-Lime Glow Behind Wordmark */}
+            {/* Soft Ambient Acid-Lime Glow Behind Wordmark (pure radial gradient = 0 blur cost!) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-acc/14 blur-[110px] sm:h-[520px] sm:w-[520px]"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(184,242,29,0.18)_0%,rgba(184,242,29,0.05)_42%,transparent_72%)] sm:h-[580px] sm:w-[580px]"
             />
 
             {/* Floating Mini 3D Stickers in Outer Corners */}
@@ -243,7 +255,7 @@ export function Preloader() {
                   {PROFILE.location}
                 </span>
                 <span className="font-display text-5xl font-bold leading-none tabular-nums tracking-[-0.04em] text-acc sm:text-7xl">
-                  {String(pct).padStart(3, "0")}
+                  <span ref={pctRef}>000</span>
                   <span className="ml-1 font-mono text-sm font-medium text-paper/70">
                     %
                   </span>
@@ -252,11 +264,12 @@ export function Preloader() {
 
               <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/12">
                 <div
+                  ref={barRef}
                   style={{
-                    transform: `scaleX(${pct / 100})`,
+                    transform: "scaleX(0)",
                     transformOrigin: "left center",
                   }}
-                  className="h-full w-full rounded-full bg-acc shadow-[0_0_16px_var(--acc)]"
+                  className="h-full w-full rounded-full bg-acc shadow-[0_0_16px_var(--acc)] will-change-transform"
                 />
               </div>
             </div>
