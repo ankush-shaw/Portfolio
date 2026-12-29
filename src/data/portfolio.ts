@@ -139,7 +139,7 @@ export const PROFILE = {
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/ankush-shaw-091a26386/",
+      href: "https://linkedin.com/in/ankushshaw/",
     },
   ],
   stats: [
